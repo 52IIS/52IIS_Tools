@@ -15,14 +15,14 @@
             :show-file-list="true"
             :limit="1"
           >
-            <el-button type="primary">选择图片</el-button>
+            <el-button type="primary">{{ t('tools.favicon.ui.selectImage') }}</el-button>
             <template #tip>
               <div class="el-upload__tip">
-                支持 PNG、JPG、JPEG 等格式，建议尺寸不小于 128x128px
+                {{ t('tools.favicon.ui.uploadTip') }}
               </div>
             </template>
           </el-upload>
-          <el-button type="default" @click="resetAll">重置</el-button>
+          <el-button type="default" @click="resetAll">{{ t('tools.favicon.ui.reset') }}</el-button>
         </div>
       </div>
 
@@ -34,11 +34,11 @@
             <el-card shadow="hover">
               <template #header>
                 <div class="card-header">
-                  <span>图片预览</span>
+                  <span>{{ t('tools.favicon.ui.imagePreview') }}</span>
                 </div>
               </template>
               <div class="text-center">
-                <img :src="imageUrl" class="object-contain mx-auto max-w-full max-h-48 rounded border" :alt="'上传的图片'">
+                <img :src="imageUrl" class="object-contain mx-auto max-w-full max-h-48 rounded border" :alt="t('tools.favicon.ui.uploadImageAlt')">
               </div>
             </el-card>
           </div>
@@ -48,14 +48,14 @@
             <el-card shadow="hover">
               <template #header>
                 <div class="card-header">
-                  <span>输出设置</span>
+                  <span>{{ t('tools.favicon.ui.outputSettings') }}</span>
                 </div>
               </template>
               <div class="space-y-4">
                 <div>
-                  <el-form-item label="尺寸选择">
-                    <el-select v-model="selectedSizes" multiple placeholder="选择尺寸" @change="handleSizeChange">
-                      <el-option label="全部" value="all"></el-option>
+                  <el-form-item :label="t('tools.favicon.ui.sizeSelect')">
+                    <el-select v-model="selectedSizes" multiple :placeholder="t('tools.favicon.ui.sizePlaceholder')" @change="handleSizeChange">
+                      <el-option :label="t('tools.favicon.ui.all')" value="all"></el-option>
                       <el-option label="16x16" value="16"></el-option>
                       <el-option label="32x32" value="32"></el-option>
                       <el-option label="48x48" value="48"></el-option>
@@ -66,7 +66,7 @@
                   </el-form-item>
                 </div>
                 <div>
-                  <el-form-item label="输出格式">
+                  <el-form-item :label="t('tools.favicon.ui.outputFormat')">
                     <el-radio-group v-model="outputFormat">
                       <el-radio label="png">PNG</el-radio>
                       <el-radio label="ico">ICO</el-radio>
@@ -74,7 +74,7 @@
                   </el-form-item>
                 </div>
                 <div class="text-right">
-                  <el-button type="success" @click="generateFavicon" :disabled="selectedSizes.length === 0">生成图标</el-button>
+                  <el-button type="success" @click="generateFavicon" :disabled="selectedSizes.length === 0">{{ t('tools.favicon.ui.generateIcons') }}</el-button>
                 </div>
               </div>
             </el-card>
@@ -87,7 +87,7 @@
         <el-card shadow="hover">
           <template #header>
             <div class="card-header">
-              <span>生成结果</span>
+              <span>{{ t('tools.favicon.ui.results') }}</span>
             </div>
           </template>
           <div class="grid grid-cols-2 gap-4 md:grid-cols-6">
@@ -95,12 +95,12 @@
               <img :src="favicon.dataUrl" :alt="favicon.size + 'x' + favicon.size" class="mb-2 rounded border" style="width: 64px; height: 64px; object-contain;">
               <span class="text-sm">{{ favicon.size }}x{{ favicon.size }}</span>
               <a :href="favicon.dataUrl" :download="'favicon-' + favicon.size + 'x' + favicon.size + '.' + outputFormat" class="mt-1">
-                <el-button type="primary" size="small">下载</el-button>
+                <el-button type="primary" size="small">{{ t('tools.favicon.ui.download') }}</el-button>
               </a>
             </div>
           </div>
           <div class="flex justify-center mt-4">
-            <el-button type="success" @click="downloadAll" :disabled="faviconImages.length === 0">下载全部</el-button>
+            <el-button type="success" @click="downloadAll" :disabled="faviconImages.length === 0">{{ t('tools.favicon.ui.downloadAll') }}</el-button>
           </div>
         </el-card>
       </div>
@@ -112,14 +112,14 @@
     </div>
 
     <!-- 使用说明 -->
-    <ToolDetail title="使用说明">
+    <ToolDetail :title="t('tools.favicon.ui.instructions')">
       <el-text>
         <ul>
-          <li>上传一张图片，建议尺寸不小于 128x128px，以获得最佳效果。</li>
-          <li>选择需要生成的图标尺寸（16x16、32x32、48x48、64x64、128x128）。</li>
-          <li>选择输出格式（PNG 或 ICO）。</li>
-          <li>点击"生成图标"按钮，等待生成完成。</li>
-          <li>生成后可以下载单个尺寸或全部尺寸的图标。</li>
+          <li>{{ t('tools.favicon.ui.instruction1') }}</li>
+          <li>{{ t('tools.favicon.ui.instruction2') }}</li>
+          <li>{{ t('tools.favicon.ui.instruction3') }}</li>
+          <li>{{ t('tools.favicon.ui.instruction4') }}</li>
+          <li>{{ t('tools.favicon.ui.instruction5') }}</li>
         </ul>
       </el-text>
     </ToolDetail>
@@ -128,13 +128,16 @@
 
 <script setup lang="ts">
 import { ref, reactive } from 'vue';
+import { useI18n } from 'vue-i18n';
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue';
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue';
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
 
+const { t } = useI18n();
+
 const info = reactive({
-  title: "🎨 Favicon 在线制作",
+  title: t('tools.favicon.title'),
 });
 
 // 图片相关
@@ -193,7 +196,7 @@ const onFileChange = (uploadFile: any) => {
       loadImage(result);
     };
     reader.onerror = () => {
-      errorMsg.value = '文件读取失败，请重试。';
+      errorMsg.value = t('tools.favicon.ui.fileReadFailed');
     };
     reader.readAsDataURL(file);
   }
@@ -208,7 +211,7 @@ const loadImage = (url: string) => {
   };
   img.onerror = (e) => {
     console.error('图片加载错误:', e);
-    errorMsg.value = '图片加载失败，请重试。';
+    errorMsg.value = t('tools.favicon.ui.imageLoadFailed');
   };
   img.src = url;
 };
@@ -216,12 +219,12 @@ const loadImage = (url: string) => {
 // 生成 Favicon
 const generateFavicon = async () => {
   if (!originalImage.value) {
-    errorMsg.value = '请先上传图片。';
+    errorMsg.value = t('tools.favicon.ui.pleaseUploadImage');
     return;
   }
 
   if (selectedSizes.value.length === 0) {
-    errorMsg.value = '请选择至少一个尺寸。';
+    errorMsg.value = t('tools.favicon.ui.pleaseSelectSize');
     return;
   }
 
@@ -313,7 +316,7 @@ const downloadAll = async () => {
     const zipBlob = await zip.generateAsync({ type: 'blob' });
     saveAs(zipBlob, 'favicon-all.zip');
   } catch (err) {
-    errorMsg.value = '打包下载失败，请重试。';
+    errorMsg.value = t('tools.favicon.ui.packFailed');
     console.error(err);
   }
 };

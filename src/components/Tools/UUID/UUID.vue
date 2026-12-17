@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
 import { copy } from '@/utils/string'
 import { ElMessage } from 'element-plus'
 import { v4 as uuidv4 } from 'uuid'
+
+const { t } = useI18n()
+
 const info = reactive({
-  title: "UUID生成器",
+  title: t('tools.uuid.title'),
   resStr: '',
   pwNum: 1,
   autosize: {
@@ -19,7 +23,7 @@ const gen = () => {
   //生成数量验证
   if (info.pwNum > 100) {
     ElMessage({
-      message: "生成数量范围在1~100",
+      message: t('tools.uuid.ui.genCountRange'),
       type: "warning",
       duration: 1500
     })
@@ -50,13 +54,13 @@ const copyRes = async (resStr: string) => {
 
     <div class="p-4 rounded-2xl bg-white">
       <div>
-        <el-input v-model="info.pwNum" placeholder="范围1~100" class="" max="100" type="number">
-          <template #prepend>生成数量:</template>
+        <el-input v-model="info.pwNum" :placeholder="t('tools.uuid.ui.rangePlaceholder')" class="" max="100" type="number">
+          <template #prepend>{{ t('tools.uuid.ui.genCount') }}</template>
         </el-input>
       </div>
       <div class="mt-3 mb-3">
-        <el-button type="primary" @click="gen">生成UUID</el-button>
-        <el-button type="primary" @click="copyRes(info.resStr)">复制全部</el-button>
+        <el-button type="primary" @click="gen">{{ t('tools.uuid.ui.genUuid') }}</el-button>
+        <el-button type="primary" @click="copyRes(info.resStr)">{{ t('tools.uuid.ui.copyAll') }}</el-button>
       </div>
       <!-- res -->
       <div>
@@ -65,9 +69,9 @@ const copyRes = async (resStr: string) => {
     </div>
 
     <!-- desc -->
-    <ToolDetail title="描述">
+    <ToolDetail :title="t('tools.uuid.ui.description')">
       <el-text>
-        在线UUID批量生成
+        {{ t('tools.uuid.desc') }}
       </el-text> 
     </ToolDetail>
 

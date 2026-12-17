@@ -12,6 +12,7 @@ export const queryTools = [
           url: '/ip',
           cateId: 6,
           cate: '查询相关',
+          key: 'ip',
         },
         // {
         //   title: '网站favicon获取',

@@ -19,6 +19,7 @@ export function getToolsCate() {
           url: '/randompassword/',
           cateId: 2,
           cate: '开发运维',
+          key: 'randompassword',
         },
         {
           title: 'URL编码/解码',
@@ -27,6 +28,7 @@ export function getToolsCate() {
           url: '/urlencode/',
           cateId: 2,
           cate: '开发运维',
+          key: 'urlencode',
         },
         {
           title: 'UUID生成器',
@@ -35,6 +37,7 @@ export function getToolsCate() {
           url: '/uuid/',
           cateId: 2,
           cate: '开发运维',
+          key: 'uuid',
         },
         {
           title: '时间戳转换',
@@ -43,6 +46,7 @@ export function getToolsCate() {
           url: '/timetran/',
           cateId: 2,
           cate: '开发运维',
+          key: 'timetran',
         },
         {
           title: 'MD5在线加密/解密',
@@ -51,6 +55,7 @@ export function getToolsCate() {
           url: '/md5/',
           cateId: 2,
           cate: '开发运维',
+          key: 'md5',
         },
         {
           title: 'Json在线转换',
@@ -59,6 +64,7 @@ export function getToolsCate() {
           url: '/json/',
           cateId: 2,
           cate: '开发运维',
+          key: 'json',
         },
         {
           title: '正则测试工具',
@@ -67,6 +73,7 @@ export function getToolsCate() {
           url: '/reg/',
           cateId: 2,
           cate: '开发运维',
+          key: 'reg',
         },
         {
           title: 'Unicode转中文',
@@ -75,6 +82,7 @@ export function getToolsCate() {
           url: '/unicode/',
           cateId: 2,
           cate: '开发运维',
+          key: 'unicode',
         },
         {
           title: 'HTTP状态码',
@@ -83,6 +91,7 @@ export function getToolsCate() {
           url: '/httpstatuscode/',
           cateId: 2,
           cate: '开发运维',
+          key: 'httpstatuscode',
         },
         {
           title: 'JWT解析',
@@ -91,6 +100,7 @@ export function getToolsCate() {
           url: '/jwt/',
           cateId: 2,
           cate: '开发运维',
+          key: 'jwt',
         },
         {
           title: 'html实体转义',
@@ -99,6 +109,7 @@ export function getToolsCate() {
           url: '/htmlentity/',
           cateId: 2,
           cate: '开发运维',
+          key: 'htmlentity',
         },
         {
           title: 'js代码格式化/压缩',
@@ -107,6 +118,7 @@ export function getToolsCate() {
           url: '/jsforamt/',
           cateId: 2,
           cate: '开发运维',
+          key: 'jsforamt',
         },
         {
           title: 'Html代码格式化',
@@ -115,6 +127,7 @@ export function getToolsCate() {
           url: '/htmlformat/',
           cateId: 2,
           cate: '开发运维',
+          key: 'htmlformat',
         },
         {
           title: 'Css代码格式化/压缩',
@@ -123,6 +136,7 @@ export function getToolsCate() {
           url: '/cssformat/',
           cateId: 2,
           cate: '开发运维',
+          key: 'cssformat',
         },
         {
           title: '子网掩码',
@@ -131,6 +145,7 @@ export function getToolsCate() {
           url: '/subnet/',
           cateId: 2,
           cate: '开发运维',
+          key: 'subnet',
         }
       ]
     },
@@ -145,7 +160,8 @@ export function getToolsCate() {
           desc: '文本差异比对支持中文、英文、代码比对',
           url: '/diff/',
           cateId: 3,
-          cate: '文本处理'
+          cate: '文本处理',
+          key: 'diff',
         },
         {
           title: 'markdown编辑器',
@@ -153,7 +169,8 @@ export function getToolsCate() {
           desc: '在线创建或编辑markdown, 实时预览，导出markdown',
           url: '/markdown/',
           cateId: 3,
-          cate: '文本处理'
+          cate: '文本处理',
+          key: 'markdown',
         },
         {
           title: '字数统计',
@@ -162,6 +179,7 @@ export function getToolsCate() {
           url: '/wordcount/',
           cateId: 3,
           cate: '文本处理',
+          key: 'wordcount',
         },
         {
           title: '文本去重',
@@ -170,6 +188,7 @@ export function getToolsCate() {
           url: '/textremoveduplicate/',
           cateId: 3,
           cate: '文本处理',
+          key: 'textremoveduplicate',
         },
         {
           title: 'ASCII字形生成器',
@@ -178,6 +197,7 @@ export function getToolsCate() {
           url: '/asciiFont/',
           cateId: 3,
           cate: '文本处理',
+          key: 'asciiFont',
         },
         {
           title: '在线文本编辑/HTML获取',
@@ -185,7 +205,8 @@ export function getToolsCate() {
           desc: '在线富文本编辑, html实时预览，在线编辑文本，文本编辑获取html',
           url: '/textedit/',
           cateId: 3,
-          cate: '文本处理'
+          cate: '文本处理',
+          key: 'textedit',
         },
       ]
     },
@@ -200,7 +221,8 @@ export function getToolsCate() {
           desc: '在线生成带logo、透明、艺术的二维码',
           url: '/qrcode/',
           cateId: 5,
-          cate: '图片处理'
+          cate: '图片处理',
+          key: 'qrcode',
         },
         {
           title: '二维码识别',
@@ -208,7 +230,8 @@ export function getToolsCate() {
           desc: '在线识别二维码，支持扫描本地图片或上传图片',
           url: '/unqrcode/',
           cateId: 5,
-          cate: '图片处理'
+          cate: '图片处理',
+          key: 'unqrcode',
         },
         {
           title: '在线图片处理',
@@ -217,6 +240,7 @@ export function getToolsCate() {
           url: '/signimage/',
           cateId: 5,
           cate: '图片处理',
+          key: 'signimage',
         },
         {
           title: '文本转图片',
@@ -224,7 +248,8 @@ export function getToolsCate() {
           desc: '把文本转换成图片，生成长图，具有超多个性文字排版',
           url: '/texttoimg/',
           cateId: 5,
-          cate: '图片处理'
+          cate: '图片处理',
+          key: 'texttoimg',
         },
         {
           title: '图片分割',
@@ -233,6 +258,7 @@ export function getToolsCate() {
           url: '/imgcut/',
           cateId: 5,
           cate: '图片处理',
+          key: 'imgcut',
         },
       ]
     },
@@ -247,7 +273,8 @@ export function getToolsCate() {
           desc: '可定制范围内进行随机数字，可用于抽奖、点名等用途',
           url: '/random/',
           cateId: 9,
-          cate: '选择随机'
+          cate: '选择随机',
+          key: 'random',
         },
         {
           title: '帮我决定',
@@ -255,7 +282,8 @@ export function getToolsCate() {
           desc: '选择困难，难以决定，今天吃什么，现在做什么，自定义选项都给你安排的明明白白',
           url: '/decision/',
           cateId: 9,
-          cate: '选择随机'
+          cate: '选择随机',
+          key: 'decision',
         },
         {
           title: '抛硬币',
@@ -264,6 +292,7 @@ export function getToolsCate() {
           url: '/coin/',
           cateId: 9,
           cate: '选择随机',
+          key: 'coin',
         },
         {
           title: '投骰子',
@@ -272,6 +301,7 @@ export function getToolsCate() {
           url: '/dice/',
           cateId: 9,
           cate: '选择随机',
+          key: 'dice',
         },
       ]
     },

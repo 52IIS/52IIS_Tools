@@ -10,7 +10,8 @@ export const otherTools = [
           desc: '在线数字一键转换成人民币大写，中文大写转换数字',
           url: '/numbertochinese/',
           cateId: 9,
-          cate: '其他工具'
+          cate: '其他工具',
+          key: 'numbertochinese',
         },
         {
           title: '手持弹幕',
@@ -19,6 +20,7 @@ export const otherTools = [
           url: '/barrage/',
           cateId: 9,
           cate: '其他工具',
+          key: 'barrage',
         },
         {
           title: '色板',
@@ -26,7 +28,8 @@ export const otherTools = [
           desc: '包含纯色、渐变与阶梯色和常用色彩组合',
           url: '/palettes/',
           cateId: 9,
-          cate: '其他工具'
+          cate: '其他工具',
+          key: 'palettes',
         },
         {
           title: 'Color选择器',
@@ -34,7 +37,8 @@ export const otherTools = [
           desc: '颜色选择器、在各种颜色空间如十六进制、rgb、hsl、css等等之间转换颜色',
           url: '/colorpicker/',
           cateId: 9,
-          cate: '其他工具'
+          cate: '其他工具',
+          key: 'colorpicker',
         },
         {
           title: 'M3U8播放器',
@@ -42,7 +46,8 @@ export const otherTools = [
           desc: 'M3U8视频播放器，支持播放M3U8格式的视频',
           url: '/m3u8player/',
           cateId: 9,
-          cate: '其他工具'
+          cate: '其他工具',
+          key: 'm3u8player',
         },
         {
           title: 'favicon在线制作',
@@ -50,7 +55,8 @@ export const otherTools = [
           desc: '将图片转换为favicon，生成ico格式的favicon',
           url: '/favicon/',
           cateId: 9,
-          cate: '其他工具'
+          cate: '其他工具',
+          key: 'favicon',
         },
         {
           title: 'base64照片互相转换',
@@ -58,7 +64,8 @@ export const otherTools = [
           desc: '将图片转换为base64编码，或将base64编码转换为图片',
           url: '/base64/',
           cateId: 9,
-          cate: '其他工具'
+          cate: '其他工具',
+          key: 'base64',
         },
         {
           title: '摩斯电码',
@@ -66,7 +73,8 @@ export const otherTools = [
           desc: '支持中文的摩斯电码编码解码',
           url: '/morse/',
           cateId: 9,
-          cate: '其他工具'
+          cate: '其他工具',
+          key: 'morse',
         },
         {
           title: '常用进制转换',
@@ -74,7 +82,8 @@ export const otherTools = [
           desc: '在线进制转换工具,可在2到64进制之间相互转换',
           url: '/scaletran/',
           cateId: 9,
-          cate: '其他工具'
+          cate: '其他工具',
+          key: 'scaletran',
         },
         {
           title: 'ASCII码表',
@@ -82,7 +91,8 @@ export const otherTools = [
           desc: 'ASCII码表,控制代码、标准ASCII字符和非标准ASCII字符对照表',
           url: '/ascii/',
           cateId: 9,
-          cate: '其他工具'
+          cate: '其他工具',
+          key: 'ascii',
         },
       ]
     }

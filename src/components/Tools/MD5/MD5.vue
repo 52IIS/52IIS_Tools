@@ -1,11 +1,16 @@
 <script setup lang="ts">
-import { reactive } from 'vue'
+import { reactive, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
 import { Md5 } from 'ts-md5'
 import { copy } from '@/utils/string'
+
+const { t } = useI18n()
+
+const title = computed(() => t('tools.md5.title'))
+
 const info = reactive({
-  title: "MD5在线加密/解密",
   encryptStr: '',
   encryptUpper32: '',
   encryptLower32: '',
@@ -67,7 +72,7 @@ const decrypt = () => {
   // 检查输入格式
   if (input.length === 32) {
     // 32位格式
-    inputType = input === input.toUpperCase() ? '32位大写' : '32位小写'
+    inputType = input === input.toUpperCase() ? t('tools.md5.ui.upper32') : t('tools.md5.ui.lower32')
     
     // 直接匹配32位小写
     if (baseDecryptMap[inputLower]) {
@@ -75,7 +80,7 @@ const decrypt = () => {
     }
   } else if (input.length === 16) {
     // 16位格式
-    inputType = input === input.toUpperCase() ? '16位大写' : '16位小写'
+    inputType = input === input.toUpperCase() ? t('tools.md5.ui.upper16') : t('tools.md5.ui.lower16')
     
     // 尝试匹配16位部分
     for (const [md532, plaintext] of Object.entries(baseDecryptMap)) {
@@ -87,7 +92,15 @@ const decrypt = () => {
     }
   } else {
     // 格式不正确
-    info.decryptResult = '输入格式不正确\n\n支持的格式：\n1. 32位大写字符串\n2. 32位小写字符串\n3. 16位大写字符串\n4. 16位小写字符串'
+    const lines = [
+      `${t('tools.md5.ui.invalidFormat')}\n`,
+      `${t('tools.md5.ui.supportedFormats')}：`,
+      `1. ${t('tools.md5.ui.formatUpper32')}`,
+      `2. ${t('tools.md5.ui.formatLower32')}`,
+      `3. ${t('tools.md5.ui.formatUpper16')}`,
+      `4. ${t('tools.md5.ui.formatLower16')}`
+    ]
+    info.decryptResult = lines.join('\n')
     return
   }
   
@@ -103,12 +116,12 @@ const decrypt = () => {
     const isValid = [verifyMd5Lower32, verifyMd5Upper32, verifyMd5Lower16, verifyMd5Upper16].includes(input)
     
     if (isValid) {
-      info.decryptResult = `${result}\n\n验证信息：\n- 输入格式：${inputType}\n- 解密结果已验证，与原始明文匹配`
+      info.decryptResult = t('tools.md5.ui.decryptVerifySuccess', { result, inputType })
     } else {
-      info.decryptResult = '解密结果验证失败，请重试'
+      info.decryptResult = t('tools.md5.ui.decryptVerifyFail')
     }
   } else {
-    info.decryptResult = '未找到匹配的明文\n\n提示：\n1. MD5是单向哈希函数，理论上不可逆\n2. 本工具仅能解密常见简单字符串\n3. 支持格式：32位大小写、16位大小写'
+    info.decryptResult = t('tools.md5.ui.noMatchFound')
   }
 }
 
@@ -131,54 +144,54 @@ const copyRes = async (resStr: string) => {
 
 <template>
   <div class="flex flex-col flex-1 mt-3">
-    <DetailHeader :title="info.title"></DetailHeader>
+    <DetailHeader :title="title"></DetailHeader>
 
     <!-- 加密区域 -->
     <div class="p-4 mb-4 bg-white rounded-2xl">
-      <div class="mb-2 text-xl font-bold">MD5加密</div>
+      <div class="mb-2 text-xl font-bold">{{ t('tools.md5.ui.md5Encrypt') }}</div>
       <div>
-        <el-input v-model="info.encryptStr" :rows="5" type="textarea" placeholder="请输入加密内容"></el-input>
+        <el-input v-model="info.encryptStr" :rows="5" type="textarea" :placeholder="t('tools.md5.ui.encryptPlaceholder')"></el-input>
       </div>
       
       <div class="mt-4">
-        <el-button type="primary" @click="encrypt()" >加密</el-button>
-        <el-button @click="clear()">清空输入框</el-button>
+        <el-button type="primary" @click="encrypt()" >{{ t('tools.md5.ui.encrypt') }}</el-button>
+        <el-button @click="clear()">{{ t('tools.md5.ui.clearInput') }}</el-button>
       </div>
 
       <div class="w-[30rem]">
         <el-input :value="info.encryptUpper32" class="mt-4" readonly>
           <template #prepend>
-            <el-text>32位大写</el-text>
+            <el-text>{{ t('tools.md5.ui.upper32') }}</el-text>
           </template>
           <template #append>
-            <el-button @click="copyRes(info.encryptUpper32)">复制</el-button>
+            <el-button @click="copyRes(info.encryptUpper32)">{{ t('tools.md5.ui.copy') }}</el-button>
           </template>
         </el-input>
 
         <el-input :value="info.encryptLower32" class="mt-2" readonly>
           <template #prepend>
-            <el-text>32位小写</el-text>
+            <el-text>{{ t('tools.md5.ui.lower32') }}</el-text>
           </template>
           <template #append>
-            <el-button @click="copyRes(info.encryptLower32)">复制</el-button>
+            <el-button @click="copyRes(info.encryptLower32)">{{ t('tools.md5.ui.copy') }}</el-button>
           </template>
         </el-input>
 
         <el-input :value="info.encryptUpper16" class="mt-2" readonly>
           <template #prepend>
-            <el-text>16位大写</el-text>
+            <el-text>{{ t('tools.md5.ui.upper16') }}</el-text>
           </template>
           <template #append>
-            <el-button @click="copyRes(info.encryptUpper16)">复制</el-button>
+            <el-button @click="copyRes(info.encryptUpper16)">{{ t('tools.md5.ui.copy') }}</el-button>
           </template>
         </el-input>
 
         <el-input :value="info.encryptLower16" class="mt-2" readonly>
           <template #prepend>
-            <el-text>16位小写</el-text>
+            <el-text>{{ t('tools.md5.ui.lower16') }}</el-text>
           </template>
           <template #append>
-            <el-button @click="copyRes(info.encryptLower16)">复制</el-button>
+            <el-button @click="copyRes(info.encryptLower16)">{{ t('tools.md5.ui.copy') }}</el-button>
           </template>
         </el-input>
       </div>
@@ -186,53 +199,53 @@ const copyRes = async (resStr: string) => {
     
     <!-- 解密区域 -->
     <div class="p-4 bg-white rounded-2xl">
-      <div class="mb-2 text-xl font-bold">MD5解密</div>
+      <div class="mb-2 text-xl font-bold">{{ t('tools.md5.ui.md5Decrypt') }}</div>
       <div>
-        <el-input v-model="info.decryptStr" :rows="3" type="textarea" placeholder="请输入MD5密文"></el-input>
+        <el-input v-model="info.decryptStr" :rows="3" type="textarea" :placeholder="t('tools.md5.ui.decryptPlaceholder')"></el-input>
       </div>
       
       <div class="mt-4">
-        <el-button type="success" @click="decrypt()" >解密</el-button>
-        <el-button @click="clearDecrypt()">清空输入框</el-button>
+        <el-button type="success" @click="decrypt()" >{{ t('tools.md5.ui.decrypt') }}</el-button>
+        <el-button @click="clearDecrypt()">{{ t('tools.md5.ui.clearInput') }}</el-button>
       </div>
 
       <div class="w-[30rem]" v-if="info.decryptResult">
         <el-input :value="info.decryptResult" class="mt-4" readonly type="textarea" :rows="info.decryptResult.includes('\n') ? 5 : 1">
           <template #prepend>
-            <el-text>解密结果</el-text>
+            <el-text>{{ t('tools.md5.ui.decryptResult') }}</el-text>
           </template>
           <template #append>
-            <el-button @click="copyRes(info.decryptResult)">复制</el-button>
+            <el-button @click="copyRes(info.decryptResult)">{{ t('tools.md5.ui.copy') }}</el-button>
           </template>
         </el-input>
       </div>
     </div>
 
     <!-- desc -->
-    <ToolDetail title="描述">
+    <ToolDetail :title="t('tools.md5.ui.description')">
       <el-text>
-        在线md5加密/解密工具,支持32位和16位MD5密文生成与解密
+        {{ t('tools.md5.desc') }}
       </el-text> 
     </ToolDetail>
     
-    <ToolDetail title="支持格式">
+    <ToolDetail :title="t('tools.md5.ui.supportedFormats')">
       <el-text>
         <ul>
-          <li>32位大写字符串（如：E10ADC3949BA59ABBE56E057F20F883E）</li>
-          <li>32位小写字符串（如：e10adc3949ba59abbe56e057f20f883e）</li>
-          <li>16位大写字符串（如：49BA59ABBE56E057）</li>
-          <li>16位小写字符串（如：49ba59abbe56e057）</li>
+          <li>{{ t('tools.md5.ui.formatUpper32') }}</li>
+          <li>{{ t('tools.md5.ui.formatLower32') }}</li>
+          <li>{{ t('tools.md5.ui.formatUpper16') }}</li>
+          <li>{{ t('tools.md5.ui.formatLower16') }}</li>
         </ul>
       </el-text> 
     </ToolDetail>
     
-    <ToolDetail title="说明">
+    <ToolDetail :title="t('tools.md5.ui.note')">
       <el-text>
         <ul>
-          <li>MD5是单向哈希函数，理论上不可逆</li>
-          <li>解密功能基于彩虹表查询实现，仅能破解常见简单密码</li>
-          <li>本工具会自动验证解密结果与原始明文的匹配性</li>
-          <li>支持的输入格式：32位大小写、16位大小写</li>
+          <li>{{ t('tools.md5.ui.noteItem1') }}</li>
+          <li>{{ t('tools.md5.ui.noteItem2') }}</li>
+          <li>{{ t('tools.md5.ui.noteItem3') }}</li>
+          <li>{{ t('tools.md5.ui.noteItem4') }}</li>
         </ul>
       </el-text> 
     </ToolDetail>

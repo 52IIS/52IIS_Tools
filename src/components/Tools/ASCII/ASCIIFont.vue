@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { reactive, ref, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
 import { copy } from '@/utils/string'
 import { DocumentCopy } from '@element-plus/icons-vue'
 
+const { t } = useI18n()
+
 const info = reactive({
-  title: "ASCII艺术字生成器",
+  title: t('tools.asciiFont.title'),
 })
 
 // 输入文本
@@ -560,10 +563,10 @@ const fontList = Object.entries(fonts).map(([key, value]) => ({
       <div class="p-6 bg-white rounded-lg shadow-md">
         <!-- 输入区域 -->
         <div class="mb-6">
-          <el-text class="block mb-2 text-lg font-medium">输入文本</el-text>
+          <el-text class="block mb-2 text-lg font-medium">{{ t('tools.asciiFont.ui.inputText') }}</el-text>
           <el-input 
             v-model="inputText" 
-            placeholder="请输入英文字母或数字" 
+            :placeholder="t('tools.asciiFont.ui.textPlaceholder')" 
             class="w-full"
             maxlength="20"
             show-word-limit
@@ -572,8 +575,8 @@ const fontList = Object.entries(fonts).map(([key, value]) => ({
 
         <!-- 字体选择 -->
         <div class="mb-6">
-          <el-text class="block mb-2 text-lg font-medium">选择字体</el-text>
-          <el-select v-model="selectedFont" placeholder="请选择字体" class="w-64">
+          <el-text class="block mb-2 text-lg font-medium">{{ t('tools.asciiFont.ui.selectFont') }}</el-text>
+          <el-select v-model="selectedFont" :placeholder="t('tools.asciiFont.ui.fontPlaceholder')" class="w-64">
             <el-option 
               v-for="font in fontList" 
               :key="font.value" 
@@ -585,7 +588,7 @@ const fontList = Object.entries(fonts).map(([key, value]) => ({
 
         <!-- 预览区域 -->
         <div class="mb-6">
-          <el-text class="block mb-2 text-lg font-medium">预览</el-text>
+          <el-text class="block mb-2 text-lg font-medium">{{ t('tools.asciiFont.ui.preview') }}</el-text>
           <div class="overflow-x-auto p-4 bg-gray-50 rounded-md">
             <pre class="font-mono text-sm whitespace-pre-wrap">{{ asciiArt }}</pre>
           </div>
@@ -595,21 +598,16 @@ const fontList = Object.entries(fonts).map(([key, value]) => ({
         <div class="flex gap-3">
           <el-button type="primary" @click="copyAsciiArt">
             <el-icon><DocumentCopy /></el-icon>
-            复制
+            {{ t('tools.asciiFont.ui.copy') }}
           </el-button>
         </div>
       </div>
 
       <!-- 工具说明 -->
       <div class="mt-6">
-        <ToolDetail title="说明">
+        <ToolDetail :title="t('tools.asciiFont.ui.description')">
           <el-text>
-            <ul>
-              <li>支持输入英文字母和数字</li>
-              <li>提供多种ASCII字体选择</li>
-              <li>生成的ASCII艺术字可直接复制使用</li>
-              <li>建议输入不超过20个字符以获得最佳效果</li>
-            </ul>
+            {{ t('tools.asciiFont.desc') }}
           </el-text> 
         </ToolDetail>
       </div>

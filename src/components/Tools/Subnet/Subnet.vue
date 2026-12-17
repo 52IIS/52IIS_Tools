@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
 import { copy } from '@/utils/string'
 
+const { t } = useI18n()
+
 // 响应式数据
 const info = reactive({
-  title: "子网掩码工具",
+  title: t('tools.subnet.title'),
 })
 
 // 输入和输出
@@ -99,7 +102,7 @@ const calculateSubnet = () => {
     
     if (inputType.value === 'ip-cidr') {
       if (!validateCidr(ipCidr.value)) {
-        throw new Error('请输入有效的CIDR格式（如：192.168.1.1/24）')
+        throw new Error(t('tools.subnet.ui.invalidCidr'))
       }
       
       const [ipPart, cidrPart] = ipCidr.value.split('/')
@@ -109,11 +112,11 @@ const calculateSubnet = () => {
       subnetMask.value = mask
     } else {
       if (!validateIp(ipCidr.value.split('/')[0])) {
-        throw new Error('请输入有效的IP地址')
+        throw new Error(t('tools.subnet.ui.invalidIp'))
       }
       
       if (!validateSubnetMask(subnetMask.value)) {
-        throw new Error('请输入有效的子网掩码')
+        throw new Error(t('tools.subnet.ui.invalidSubnetMask'))
       }
       
       ip = ipCidr.value.split('/')[0]
@@ -156,7 +159,7 @@ const calculateSubnet = () => {
     result.wildcardMask = wildcardMask
     
   } catch (e) {
-    errorMessage.value = e instanceof Error ? e.message : '计算错误'
+    errorMessage.value = e instanceof Error ? e.message : t('tools.subnet.ui.calculationError')
   }
 }
 
@@ -194,8 +197,8 @@ calculateSubnet()
       <!-- 输入类型切换 -->
       <div class="flex mb-4">
         <el-radio-group v-model="inputType" @change="calculateSubnet">
-          <el-radio-button label="ip-cidr">CIDR格式</el-radio-button>
-          <el-radio-button label="subnet-mask">子网掩码</el-radio-button>
+          <el-radio-button label="ip-cidr">{{ t('tools.subnet.ui.cidrFormat') }}</el-radio-button>
+          <el-radio-button label="subnet-mask">{{ t('tools.subnet.ui.subnetMaskFormat') }}</el-radio-button>
         </el-radio-group>
       </div>
       
@@ -204,14 +207,14 @@ calculateSubnet()
         <div>
           <el-input
             v-model="ipCidr"
-            placeholder="请输入CIDR格式（如：192.168.1.1/24）"
+            :placeholder="t('tools.subnet.ui.cidrPlaceholder')"
             @input="calculateSubnet"
           />
         </div>
         <div>
           <el-input
             v-model="subnetMask"
-            placeholder="请输入子网掩码（如：255.255.255.0）"
+            :placeholder="t('tools.subnet.ui.subnetMaskPlaceholder')"
             @input="calculateSubnet"
           />
         </div>
@@ -224,19 +227,19 @@ calculateSubnet()
       
       <!-- 操作按钮 -->
       <div class="mt-4">
-        <el-button type="primary" @click="calculateSubnet">重新计算</el-button>
-        <el-button @click="clearInput">清空</el-button>
+        <el-button type="primary" @click="calculateSubnet">{{ t('tools.subnet.ui.recalculate') }}</el-button>
+        <el-button @click="clearInput">{{ t('tools.subnet.ui.clear') }}</el-button>
       </div>
     </div>
 
     <!-- 结果展示区域 -->
     <div class="p-4 mt-3 bg-white rounded-2xl">
-      <h3 class="mb-4 text-lg font-semibold">计算结果</h3>
+      <h3 class="mb-4 text-lg font-semibold">{{ t('tools.subnet.ui.resultTitle') }}</h3>
       
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div>
           <el-descriptions border :column="1" size="small">
-            <el-descriptions-item label="网络地址">
+            <el-descriptions-item :label="t('tools.subnet.ui.networkAddress')">
               <div class="flex items-center">
                 <span>{{ result.networkAddress }}</span>
                 <el-button 
@@ -245,11 +248,11 @@ calculateSubnet()
                   @click="copyResult(result.networkAddress)"
                   class="ml-2"
                 >
-                  复制
+                  {{ t('tools.subnet.ui.copy') }}
                 </el-button>
               </div>
             </el-descriptions-item>
-            <el-descriptions-item label="广播地址">
+            <el-descriptions-item :label="t('tools.subnet.ui.broadcastAddress')">
               <div class="flex items-center">
                 <span>{{ result.broadcastAddress }}</span>
                 <el-button 
@@ -258,11 +261,11 @@ calculateSubnet()
                   @click="copyResult(result.broadcastAddress)"
                   class="ml-2"
                 >
-                  复制
+                  {{ t('tools.subnet.ui.copy') }}
                 </el-button>
               </div>
             </el-descriptions-item>
-            <el-descriptions-item label="子网掩码">
+            <el-descriptions-item :label="t('tools.subnet.ui.subnetMask')">
               <div class="flex items-center">
                 <span>{{ result.subnetMask }}</span>
                 <el-button 
@@ -271,11 +274,11 @@ calculateSubnet()
                   @click="copyResult(result.subnetMask)"
                   class="ml-2"
                 >
-                  复制
+                  {{ t('tools.subnet.ui.copy') }}
                 </el-button>
               </div>
             </el-descriptions-item>
-            <el-descriptions-item label="CIDR">
+            <el-descriptions-item :label="t('tools.subnet.ui.cidr')">
               <div class="flex items-center">
                 <span>{{ result.cidr }}</span>
                 <el-button 
@@ -284,7 +287,7 @@ calculateSubnet()
                   @click="copyResult(result.cidr)"
                   class="ml-2"
                 >
-                  复制
+                  {{ t('tools.subnet.ui.copy') }}
                 </el-button>
               </div>
             </el-descriptions-item>
@@ -292,7 +295,7 @@ calculateSubnet()
         </div>
         <div>
           <el-descriptions border :column="1" size="small">
-            <el-descriptions-item label="可用IP范围">
+            <el-descriptions-item :label="t('tools.subnet.ui.ipRange')">
               <div class="flex items-center">
                 <span>{{ result.ipRange }}</span>
                 <el-button 
@@ -301,17 +304,17 @@ calculateSubnet()
                   @click="copyResult(result.ipRange)"
                   class="ml-2"
                 >
-                  复制
+                  {{ t('tools.subnet.ui.copy') }}
                 </el-button>
               </div>
             </el-descriptions-item>
-            <el-descriptions-item label="总主机数">
+            <el-descriptions-item :label="t('tools.subnet.ui.totalHosts')">
               <span>{{ result.totalHosts }}</span>
             </el-descriptions-item>
-            <el-descriptions-item label="可用主机数">
+            <el-descriptions-item :label="t('tools.subnet.ui.usableHosts')">
               <span>{{ result.usableHosts }}</span>
             </el-descriptions-item>
-            <el-descriptions-item label="通配符掩码">
+            <el-descriptions-item :label="t('tools.subnet.ui.wildcardMask')">
               <div class="flex items-center">
                 <span>{{ result.wildcardMask }}</span>
                 <el-button 
@@ -320,7 +323,7 @@ calculateSubnet()
                   @click="copyResult(result.wildcardMask)"
                   class="ml-2"
                 >
-                  复制
+                  {{ t('tools.subnet.ui.copy') }}
                 </el-button>
               </div>
             </el-descriptions-item>
@@ -330,19 +333,19 @@ calculateSubnet()
     </div>
 
     <!-- 描述 -->
-    <ToolDetail title="描述">
+    <ToolDetail :title="t('tools.subnet.ui.description')">
       <el-text>
-        子网掩码工具，提供子网掩码转换和子网掩码计算功能。支持CIDR格式和子网掩码格式的输入，可以计算网络地址、广播地址、可用IP范围、主机数量等信息。
+        {{ t('tools.subnet.ui.toolDesc') }}
       </el-text>
     </ToolDetail>
 
     <!-- 使用说明 -->
-    <ToolDetail title="使用说明">
+    <ToolDetail :title="t('tools.subnet.ui.instructions')">
       <ul class="pl-5 space-y-1 list-disc">
-        <li>选择输入类型：CIDR格式或子网掩码格式</li>
-        <li>输入IP地址和CIDR（如：192.168.1.1/24）或子网掩码（如：255.255.255.0）</li>
-        <li>系统会自动计算并显示子网信息</li>
-        <li>可以点击复制按钮复制各结果项</li>
+        <li>{{ t('tools.subnet.ui.instruction1') }}</li>
+        <li>{{ t('tools.subnet.ui.instruction2') }}</li>
+        <li>{{ t('tools.subnet.ui.instruction3') }}</li>
+        <li>{{ t('tools.subnet.ui.instruction4') }}</li>
       </ul>
     </ToolDetail>
 

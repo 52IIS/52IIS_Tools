@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import { reactive,ref,onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
 import { escape, unescape } from 'lodash';
 import { copy } from '@/utils/string'
+
+const { t } = useI18n()
+
 const info = reactive({
-  title: "HTML实体转义",
+  title: t('tools.htmlentity.title'),
 })
 
 const content = ref('')
@@ -39,12 +43,12 @@ onMounted(() => {
 
     <div class="p-4 rounded-2xl bg-white ">
       <div class="mb-6">
-        <el-input v-model="content" :rows="10" type="textarea" placeholder="请输入内容" @change="parser"></el-input>
+        <el-input v-model="content" :rows="10" type="textarea" :placeholder="t('tools.htmlentity.ui.contentPlaceholder')" @change="parser"></el-input>
         <div class="mt-3">
-          <el-button type="primary" @click="parser('toEntity')">HTML转实体</el-button>
-          <el-button type="primary" @click="parser('toHTML')">实体转HTML</el-button>
-          <el-button type="primary" @click="copy(cleanContent)">复制结果</el-button>
-          <el-button type="primary" @click="clear">清除</el-button>
+          <el-button type="primary" @click="parser('toEntity')">{{ t('tools.htmlentity.ui.htmlToEntity') }}</el-button>
+          <el-button type="primary" @click="parser('toHTML')">{{ t('tools.htmlentity.ui.entityToHtml') }}</el-button>
+          <el-button type="primary" @click="copy(cleanContent)">{{ t('tools.htmlentity.ui.copyResult') }}</el-button>
+          <el-button type="primary" @click="clear">{{ t('tools.htmlentity.ui.clear') }}</el-button>
         </div>
       </div>
 
@@ -54,9 +58,9 @@ onMounted(() => {
 
 
       <!-- desc -->
-      <ToolDetail title="描述">
+      <ToolDetail :title="t('tools.htmlentity.ui.description')">
         <el-text>
-          html实体转义，实体转义成html
+          {{ t('tools.htmlentity.desc') }}
         </el-text> 
       </ToolDetail>
     </div>

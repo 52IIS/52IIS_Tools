@@ -1,16 +1,14 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
-// import { copy } from '@/utils/string'
+
+const { t } = useI18n()
+
 const info = reactive({
   title: "tool name",
 })
-
-//copy
-// const copyRes = async (resStr: string) => {
-//   copy(resStr)
-// }
 </script>
 
 <template>
@@ -22,7 +20,7 @@ const info = reactive({
     </div>
 
     <!-- desc -->
-    <ToolDetail title="描述">
+    <ToolDetail :title="t('common.description')">
       <el-text>
         示例...
       </el-text> 

@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, reactive } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { VideoPause,VideoPlay,CopyDocument } from '@element-plus/icons-vue'
 import { Jh_getTimeStamp,Jh_timeStampToTime,Jh_convertTimeStamp } from '@/utils/time'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
 import { copy } from '@/utils/string'
+
+const { t } = useI18n()
+
 const info = reactive({
-  title: "⏱️ 时间戳转换",
+  title: t('tools.timetran.title'),
   nowTime: Jh_getTimeStamp(),
   isPlay: true,
   waitTimeStamp: Jh_getTimeStamp(),//待转换的时间戳
@@ -18,11 +22,11 @@ const info = reactive({
   tranOptions: [
     {
       value: '0',
-      label: '毫秒(ms)'
+      label: t('tools.timetran.ui.milliseconds')
     },
     {
       value: '1',
-      label: '秒(s)'
+      label: t('tools.timetran.ui.seconds')
     }
   ]
 })
@@ -97,18 +101,18 @@ const copyTranTimeStamp = async () => {
     <DetailHeader :title="info.title"></DetailHeader>
     <div class="flex flex-col p-4 bg-white rounded-2xl">
       <div class="flex flex-direction">
-        <el-text class="mr-2 w-12">现在</el-text>
+        <el-text class="mr-2 w-12">{{ t('tools.timetran.ui.now') }}</el-text>
         <el-button class="mr-3" link @click="copyRes()">{{ info.nowTime }} <el-icon class="mr-1 ml-1"><CopyDocument /></el-icon></el-button>
-        <el-button v-if="info.isPlay" type="danger" link class="flex items-center" @click="isPlayChange()"><el-icon class="mr-1" size="16"><VideoPlay/></el-icon>停止</el-button>
-        <el-button v-else="info.isPlay" type="primary" link class="flex items-center" @click="isPlayChange()"><el-icon class="mr-1" size="16"><VideoPause /></el-icon>开始</el-button>
+        <el-button v-if="info.isPlay" type="danger" link class="flex items-center" @click="isPlayChange()"><el-icon class="mr-1" size="16"><VideoPlay/></el-icon>{{ t('tools.timetran.ui.stop') }}</el-button>
+        <el-button v-else="info.isPlay" type="primary" link class="flex items-center" @click="isPlayChange()"><el-icon class="mr-1" size="16"><VideoPause /></el-icon>{{ t('tools.timetran.ui.start') }}</el-button>
       </div>
 
       <div class="flex justify-start mt-4 flex-direction">
-        <el-text class="mr-2 w-12">时间戳</el-text>
-        <el-input v-model="info.waitTimeStamp" class="h-8 mr-2 w-60 max-w-[30%]" placeholder="毫秒/秒">
+        <el-text class="mr-2 w-12">{{ t('tools.timetran.ui.timestamp') }}</el-text>
+        <el-input v-model="info.waitTimeStamp" class="h-8 mr-2 w-60 max-w-[30%]" :placeholder="t('tools.timetran.ui.msSec')">
         </el-input> 
-        <el-button class="mr-2 max-w-[25%]" @click="timeTran('toDate')">转换</el-button>
-        <el-input v-model="info.tranDate" class="h-8 w-72 mr-2 max-w-[30%]" placeholder="北京时间">
+        <el-button class="mr-2 max-w-[25%]" @click="timeTran('toDate')">{{ t('tools.timetran.ui.convert') }}</el-button>
+        <el-input v-model="info.tranDate" class="h-8 w-72 mr-2 max-w-[30%]" :placeholder="t('tools.timetran.ui.beijingTime')">
           <template #append>
             <el-button :icon="CopyDocument" @click="copyTranDate()" :disabled="!info.tranDate" />
           </template>
@@ -116,10 +120,10 @@ const copyTranTimeStamp = async () => {
       </div>
 
       <div class="flex justify-start mt-4 flex-direction">
-        <el-text class="mr-2 w-12">时间</el-text>
+        <el-text class="mr-2 w-12">{{ t('tools.timetran.ui.time') }}</el-text>
         <el-date-picker v-model="info.waitDate" type="datetime" class="h-8 mr-2 w-60 max-w-[30%]" format="YYYY-MM-DD HH:mm:ss" value-format="YYYY-MM-DD HH:mm:ss" /> 
-        <el-button class="mr-2 max-w-[25%]" @click="timeTran('toStamp')">转换</el-button>
-        <el-input v-model="info.tranTimeStamp" :value="info.tranTimeStamp == 0 ? '' : info.tranTimeStamp" class="h-8 w-72 mr-2 max-w-[30%]" placeholder="时间戳">
+        <el-button class="mr-2 max-w-[25%]" @click="timeTran('toStamp')">{{ t('tools.timetran.ui.convert') }}</el-button>
+        <el-input v-model="info.tranTimeStamp" :value="info.tranTimeStamp == 0 ? '' : info.tranTimeStamp" class="h-8 w-72 mr-2 max-w-[30%]" :placeholder="t('tools.timetran.ui.timestampPlaceholder')">
           <template #prepend>
             <el-select v-model="info.chooseTranStampOption" placeholder="Select"  class="trantimestamp-select">
               <el-option
@@ -138,9 +142,9 @@ const copyTranTimeStamp = async () => {
     </div>
 
     <!-- desc -->
-    <ToolDetail title="描述">
+    <ToolDetail :title="t('tools.timetran.ui.description')">
       <el-text>
-        时间戳，是从1970年1月1日（UTC/GMT的午夜）开始所经过的秒数（不考虑闰秒），用于表示一个时间点。然而，这种格式对于人类阅读并不友好，因此需要转换成可读的日期和时间格式。这个工具能够将时间戳快速转换为人类可读的日期时间格式，同时也支持反向转换，即将日期时间转换为时间戳。<br>
+        {{ t('tools.timetran.desc') }}
       </el-text> 
     </ToolDetail>
 

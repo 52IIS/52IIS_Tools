@@ -1,20 +1,23 @@
 <script setup lang="ts">
-import { onMounted } from 'vue';
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 const props = defineProps({
   title: {
     type: String,
-    default: '描述'
+    default: ''
   }
 })
 
-onMounted(() => {
-})
+const displayTitle = computed(() => props.title || t('common.description'))
 </script>
 
 <template>
   <!-- desc -->
   <div class="mt-3 rounded-2xl bg-white p-4">
-    <el-divider content-position="left">{{ props.title }}</el-divider>
+    <el-divider content-position="left">{{ displayTitle }}</el-divider>
     <div class="m-4">
       <slot></slot>
     </div> 

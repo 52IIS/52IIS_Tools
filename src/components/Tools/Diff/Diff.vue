@@ -1,19 +1,17 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
 import { CodeDiff } from "v-code-diff";
-// import { copy } from '@/utils/string'
-const info = reactive({
-  title: "文本对比",
-  leftTxt: '旧文本',
-  rightTxt: '新文本'
-})
 
-//copy
-// const copyRes = async (resStr: string) => {
-//   copy(resStr)
-// }
+const { t } = useI18n()
+
+const info = reactive({
+  title: t('tools.diff.title'),
+  leftTxt: t('tools.diff.ui.leftText'),
+  rightTxt: t('tools.diff.ui.rightText')
+})
 </script>
 
 <template>
@@ -34,9 +32,9 @@ const info = reactive({
     </div>
 
     <!-- desc -->
-    <ToolDetail title="描述">
+    <ToolDetail :title="t('tools.diff.ui.description')">
       <el-text>
-        在线文本差异比对支持中文、英文、代码比对，不限制字数轻松比对文本。
+        {{ t('tools.diff.desc') }}
       </el-text> 
     </ToolDetail>
 

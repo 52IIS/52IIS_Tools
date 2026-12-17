@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
 import { ElMessage } from 'element-plus'
@@ -8,61 +9,68 @@ import { isBinary, isOctal, isDecimal, isHexadecimal } from '@/utils/verify'
 import { InfoFilled } from '@element-plus/icons-vue'
 import { scale58ToBase, scale62ToBase, scale64ToBase, baseToScale58, baseToScale62, baseToScale64 } from '@/utils/math'
 
+const { t } = useI18n()
+
 const info = reactive({
-  title: "常用进制转换",
+  title: t('tools.scaletran.title'),
   content: '',
   chooseTranOptions: '10',
   tranOptions: [
     {
       value: '2',
-      label: '2进制',
+      label: '',
       tranValue: '',
       desc: '',
     },
     {
       value: '8',
-      label: '8进制',
+      label: '',
       tranValue: '',
       desc: '',
     },
     {
       value: '10',
-      label: '10进制',
+      label: '',
       tranValue: '',
       desc: '',
     },
     {
       value: '16',
-      label: '16进制',
+      label: '',
       tranValue: '',
       desc: '',
     },
     {
       value: '32',
-      label: '32进制',
+      label: '',
       tranValue: '',
       desc: '数字 + 大写字母，不包含 ILOU 字符',
     },
     {
       value: '58',
-      label: '58进制',
+      label: '',
       tranValue: '',
       desc: '数字 + 大小写字母，不包含 0OlI 字符',
     },
     {
       value: '62',
-      label: '62进制',
+      label: '',
       tranValue: '',
       desc: '数字 + 大小写字母',
     },
     {
       value: '64',
-      label: '64进制',
+      label: '',
       tranValue: '',
       desc: '数字 + 大小写字母以及两个特殊字符 +/',
     },
   ]
 })
+
+// Set labels after initialization using i18n
+for (const opt of info.tranOptions) {
+  opt.label = t('tools.scaletran.ui.base', { n: opt.value })
+}
 
 //高进制转换10进制 - int
 const tailScaleToBase = (content: string, scale: number): number => {
@@ -79,7 +87,7 @@ const tailScaleToBase = (content: string, scale: number): number => {
       break;
     default:
       ElMessage({
-        message: "参数错误",
+        message: t('tools.scaletran.ui.paramError'),
         type: "warning",
         duration: 1500
       })
@@ -102,7 +110,7 @@ const baseToTailScale = (num: number, scale: number): string => {
       break;
     default:
       ElMessage({
-        message: "参数错误",
+        message: t('tools.scaletran.ui.paramError'),
         type: "warning",
         duration: 1500
       })
@@ -114,7 +122,7 @@ const baseToTailScale = (num: number, scale: number): string => {
 const tranCheck = () => {
   if (!info.content) {
     ElMessage({
-      message: "请输入转换数值",
+      message: t('tools.scaletran.ui.enterValue'),
       type: "warning",
       duration: 1500
     })
@@ -123,7 +131,7 @@ const tranCheck = () => {
 
   if (info.chooseTranOptions == '2' && isBinary(info.content) == false) {
     ElMessage({
-      message: "不是二进制值",
+      message: t('tools.scaletran.ui.notBaseValue', { base: info.chooseTranOptions }),
       type: "warning",
       duration: 1500
     })
@@ -132,7 +140,7 @@ const tranCheck = () => {
 
   if (info.chooseTranOptions == '8' && isOctal(info.content) == false) {
     ElMessage({
-      message: "不是八进制值",
+      message: t('tools.scaletran.ui.notBaseValue', { base: info.chooseTranOptions }),
       type: "warning",
       duration: 1500
     })
@@ -141,7 +149,7 @@ const tranCheck = () => {
 
   if (info.chooseTranOptions == '10' && isDecimal(info.content) == false) {
     ElMessage({
-      message: "不是十进制值",
+      message: t('tools.scaletran.ui.notBaseValue', { base: info.chooseTranOptions }),
       type: "warning",
       duration: 1500
     })
@@ -150,7 +158,7 @@ const tranCheck = () => {
 
   if (info.chooseTranOptions == '16' && isHexadecimal(info.content) == false) {
     ElMessage({
-      message: "不是十六进制值",
+      message: t('tools.scaletran.ui.notBaseValue', { base: info.chooseTranOptions }),
       type: "warning",
       duration: 1500
     })
@@ -213,12 +221,12 @@ const copyRes = async (index: any) => {
           </el-input>
         </div>
         
-        <el-button type="primary" @click="tran()">转换</el-button>
+        <el-button type="primary" @click="tran()">{{ t('tools.scaletran.ui.convert') }}</el-button>
       </div>
 
       <div class="mt-3 min-h-md bg-gray-100 p-3 mb-3 flex flex-col">
         <el-table :data="info.tranOptions" border style="width: 100%">
-          <el-table-column prop="label" label="进制" width="120">
+          <el-table-column prop="label" :label="t('tools.scaletran.ui.baseLabel')" width="120">
             <template #default="scope">
               <div class="flex items-center">
                 <span class="mr-1">{{ scope.row.label }}</span>
@@ -232,8 +240,8 @@ const copyRes = async (index: any) => {
               </div>
             </template>
           </el-table-column>
-          <el-table-column prop="tranValue" label="结果"/>
-          <el-table-column prop="" label="操作" width="60">
+          <el-table-column prop="tranValue" :label="t('tools.scaletran.ui.result')"/>
+          <el-table-column prop="" :label="t('tools.scaletran.ui.action')" width="60">
             <template #default="scope">
               <el-button
                 link
@@ -241,7 +249,7 @@ const copyRes = async (index: any) => {
                 size="small"
                 @click.prevent="copyRes(scope.$index)"
               >
-                复制
+                {{ t('tools.scaletran.ui.copy') }}
               </el-button>
             </template>
           </el-table-column>
@@ -250,9 +258,9 @@ const copyRes = async (index: any) => {
     </div>
     
     <!-- desc -->
-    <ToolDetail title="描述">
+    <ToolDetail :title="t('tools.scaletran.ui.description')">
       <el-text>
-        进位制其实是一种记数的方式，所以也称为进位记数法/位值计数法，可以用有限的数字符号代表所有的数值。 可使用数字符号的数目称为基数（英文：radix）或底数，基数为n，即可称n进位制，简称n进制。 例如平常生活中我们经常用到的十进制，就是使用10个阿拉伯数字0-9进行记数，所以它的基数就是10，称为十进制。
+        {{ t('tools.scaletran.desc') }}
       </el-text> 
     </ToolDetail>
 

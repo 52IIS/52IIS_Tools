@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { reactive, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
 import { copy } from '@/utils/string'
 
+const { t } = useI18n()
+
 const info = reactive({
-  title: "文本去重",
+  title: t('tools.textremoveduplicate.title'),
   content: '',
   tranRes: '',
 })
@@ -41,8 +44,8 @@ const copyRes = async () => {
       </div>
 
       <div class="mt-4">
-        <el-button type="primary" @click="copyRes">复制结果</el-button>
-        <el-button type="danger" @click="clear">清空内容</el-button>
+        <el-button type="primary" @click="copyRes">{{ t('tools.textremoveduplicate.ui.copyResult') }}</el-button>
+        <el-button type="danger" @click="clear">{{ t('tools.textremoveduplicate.ui.clearContent') }}</el-button>
       </div>
 
       <div class="mt-3 min-h-md bg-gray-100 p-3 mb-3">
@@ -51,9 +54,9 @@ const copyRes = async () => {
     </div>
 
     <!-- desc -->
-    <ToolDetail title="描述">
+    <ToolDetail :title="t('tools.textremoveduplicate.ui.description')">
       <el-text>
-        可以删除或去除文本或字符串中的重复行
+        {{ t('tools.textremoveduplicate.desc') }}
       </el-text> 
     </ToolDetail>
 

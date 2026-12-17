@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
 import { copy } from '@/utils/string'
 
+const { t } = useI18n()
+
 const info = reactive({
-  title: "URL编码/解码",
+  title: t('tools.urlencode.title'),
   content: '',
   tranRes: '',
 })
@@ -45,10 +48,10 @@ const copyRes = async () => {
       </div>
 
       <div class="mt-4 flex flex-wrap gap-2 button-container">
-        <el-button type="primary" @click="toEncode">UrlEncode编码</el-button>
-        <el-button type="primary" @click="toDecode">UrlDecode解码</el-button>
-        <el-button type="primary" @click="copyRes">复制结果</el-button>
-        <el-button type="danger" @click="clear">清空内容</el-button>
+        <el-button type="primary" @click="toEncode">{{ t('tools.urlencode.ui.urlEncode') }}</el-button>
+        <el-button type="primary" @click="toDecode">{{ t('tools.urlencode.ui.urlDecode') }}</el-button>
+        <el-button type="primary" @click="copyRes">{{ t('tools.urlencode.ui.copyResult') }}</el-button>
+        <el-button type="danger" @click="clear">{{ t('tools.urlencode.ui.clearContent') }}</el-button>
       </div>
 
       <div class="mt-3 min-h-md bg-gray-100 p-3 mb-3">
@@ -57,9 +60,9 @@ const copyRes = async () => {
     </div>
 
     <!-- desc -->
-    <ToolDetail title="描述">
+    <ToolDetail :title="t('tools.urlencode.ui.description')">
       <el-text>
-        在线url编码，在线url解码工具
+        {{ t('tools.urlencode.desc') }}
       </el-text> 
     </ToolDetail>
 

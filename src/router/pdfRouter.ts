@@ -22,6 +22,17 @@ export const pdfRoute = [
       description: '将多张照片合并为一个PDF文档',
     }
   },
+  // 身份证照片制作 PDF
+  {
+    path: '/idcardpdf',
+    component: () => import('@/components/Tools/IdCardPdf/IdCardPdf.vue'),
+    name: 'IdCardPdf',
+    meta: {
+      title: "身份证照片制作PDF",
+      keywords: '身份证照片制作PDF,身份证复印件,身份证正反面合成PDF,身份证打印',
+      description: '上传身份证人像面和国徽面照片，自由缩放、旋转和拖动调整位置，添加声明与水印，一键导出可打印的PDF。',
+    }
+  },
   {
     path: '/pdfmerge',
     component: () => import('@/components/Tools/PdfMerge/PdfMerge.vue'),

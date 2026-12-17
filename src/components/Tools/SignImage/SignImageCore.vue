@@ -1,85 +1,88 @@
 <script setup> 
 import { ref, onMounted, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 import 'tui-image-editor/dist/tui-image-editor.css'
 // import 'tui-color-picker/dist/tui-color-picker.css'
 import { base64ToBlod } from '@/utils/file'
 import ImageEditor from 'tui-image-editor'
 
-// 中文菜单
-const locale_zh = {
-  ZoomIn: '放大',
-  ZoomOut: '缩小',
-  Hand: '手掌',
-  History: '历史',
-  Resize: '调整宽高',
-  Crop: '裁剪',
-  DeleteAll: '全部删除',
-  Delete: '删除',
-  Undo: '撤销',
-  Redo: '反撤销',
-  Reset: '重置',
-  Flip: '镜像',
-  Rotate: '旋转',
-  Draw: '画',
-  Shape: '形状标注',
-  Icon: '图标标注',
-  Text: '文字标注',
-  Mask: '遮罩',
-  Filter: '滤镜',
-  Bold: '加粗',
-  Italic: '斜体',
-  Underline: '下划线',
-  Left: '左对齐',
-  Center: '居中',
-  Right: '右对齐',
-  Color: '颜色',
-  'Text size': '字体大小',
-  Custom: '自定义',
-  Square: '正方形',
-  Apply: '应用',
-  Cancel: '取消',
-  'Flip X': 'X 轴',
-  'Flip Y': 'Y 轴',
-  Range: '区间',
-  Stroke: '描边',
-  Fill: '填充',
-  Circle: '圆',
-  Triangle: '三角',
-  Rectangle: '矩形',
-  Free: '曲线',
-  Straight: '直线',
-  Arrow: '箭头',
-  'Arrow-2': '箭头2',
-  'Arrow-3': '箭头3',
-  'Star-1': '星星1',
-  'Star-2': '星星2',
-  Polygon: '多边形',
-  Location: '定位',
-  Heart: '心形',
-  Bubble: '气泡',
-  'Custom icon': '自定义图标',
-  'Load Mask Image': '加载蒙层图片',
-  Grayscale: '灰度',
-  Blur: '模糊',
-  Sharpen: '锐化',
-  Emboss: '浮雕',
-  'Remove White': '除去白色',
-  Distance: '距离',
-  Brightness: '亮度',
-  Noise: '噪音',
-  'Color Filter': '彩色滤镜',
-  Sepia: '棕色',
-  Sepia2: '棕色2',
-  Invert: '负片',
-  Pixelate: '像素化',
-  Threshold: '阈值',
-  Tint: '色调',
-  Multiply: '正片叠底',
-  Blend: '混合色',
-  Width: '宽度',
-  Height: '高度',
-  'Lock Aspect Ratio': '锁定宽高比例'
-}
+const { t } = useI18n()
+
+// 构建本地化语言对象
+const getLocale = () => ({
+  ZoomIn: t('tools.signimage.ui.zoomIn'),
+  ZoomOut: t('tools.signimage.ui.zoomOut'),
+  Hand: t('tools.signimage.ui.hand'),
+  History: t('tools.signimage.ui.history'),
+  Resize: t('tools.signimage.ui.resize'),
+  Crop: t('tools.signimage.ui.crop'),
+  DeleteAll: t('tools.signimage.ui.deleteAll'),
+  Delete: t('tools.signimage.ui.delete'),
+  Undo: t('tools.signimage.ui.undo'),
+  Redo: t('tools.signimage.ui.redo'),
+  Reset: t('tools.signimage.ui.reset'),
+  Flip: t('tools.signimage.ui.flip'),
+  Rotate: t('tools.signimage.ui.rotate'),
+  Draw: t('tools.signimage.ui.draw'),
+  Shape: t('tools.signimage.ui.shape'),
+  Icon: t('tools.signimage.ui.icon'),
+  Text: t('tools.signimage.ui.text'),
+  Mask: t('tools.signimage.ui.mask'),
+  Filter: t('tools.signimage.ui.filter'),
+  Bold: t('tools.signimage.ui.bold'),
+  Italic: t('tools.signimage.ui.italic'),
+  Underline: t('tools.signimage.ui.underline'),
+  Left: t('tools.signimage.ui.left'),
+  Center: t('tools.signimage.ui.center'),
+  Right: t('tools.signimage.ui.right'),
+  Color: t('tools.signimage.ui.color'),
+  'Text size': t('tools.signimage.ui.textSize'),
+  Custom: t('tools.signimage.ui.custom'),
+  Square: t('tools.signimage.ui.square'),
+  Apply: t('tools.signimage.ui.apply'),
+  Cancel: t('tools.signimage.ui.cancel'),
+  'Flip X': t('tools.signimage.ui.flipX'),
+  'Flip Y': t('tools.signimage.ui.flipY'),
+  Range: t('tools.signimage.ui.range'),
+  Stroke: t('tools.signimage.ui.stroke'),
+  Fill: t('tools.signimage.ui.fill'),
+  Circle: t('tools.signimage.ui.circle'),
+  Triangle: t('tools.signimage.ui.triangle'),
+  Rectangle: t('tools.signimage.ui.rectangle'),
+  Free: t('tools.signimage.ui.free'),
+  Straight: t('tools.signimage.ui.straight'),
+  Arrow: t('tools.signimage.ui.arrow'),
+  'Arrow-2': t('tools.signimage.ui.arrow2'),
+  'Arrow-3': t('tools.signimage.ui.arrow3'),
+  'Star-1': t('tools.signimage.ui.star1'),
+  'Star-2': t('tools.signimage.ui.star2'),
+  Polygon: t('tools.signimage.ui.polygon'),
+  Location: t('tools.signimage.ui.location'),
+  Heart: t('tools.signimage.ui.heart'),
+  Bubble: t('tools.signimage.ui.bubble'),
+  'Custom icon': t('tools.signimage.ui.customIcon'),
+  'Load Mask Image': t('tools.signimage.ui.loadMaskImage'),
+  Grayscale: t('tools.signimage.ui.grayscale'),
+  Blur: t('tools.signimage.ui.blur'),
+  Sharpen: t('tools.signimage.ui.sharpen'),
+  Emboss: t('tools.signimage.ui.emboss'),
+  'Remove White': t('tools.signimage.ui.removeWhite'),
+  Distance: t('tools.signimage.ui.distance'),
+  Brightness: t('tools.signimage.ui.brightness'),
+  Noise: t('tools.signimage.ui.noise'),
+  'Color Filter': t('tools.signimage.ui.colorFilter'),
+  Sepia: t('tools.signimage.ui.sepia'),
+  Sepia2: t('tools.signimage.ui.sepia2'),
+  Invert: t('tools.signimage.ui.invert'),
+  Pixelate: t('tools.signimage.ui.pixelate'),
+  Threshold: t('tools.signimage.ui.threshold'),
+  Tint: t('tools.signimage.ui.tint'),
+  Multiply: t('tools.signimage.ui.multiply'),
+  Blend: t('tools.signimage.ui.blend'),
+  Width: t('tools.signimage.ui.width'),
+  Height: t('tools.signimage.ui.height'),
+  'Lock Aspect Ratio': t('tools.signimage.ui.lockAspectRatio')
+})
 
 // 画布组件自定义样式
 const customTheme = {
@@ -198,7 +201,7 @@ const init = ()=> {
       menu: ['resize', 'crop', 'rotate', 'draw', 'shape', 'icon', 'text', 'filter'], // 底部菜单按钮列表 隐藏镜像flip和遮罩mask
       initMenu: 'none', // 默认打开的菜单项
       menuBarPosition: 'left', // 菜单所在的位置
-      locale: locale_zh, // 本地化语言为中文
+      locale: getLocale(), // 本地化语言
       theme: customTheme // 自定义样式
     },
     cssMaxWidth: 400, // canvas 最大宽度
@@ -231,4 +234,3 @@ defineExpose({
 
 <style lang="scss" scoped>
 </style>
-

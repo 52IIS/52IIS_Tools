@@ -1,37 +1,10 @@
 <script setup lang="ts">
-// 友情连接数据
-const links = [
-  {
-    name: '吾爱IIS',
-    url: 'https://www.52iis.com',
-    description: '专注于IIS服务器、ASP.NET、.NET Core等技术分享'
-  },
-  {
-    name: '吾爱IIS - 在线免费PS',
-    url: 'https://ps.52iis.com',
-    description: '一个在线轻量级ps，提供在线免费使用，无需安装、配置、维护，直接在浏览器中使用即可。'
-  },
-  {
-    name: '奥多工具箱',
-    url: 'https://www.aodo.net',
-    description: '奥多工具箱，提供json格式化、json压缩、md5加密、解密、二维码、正则表达式、照片压缩、pdf合并、pdf拆分、pdf加密、pdf解密、pdf压缩、pdf解压缩、pdf转换、pdf、等工具功能'
-  },
-  {
-    name: 'Web-Tool',
-    url: 'https://tools.ranblogs.com/',
-    description: 'Web-Tool在线工具箱，一个轻量的在线工具箱'
-  },
-  {
-    name: 'GitHub',
-    url: 'https://www.github.com/52IIS/52IIS_Tools',
-    description: '52IIS_Tools项目仓库'
-  },
-  {
-    name: 'OTOClaw一键龙虾',
-    url: 'https://www.otoclaw.com',
-    description: 'OTOClaw是One-Touch OpenClaw的缩写，提供一键安装部署龙虾的便捷解决方案，快速上手，一键整合包，简化配置，让复杂的部署变得简单。'
-  }
-]
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t, tm } = useI18n()
+
+const links = computed(() => tm('linkPage.links') as { name: string; url: string; desc: string }[])
 
 // 打开链接
 const openLink = (url: string) => {
@@ -44,7 +17,7 @@ const openLink = (url: string) => {
     <article class="overflow-hidden bg-white rounded-lg shadow-md">
       <!-- 头部区域 -->
       <div class="p-6 text-white bg-gradient-to-r from-blue-500 to-purple-600">
-        <h1 class="text-3xl font-bold">友情连接</h1>
+        <h1 class="text-3xl font-bold">{{ t('linkPage.title') }}</h1>
       </div>
       
       <!-- 内容区域 -->
@@ -53,7 +26,7 @@ const openLink = (url: string) => {
         <section class="mb-10">
           <div class="max-w-none prose">
             <p class="leading-relaxed text-gray-700">
-              以下是我们的友情连接，欢迎访问这些优质网站：
+              {{ t('linkPage.intro') }}
             </p>
           </div>
         </section>
@@ -76,7 +49,7 @@ const openLink = (url: string) => {
                   {{ link.name }}
                 </el-link>
               </h3>
-              <p class="mt-2 text-gray-600">{{ link.description }}</p>
+              <p class="mt-2 text-gray-600">{{ link.desc }}</p>
               <el-button 
                 class="mt-4" 
                 type="primary" 
@@ -84,7 +57,7 @@ const openLink = (url: string) => {
                 plain
                 @click="openLink(link.url)"
               >
-                访问网站
+                {{ t('common.visitSite') }}
               </el-button>
             </div>
           </div>
@@ -93,15 +66,15 @@ const openLink = (url: string) => {
         <!-- 申请友链 -->
         <section class="mb-6">
           <h2 class="flex items-center mb-4 text-2xl font-bold text-gray-800">
-            申请友链
+            {{ t('linkPage.applyTitle') }}
           </h2>
           <div class="max-w-none prose">
             <p class="leading-relaxed text-gray-700">
-              如果您希望与我们交换友情连接，请通过以下方式联系我们：
+              {{ t('linkPage.applyDesc') }}
             </p>
             <div class="p-4 mt-4 bg-blue-50 rounded border-l-4 border-blue-500">
               <p class="text-blue-700">
-                请发送邮件至：micz518@qq.com，主题注明「友链申请」，并提供您的网站信息。
+                {{ t('linkPage.applyContact') }}
               </p>
             </div>
           </div>
@@ -113,7 +86,7 @@ const openLink = (url: string) => {
         <div class="flex flex-col justify-between items-center md:flex-row">
           <p class="text-sm text-gray-600">
             <el-link href="https://www.52iis.com" target="_blank" type="primary">
-              吾爱IIS - 52IIS.COM
+              {{ t('site.title') }}
             </el-link>
             © {{ new Date().getFullYear() }}
           </p>

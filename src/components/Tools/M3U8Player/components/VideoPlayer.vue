@@ -8,37 +8,37 @@
           v-if="!isRecording" 
           class="record-btn start-record" 
           @click="startRecording"
-          title="开始录制"
+          :title="t('tools.m3u8player.ui.startRecord')"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
             <path d="M10.5 3.5a2.5 2.5 0 0 1 5 0v9a2.5 2.5 0 0 1-5 0v-9z"/>
             <path d="M8 16A8 8 0 1 1 8 0a8 8 0 0 1 0 16zm7-8A7 7 0 1 0 1 8a7 7 0 0 0 14 0z"/>
           </svg>
-          开始录制
+          {{ t('tools.m3u8player.ui.startRecord') }}
         </button>
         <button 
           v-else 
           class="record-btn stop-record" 
           @click="stopRecording"
-          title="结束录制"
+          :title="t('tools.m3u8player.ui.stopRecord')"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
             <path d="M5.5 3.5A1.5 1.5 0 0 1 7 2h2a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 9 14H7a1.5 1.5 0 0 1-1.5-1.5v-9z"/>
             <path d="M8 16A8 8 0 1 1 8 0a8 8 0 0 1 0 16zm7-8A7 7 0 1 0 1 8a7 7 0 0 0 14 0z"/>
           </svg>
-          结束录制
+          {{ t('tools.m3u8player.ui.stopRecord') }}
         </button>
         <button 
           v-if="recordedBlob" 
           class="record-btn download-record" 
           @click="downloadRecordedVideo"
-          title="下载录制视频"
+          :title="t('tools.m3u8player.ui.downloadRecord')"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
             <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
             <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
           </svg>
-          下载录制
+          {{ t('tools.m3u8player.ui.downloadRecordBtn') }}
         </button>
       </div>
       
@@ -55,7 +55,7 @@
             <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
             <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
           </svg>
-          下载原格式视频
+          {{ t('tools.m3u8player.ui.downloadOriginal') }}
         </button>
         
         <!-- MP4下载按钮 -->
@@ -69,7 +69,7 @@
             <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zM1 8a7 7 0 1 1 14 0A7 7 0 0 1 1 8z"/>
             <path d="M7.5 5.5v5l4-2.5z"/>
           </svg>
-          下载MP4格式
+          {{ t('tools.m3u8player.ui.downloadMp4') }}
         </button>
       </div>
       
@@ -86,8 +86,11 @@
 
 <script setup lang="ts">
 import { ref, watch, onMounted, onBeforeUnmount } from 'vue';
+import { useI18n } from 'vue-i18n';
 import Hls from 'hls.js';
 import type { VideoSource } from '@/types/video';
+
+const { t } = useI18n();
 
 interface Props {
   source: VideoSource;
@@ -172,32 +175,27 @@ const downloadVideo = async () => {
   if (!currentVideo.value.url || isDownloadingOriginal.value) return;
 
   try {
-    // 检查网络连接
     if (!checkNetwork()) {
-      throw new Error('网络连接已断开，请检查网络设置');
+      throw new Error(t('tools.m3u8player.ui.networkDisconnected'));
     }
     
     isDownloadingOriginal.value = true;
     
-    // 验证URL有效性
     const url = new URL(currentVideo.value.url);
     
-    // 先获取m3u8文件内容，然后转换为Blob对象强制下载
     const response = await fetch(url.href);
     if (!response.ok) {
-      throw new Error(`获取m3u8文件失败: ${response.status}`);
+      throw new Error(`${t('tools.m3u8player.ui.m3u8FetchFailed')}: ${response.status}`);
     }
     
     const blob = await response.blob();
     const blobUrl = URL.createObjectURL(blob);
     
-    // 创建下载链接
     const link = document.createElement('a');
     link.href = blobUrl;
     link.download = `${currentVideo.value.name || 'video'}.m3u8`;
     document.body.appendChild(link);
     
-    // 使用click事件下载
     const clickEvent = new MouseEvent('click', {
       view: window,
       bubbles: true,
@@ -205,17 +203,15 @@ const downloadVideo = async () => {
     });
     link.dispatchEvent(clickEvent);
     
-    // 清理资源
     setTimeout(() => {
       document.body.removeChild(link);
       URL.revokeObjectURL(blobUrl);
     }, 100);
     
-    // 模拟延迟，确保动画效果可见
     await new Promise(resolve => setTimeout(resolve, 500));
   } catch (error) {
-    console.error('下载失败:', error);
-    alert(`原格式视频下载失败: ${(error as Error).message}`);
+    console.error(t('tools.m3u8player.ui.downloadFailed'), error);
+    alert(`${t('tools.m3u8player.ui.downloadOriginal')}${t('tools.m3u8player.ui.downloadFailed')}: ${(error as Error).message}`);
   } finally {
     isDownloadingOriginal.value = false;
   }
@@ -229,10 +225,8 @@ const parseM3u8 = async (url: string): Promise<string[]> => {
     const lines = text.split('\n');
     const tsUrls: string[] = [];
     
-    // 提取所有.ts文件URL
     for (const line of lines) {
       if (line.trim().endsWith('.ts')) {
-        // 如果是相对路径，转换为绝对路径
         const tsUrl = line.trim().startsWith('http') ? line.trim() : new URL(line.trim(), url).href;
         tsUrls.push(tsUrl);
       }
@@ -261,9 +255,6 @@ const downloadTsSegment = async (url: string): Promise<Blob> => {
 
 // 合并ts片段为MP4文件
 const mergeTsSegments = (segments: Blob[]): Blob => {
-  // 由于浏览器端限制，我们无法直接将ts片段合并为MP4
-  // 这里我们将ts片段合并为一个Blob，文件扩展名仍为.mp4
-  // 实际应用中，可能需要使用WebAssembly或服务器端转换
   return new Blob(segments, { type: 'video/mp4' });
 };
 
@@ -272,18 +263,15 @@ const downloadAsMp4 = async () => {
   if (!currentVideo.value.url || isDownloadingMp4.value) return;
 
   try {
-    // 检查网络连接
     if (!checkNetwork()) {
-      throw new Error('网络连接已断开，请检查网络设置');
+      throw new Error(t('tools.m3u8player.ui.networkDisconnected'));
     }
     
     isDownloadingMp4.value = true;
     mp4DownloadProgress.value = 0;
     
-    // 验证URL有效性
     const baseUrl = new URL(currentVideo.value.url);
     
-    // 步骤1: 解析m3u8文件，获取ts片段URL
     mp4DownloadProgress.value = 10;
     const tsUrls = await parseM3u8(baseUrl.href);
     
@@ -291,29 +279,24 @@ const downloadAsMp4 = async () => {
       throw new Error('未找到ts片段');
     }
     
-    // 步骤2: 下载所有ts片段
     mp4DownloadProgress.value = 20;
     const totalSegments = tsUrls.length;
     const downloadedSegments: Blob[] = [];
     
     for (let i = 0; i < totalSegments; i++) {
-      // 检查网络连接
       if (!checkNetwork()) {
-        throw new Error('网络连接已断开，下载中断');
+        throw new Error(t('tools.m3u8player.ui.networkDisconnected'));
       }
       
       const segment = await downloadTsSegment(tsUrls[i]);
       downloadedSegments.push(segment);
       
-      // 更新进度
       mp4DownloadProgress.value = 20 + Math.round((i + 1) / totalSegments * 60);
     }
     
-    // 步骤3: 合并ts片段为MP4文件
     mp4DownloadProgress.value = 80;
     const mp4Blob = mergeTsSegments(downloadedSegments);
     
-    // 步骤4: 下载MP4文件
     mp4DownloadProgress.value = 90;
     const blobUrl = URL.createObjectURL(mp4Blob);
     const link = document.createElement('a');
@@ -321,7 +304,6 @@ const downloadAsMp4 = async () => {
     link.download = `${currentVideo.value.name || 'video'}_${new Date().toISOString().slice(0, 19).replace(/:/g, '-')}.mp4`;
     document.body.appendChild(link);
     
-    // 使用click事件下载
     const clickEvent = new MouseEvent('click', {
       view: window,
       bubbles: true,
@@ -329,7 +311,6 @@ const downloadAsMp4 = async () => {
     });
     link.dispatchEvent(clickEvent);
     
-    // 清理资源
     setTimeout(() => {
       document.body.removeChild(link);
       URL.revokeObjectURL(blobUrl);
@@ -337,19 +318,15 @@ const downloadAsMp4 = async () => {
     
     mp4DownloadProgress.value = 100;
     
-    // 重置状态
     setTimeout(() => {
       isDownloadingMp4.value = false;
       mp4DownloadProgress.value = 0;
     }, 500);
     
   } catch (error) {
-    console.error('MP4下载失败:', error);
-    // 使用更友好的错误提示方式
-    const errorMsg = `MP4下载失败: ${(error as Error).message}`;
+    console.error(t('tools.m3u8player.ui.mp4DownloadFailed'), error);
+    const errorMsg = `${t('tools.m3u8player.ui.mp4DownloadFailed')}: ${(error as Error).message}`;
     console.error(errorMsg);
-    
-    // 可以替换为更友好的UI提示，如Toast组件
     alert(errorMsg);
     
     isDownloadingMp4.value = false;
@@ -367,26 +344,21 @@ const startRecording = async () => {
   if (!videoRef.value || isRecording.value) return;
 
   try {
-    // 创建MediaStream
     const stream = (videoRef.value as any).captureStream();
     
-    // 创建MediaRecorder
     mediaRecorder.value = new MediaRecorder(stream, {
       mimeType: 'video/webm; codecs=vp9'
     });
 
-    // 清空之前的录制数据
     recordedChunks.value = [];
     recordedBlob.value = null;
 
-    // 监听数据可用事件
     mediaRecorder.value.ondataavailable = (event) => {
       if (event.data.size > 0) {
         recordedChunks.value.push(event.data);
       }
     };
 
-    // 开始录制
     mediaRecorder.value.start();
     isRecording.value = true;
     console.log('开始录制');
@@ -400,13 +372,10 @@ const stopRecording = () => {
   if (!mediaRecorder.value || !isRecording.value) return;
 
   try {
-    // 结束录制
     mediaRecorder.value.stop();
     isRecording.value = false;
     
-    // 监听录制结束事件
     mediaRecorder.value.onstop = () => {
-      // 创建录制的Blob对象
       recordedBlob.value = new Blob(recordedChunks.value, {
         type: 'video/webm'
       });
@@ -437,7 +406,6 @@ onBeforeUnmount(() => {
     hls.value.destroy();
   }
   
-  // 确保录制已停止
   if (mediaRecorder.value && isRecording.value) {
     stopRecording();
   }

@@ -4,10 +4,10 @@
 
     <div class="p-4 bg-white rounded-2xl">
       <div class="mb-3">
-        <el-text type="info">对PDF文档进行页面管理：删除不需要的页面，或在指定位置插入其他PDF的页面。</el-text>
+        <el-text type="info">{{ t('tools.pdfpage.ui.desc1') }}</el-text>
       </div>
       <div class="mb-3">
-        <el-text type="info">所有操作均在浏览器本地完成，不上传服务器，保护您的隐私。</el-text>
+        <el-text type="info">{{ t('tools.pdfpage.ui.desc2') }}</el-text>
       </div>
       <div class="flex flex-wrap gap-2 items-center mb-3">
         <el-upload
@@ -17,7 +17,7 @@
           :on-change="onFileChange"
           :show-file-list="false"
         >
-          <el-button type="primary">选择PDF文件</el-button>
+          <el-button type="primary">{{ t('tools.pdfpage.ui.selectPdfFile') }}</el-button>
         </el-upload>
         <el-upload
           v-if="pdfDoc"
@@ -27,9 +27,9 @@
           :on-change="onInsertFileChange"
           :show-file-list="false"
         >
-          <el-button type="success">插入PDF页面</el-button>
+          <el-button type="success">{{ t('tools.pdfpage.ui.insertPdfPage') }}</el-button>
         </el-upload>
-        <el-button v-if="pdfDoc" type="warning" @click="resetAll">重新选择</el-button>
+        <el-button v-if="pdfDoc" type="warning" @click="resetAll">{{ t('tools.pdfpage.ui.reselect') }}</el-button>
       </div>
 
       <div v-if="loading" class="mt-3">
@@ -39,11 +39,11 @@
       <div v-if="pdfDoc && pages.length" class="mt-3">
         <div class="flex flex-wrap gap-2 items-center mb-3">
           <el-button type="primary" @click="downloadPDF" :disabled="modifiedPages.length === 0">
-            下载修改后的PDF
+            {{ t('tools.pdfpage.ui.downloadModifiedPdf') }}
           </el-button>
-          <el-tag type="info">共 {{ modifiedPages.length }} 页</el-tag>
-          <el-tag v-if="deletedPages.length" type="danger">已删除 {{ deletedPages.length }} 页</el-tag>
-          <el-tag v-if="insertedPages.length" type="success">已插入 {{ insertedPages.length }} 页</el-tag>
+          <el-tag type="info">{{ t('tools.pdfpage.ui.pageCount', { n: modifiedPages.length }) }}</el-tag>
+          <el-tag v-if="deletedPages.length" type="danger">{{ t('tools.pdfpage.ui.deletedCount', { n: deletedPages.length }) }}</el-tag>
+          <el-tag v-if="insertedPages.length" type="success">{{ t('tools.pdfpage.ui.insertedCount', { n: insertedPages.length }) }}</el-tag>
         </div>
 
         <div class="page-list">
@@ -54,15 +54,15 @@
             :class="{ 'deleted': page.deleted, 'inserted': page.isInserted }"
           >
             <div class="page-preview">
-              <img v-if="page.thumbnail" :src="page.thumbnail" :alt="'第' + (idx + 1) + '页'" />
-              <div v-else class="page-loading">加载中...</div>
+              <img v-if="page.thumbnail" :src="page.thumbnail" :alt="t('tools.pdfpage.ui.pageN', { n: idx + 1 })" />
+              <div v-else class="page-loading">{{ t('tools.pdfpage.ui.loadingThumbnail') }}</div>
             </div>
             <div class="page-info">
               <span class="page-number">
-                {{ page.isInserted ? '插入' : '原' }}第 {{ page.originalIndex ?? idx + 1 }} 页
+                {{ page.isInserted ? t('tools.pdfpage.ui.insert') : t('tools.pdfpage.ui.original') }}{{ t('tools.pdfpage.ui.pageN', { n: page.originalIndex ?? idx + 1 }) }}
               </span>
-              <span v-if="page.deleted" class="deleted-tag">已删除</span>
-              <span v-if="page.isInserted" class="inserted-tag">已插入</span>
+              <span v-if="page.deleted" class="deleted-tag">{{ t('tools.pdfpage.ui.deleted') }}</span>
+              <span v-if="page.isInserted" class="inserted-tag">{{ t('tools.pdfpage.ui.inserted') }}</span>
             </div>
             <div class="page-actions">
               <el-button
@@ -70,25 +70,25 @@
                 type="danger"
                 size="small"
                 @click="deletePage(idx)"
-              >删除</el-button>
+              >{{ t('tools.pdfpage.ui.delete') }}</el-button>
               <el-button
                 v-else
                 type="success"
                 size="small"
                 @click="restorePage(idx)"
-              >恢复</el-button>
+              >{{ t('tools.pdfpage.ui.restore') }}</el-button>
               <el-button
                 type="info"
                 size="small"
                 @click="movePageUp(idx)"
                 :disabled="idx === 0"
-              >上移</el-button>
+              >{{ t('tools.pdfpage.ui.moveUp') }}</el-button>
               <el-button
                 type="info"
                 size="small"
                 @click="movePageDown(idx)"
                 :disabled="idx === pages.length - 1"
-              >下移</el-button>
+              >{{ t('tools.pdfpage.ui.moveDown') }}</el-button>
             </div>
           </div>
         </div>
@@ -97,15 +97,15 @@
       <div v-if="insertDialogVisible" class="insert-dialog-mask">
         <div class="insert-dialog">
           <div class="insert-dialog-header">
-            <span>选择要插入的页面</span>
-            <el-button type="info" size="small" @click="insertDialogVisible = false">取消</el-button>
+            <span>{{ t('tools.pdfpage.ui.insertDialogTitle') }}</span>
+            <el-button type="info" size="small" @click="insertDialogVisible = false">{{ t('tools.pdfpage.ui.cancel') }}</el-button>
           </div>
           <div class="insert-dialog-body">
             <div class="insert-position">
-              <span>插入位置：</span>
+              <span>{{ t('tools.pdfpage.ui.insertPosition') }}</span>
               <el-select v-model="insertPosition" style="width: 150px">
-                <el-option label="最前面" :value="0" />
-                <el-option v-for="pos in pages.length" :key="pos" :label="`第 ${pos} 页之后`" :value="pos" />
+                <el-option :label="t('tools.pdfpage.ui.front')" :value="0" />
+                <el-option v-for="pos in pages.length" :key="pos" :label="t('tools.pdfpage.ui.afterPageN', { n: pos })" :value="pos" />
               </el-select>
             </div>
             <div class="insert-pages">
@@ -116,14 +116,14 @@
                 :class="{ 'selected': selectedInsertPages.includes(idx) }"
                 @click="toggleInsertPage(idx)"
               >
-                <img :src="page.thumbnail" :alt="'插入页' + (idx + 1)" />
-                <div class="insert-page-check" v-if="selectedInsertPages.includes(idx)">✓</div>
+                <img :src="page.thumbnail" :alt="t('tools.pdfpage.ui.insert') + (idx + 1)" />
+                <div class="insert-page-check" v-if="selectedInsertPages.includes(idx)">&#10003;</div>
               </div>
             </div>
           </div>
           <div class="insert-dialog-footer">
             <el-button type="primary" @click="confirmInsert" :disabled="selectedInsertPages.length === 0">
-              插入选中的 {{ selectedInsertPages.length }} 页
+              {{ t('tools.pdfpage.ui.insertButton', { n: selectedInsertPages.length }) }}
             </el-button>
           </div>
         </div>
@@ -134,15 +134,15 @@
       </div>
     </div>
 
-    <ToolDetail title="使用说明">
+    <ToolDetail :title="t('tools.pdfpage.ui.usageGuide')">
       <el-text>
         <ul>
-          <li>选择PDF文件后，系统会显示所有页面的缩略图。</li>
-          <li>点击"删除"按钮可以标记删除该页面，点击"恢复"可以取消删除。</li>
-          <li>点击"插入PDF页面"可以选择另一个PDF文件，将其页面插入到当前位置。</li>
-          <li>使用"上移"和"下移"按钮可以调整页面顺序。</li>
-          <li>完成编辑后，点击"下载修改后的PDF"保存结果。</li>
-          <li>所有操作均在浏览器本地完成，不会上传到服务器。</li>
+          <li>{{ t('tools.pdfpage.ui.usage1') }}</li>
+          <li>{{ t('tools.pdfpage.ui.usage2') }}</li>
+          <li>{{ t('tools.pdfpage.ui.usage3') }}</li>
+          <li>{{ t('tools.pdfpage.ui.usage4') }}</li>
+          <li>{{ t('tools.pdfpage.ui.usage5') }}</li>
+          <li>{{ t('tools.pdfpage.ui.usage6') }}</li>
         </ul>
       </el-text>
     </ToolDetail>
@@ -150,7 +150,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed } from 'vue';
+import { ref, computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue';
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue';
 import * as pdfjsLib from 'pdfjs-dist';
@@ -159,9 +160,11 @@ import { PDFDocument } from 'pdf-lib';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
-const info = reactive({
-  title: "📄 PDF页面管理",
-});
+const { t } = useI18n();
+
+const info = computed(() => ({
+  title: t('tools.pdfpage.title'),
+}));
 
 interface PageItem {
   id: string;
@@ -176,7 +179,7 @@ interface PageItem {
 const pages = ref<PageItem[]>([]);
 const pdfDoc = ref<ArrayBuffer | null>(null);
 const loading = ref(false);
-const loadingText = ref('正在处理...');
+const loadingText = ref(t('tools.pdfpage.ui.loading'));
 const errorMsg = ref('');
 
 const insertDialogVisible = ref(false);
@@ -192,12 +195,12 @@ const onFileChange = async (file: any) => {
   if (!file || !file.raw) return;
   const rawFile = file.raw;
   if (rawFile.type !== 'application/pdf') {
-    errorMsg.value = '请选择PDF文件';
+    errorMsg.value = t('tools.pdfpage.ui.pleaseSelectPdf');
     return;
   }
 
   loading.value = true;
-  loadingText.value = '正在加载PDF...';
+  loadingText.value = t('tools.pdfpage.ui.loadingPdf');
   errorMsg.value = '';
   pages.value = [];
 
@@ -206,7 +209,7 @@ const onFileChange = async (file: any) => {
     pdfDoc.value = arrayBuffer.slice(0);
     await loadPdfPages(arrayBuffer, false);
   } catch (err) {
-    errorMsg.value = 'PDF解析失败，请确认文件无损坏。';
+    errorMsg.value = t('tools.pdfpage.ui.parseError');
     console.error(err);
   }
   loading.value = false;
@@ -218,7 +221,7 @@ const loadPdfPages = async (arrayBuffer: ArrayBuffer, isInserted: boolean) => {
   const newPages: PageItem[] = [];
 
   for (let i = 1; i <= pdf.numPages; i++) {
-    loadingText.value = `正在加载第 ${i}/${pdf.numPages} 页...`;
+    loadingText.value = t('tools.pdfpage.ui.loadingPage', { current: i, total: pdf.numPages });
     const page = await pdf.getPage(i);
     const viewport = page.getViewport({ scale: 0.5 });
     const canvas = document.createElement('canvas');
@@ -256,19 +259,19 @@ const onInsertFileChange = async (file: any) => {
   if (!file || !file.raw) return;
   const rawFile = file.raw;
   if (rawFile.type !== 'application/pdf') {
-    errorMsg.value = '请选择PDF文件';
+    errorMsg.value = t('tools.pdfpage.ui.pleaseSelectPdf');
     return;
   }
 
   loading.value = true;
-  loadingText.value = '正在加载插入的PDF...';
+  loadingText.value = t('tools.pdfpage.ui.loadingInsertPdf');
   errorMsg.value = '';
 
   try {
     const arrayBuffer = await rawFile.arrayBuffer();
     await loadPdfPages(arrayBuffer, true);
   } catch (err) {
-    errorMsg.value = 'PDF解析失败，请确认文件无损坏。';
+    errorMsg.value = t('tools.pdfpage.ui.parseError');
     console.error(err);
   }
   loading.value = false;
@@ -335,12 +338,12 @@ const resetAll = () => {
 const downloadPDF = async () => {
   const activePages = pages.value.filter(p => !p.deleted);
   if (activePages.length === 0) {
-    errorMsg.value = '没有可下载的页面';
+    errorMsg.value = t('tools.pdfpage.ui.noDownloadablePages');
     return;
   }
 
   loading.value = true;
-  loadingText.value = '正在生成PDF...';
+  loadingText.value = t('tools.pdfpage.ui.generatingPdf');
 
   try {
     const newPdf = await PDFDocument.create();
@@ -377,7 +380,7 @@ const downloadPDF = async () => {
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
   } catch (err) {
-    errorMsg.value = 'PDF生成失败，请重试。';
+    errorMsg.value = t('tools.pdfpage.ui.generateError');
     console.error(err);
   }
   loading.value = false;

@@ -10,7 +10,8 @@ export const pdfTools = [
           desc: '将PDF文档转换为图片，支持批量转换',
           url: '/pdf2img/',
           cateId: 10,
-          cate: 'PDF工具箱'
+          cate: 'PDF工具箱',
+          key: 'pdf2img',
         },
         {
           title: '照片合并为PDF',
@@ -18,7 +19,17 @@ export const pdfTools = [
           desc: '将多张照片合并为一个PDF文档，支持自定义页面大小、方向和照片编辑',
           url: '/img2pdf/',
           cateId: 10,
-          cate: 'PDF工具箱'
+          cate: 'PDF工具箱',
+          key: 'img2pdf',
+        },
+        {
+          title: '身份证照片制作PDF',
+          logo: '/images/logo/pdf.png',
+          desc: '上传身份证人像面和国徽面照片，调整大小和角度，添加声明与水印，导出可打印的PDF',
+          url: '/idcardpdf/',
+          cateId: 10,
+          cate: 'PDF工具箱',
+          key: 'idcardpdf',
         },
         {
           title: 'PDF合并',
@@ -26,7 +37,8 @@ export const pdfTools = [
           desc: '将多个PDF文档合并为一个PDF文档',
           url: '/pdfmerge/',
           cateId: 10,
-          cate: 'PDF工具箱'
+          cate: 'PDF工具箱',
+          key: 'pdfmerge',
         },
         {
           title: 'PDF压缩',
@@ -34,7 +46,8 @@ export const pdfTools = [
           desc: '压缩PDF文档大小，支持批量压缩',
           url: '/pdfcompress/',
           cateId: 10,
-          cate: 'PDF工具箱'
+          cate: 'PDF工具箱',
+          key: 'pdfcompress',
         },
         {
           title: 'PDF长截图',
@@ -42,7 +55,8 @@ export const pdfTools = [
           desc: '将PDF文档转换为长截图，支持批量转换',
           url: '/pdflongshot/',
           cateId: 10,
-          cate: 'PDF工具箱'
+          cate: 'PDF工具箱',
+          key: 'pdflongshot',
         },
         {
           title: 'PDF页面管理',
@@ -50,7 +64,8 @@ export const pdfTools = [
           desc: '（删除）或（插入）PDF文档的某一页',
           url: '/pdfpage/',
           cateId: 10,
-          cate: 'PDF工具箱'
+          cate: 'PDF工具箱',
+          key: 'pdfpage',
         },
       ]
     }

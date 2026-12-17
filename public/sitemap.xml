@@ -1,346 +1,576 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <!-- 首页 -->
   <url>
-    <loc>https://www.52iis.com/</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/"/>
   </url>
   
   <!-- 关于页面 -->
   <url>
-    <loc>https://www.52iis.com/about</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/about</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/about"/>
   </url>
   
   <!-- 图表工具 -->
   <url>
-    <loc>https://www.52iis.com/bar</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/bar</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/bar"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/bar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/bar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/bar"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/line</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/line</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/line"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/line"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/line"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/line"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/pie</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/pie</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/pie"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/pie"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/pie"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/pie"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/scatter</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/scatter</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/scatter"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/scatter"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/scatter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/scatter"/>
   </url>
   
   <!-- PDF工具 -->
   <url>
-    <loc>https://www.52iis.com/pdf2img</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/pdf2img</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/pdf2img"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/pdf2img"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/pdf2img"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/pdf2img"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/img2pdf</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/img2pdf</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/img2pdf"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/img2pdf"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/img2pdf"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/img2pdf"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/pdfmerge</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/idcardpdf</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/idcardpdf"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/idcardpdf"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/idcardpdf"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/idcardpdf"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/pdfcompress</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/pdfmerge</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/pdfmerge"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/pdfmerge"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/pdfmerge"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/pdfmerge"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/pdflongshot</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/pdfcompress</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/pdfcompress"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/pdfcompress"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/pdfcompress"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/pdfcompress"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/pdfpage</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/pdflongshot</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/pdflongshot"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/pdflongshot"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/pdflongshot"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/pdflongshot"/>
+  </url>
+  <url>
+    <loc>https://www.52iis.com/zh/pdfpage</loc>
+    <lastmod>2026-05-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/pdfpage"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/pdfpage"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/pdfpage"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/pdfpage"/>
   </url>
   
   <!-- 查询工具 -->
   <url>
-    <loc>https://www.52iis.com/ip</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/ip</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/ip"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/ip"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/ip"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/ip"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/webinfo</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/webinfo</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/webinfo"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/webinfo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/webinfo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/webinfo"/>
   </url>
   
   <!-- 其他工具 -->
   <url>
-    <loc>https://www.52iis.com/timetran</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/timetran</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/timetran"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/timetran"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/timetran"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/timetran"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/md5</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/md5</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/md5"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/md5"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/md5"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/md5"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/json</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/json</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/json"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/json"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/json"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/json"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/reg</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/reg</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/reg"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/reg"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/reg"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/reg"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/unicode</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/unicode</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/unicode"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/unicode"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/unicode"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/unicode"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/wordcount</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/wordcount</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/wordcount"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/wordcount"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/wordcount"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/wordcount"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/scaletran</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/scaletran</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/scaletran"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/scaletran"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/scaletran"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/scaletran"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/signimage</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/signimage</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/signimage"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/signimage"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/signimage"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/signimage"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/randompassword</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/randompassword</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/randompassword"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/randompassword"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/randompassword"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/randompassword"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/urlencode</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/urlencode</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/urlencode"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/urlencode"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/urlencode"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/urlencode"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/ascii</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/ascii</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/ascii"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/ascii"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/ascii"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/ascii"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/uuid</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/uuid</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/uuid"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/uuid"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/uuid"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/uuid"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/barrage</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/barrage</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/barrage"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/barrage"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/barrage"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/barrage"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/palettes</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/palettes</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/palettes"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/palettes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/palettes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/palettes"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/qrcode</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/qrcode</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/qrcode"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/qrcode"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/qrcode"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/qrcode"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/unqrcode</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/unqrcode</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/unqrcode"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/unqrcode"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/unqrcode"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/unqrcode"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/decision</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/decision</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/decision"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/decision"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/decision"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/decision"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/morse</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/morse</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/morse"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/morse"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/morse"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/morse"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/random</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/random</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/random"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/random"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/random"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/random"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/numbertochinese</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/numbertochinese</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/numbertochinese"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/numbertochinese"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/numbertochinese"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/numbertochinese"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/diff</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/diff</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/diff"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/diff"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/diff"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/diff"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/markdown</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/markdown</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/markdown"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/markdown"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/markdown"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/markdown"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/texttoimg</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/texttoimg</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/texttoimg"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/texttoimg"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/texttoimg"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/texttoimg"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/coin</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/coin</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/coin"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/coin"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/coin"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/coin"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/dice</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/dice</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/dice"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/dice"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/dice"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/dice"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/textremoveduplicate</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/textremoveduplicate</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/textremoveduplicate"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/textremoveduplicate"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/textremoveduplicate"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/textremoveduplicate"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/imgcut</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/imgcut</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/imgcut"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/imgcut"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/imgcut"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/imgcut"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/httpstatuscode</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/httpstatuscode</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/httpstatuscode"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/httpstatuscode"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/httpstatuscode"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/httpstatuscode"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/jwt</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/jwt</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/jwt"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/jwt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/jwt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/jwt"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/htmlentity</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/htmlentity</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/htmlentity"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/htmlentity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/htmlentity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/htmlentity"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/colorpicker</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/colorpicker</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/colorpicker"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/colorpicker"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/colorpicker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/colorpicker"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/jsforamt</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/jsforamt</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/jsforamt"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/jsforamt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/jsforamt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/jsforamt"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/htmlformat</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/htmlformat</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/htmlformat"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/htmlformat"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/htmlformat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/htmlformat"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/cssformat</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/cssformat</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/cssformat"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/cssformat"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/cssformat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/cssformat"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/subnet</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/subnet</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/subnet"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/subnet"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/subnet"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/subnet"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/textedit</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/textedit</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/textedit"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/textedit"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/textedit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/textedit"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/m3u8player</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/m3u8player</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/m3u8player"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/m3u8player"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/m3u8player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/m3u8player"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/favicon</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/favicon</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/favicon"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/favicon"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/favicon"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/favicon"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/asciiFont</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/asciiFont</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/asciiFont"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/asciiFont"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/asciiFont"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/asciiFont"/>
   </url>
   <url>
-    <loc>https://www.52iis.com/base64</loc>
-    <lastmod>2026-03-06</lastmod>
+    <loc>https://www.52iis.com/zh/base64</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/base64"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/base64"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/base64"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/base64"/>
   </url>
   
   <!-- SBTI人格测试 -->
   <url>
-    <loc>https://www.52iis.com/SBTI/index.html</loc>
-    <lastmod>2026-04-10</lastmod>
+    <loc>https://www.52iis.com/zh/SBTI/index.html</loc>
+    <lastmod>2026-05-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.52iis.com/zh/SBTI/index.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.52iis.com/zh-TW/SBTI/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.52iis.com/en/SBTI/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.52iis.com/SBTI/index.html"/>
   </url>
 </urlset>

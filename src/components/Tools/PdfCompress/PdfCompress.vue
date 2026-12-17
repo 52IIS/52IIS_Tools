@@ -4,24 +4,24 @@
 
     <div class="p-4 bg-white rounded-2xl">
       <div class="mb-3">
-        <el-text type="info">压缩PDF文档大小，支持批量压缩，所有操作在本地完成。</el-text>
+        <el-text type="info">{{ t('tools.pdfcompress.ui.desc1') }}</el-text>
       </div>
       <div class="mb-3">
-        <el-text type="info">通过降低图片质量和移除冗余数据来减小PDF文件体积。</el-text>
+        <el-text type="info">{{ t('tools.pdfcompress.ui.desc2') }}</el-text>
       </div>
 
       <div class="mb-4 settings-section">
         <div class="settings-row">
           <div class="setting-item">
-            <span class="setting-label">压缩质量：</span>
+            <span class="setting-label">{{ t('tools.pdfcompress.ui.compressQuality') }}</span>
             <el-select v-model="compressQuality" style="width: 140px">
-              <el-option label="高质量 (较小压缩)" value="high" />
-              <el-option label="中等质量 (推荐)" value="medium" />
-              <el-option label="低质量 (最大压缩)" value="low" />
+              <el-option :label="t('tools.pdfcompress.ui.qualityHigh')" value="high" />
+              <el-option :label="t('tools.pdfcompress.ui.qualityMedium')" value="medium" />
+              <el-option :label="t('tools.pdfcompress.ui.qualityLow')" value="low" />
             </el-select>
           </div>
           <div class="setting-item">
-            <span class="setting-label">图片质量：</span>
+            <span class="setting-label">{{ t('tools.pdfcompress.ui.imageQuality') }}</span>
             <el-slider v-model="imageQuality" :min="10" :max="100" :format-tooltip="(val: number) => `${val}%`" style="width: 200px" />
           </div>
         </div>
@@ -36,44 +36,44 @@
           :multiple="true"
           :show-file-list="false"
         >
-          <el-button type="primary">选择PDF文件</el-button>
+          <el-button type="primary">{{ t('tools.pdfcompress.ui.selectPdfFile') }}</el-button>
         </el-upload>
       </div>
 
       <div v-if="files.length" class="mt-3">
         <div class="mb-3">
-          <el-button type="success" @click="compressAllFiles" :disabled="loading">开始压缩</el-button>
-          <el-button type="warning" @click="clearFiles" :disabled="loading">清空文件</el-button>
+          <el-button type="success" @click="compressAllFiles" :disabled="loading">{{ t('tools.pdfcompress.ui.startCompress') }}</el-button>
+          <el-button type="warning" @click="clearFiles" :disabled="loading">{{ t('tools.pdfcompress.ui.clearFiles') }}</el-button>
         </div>
         <div class="file-list">
           <div v-for="(file, idx) in files" :key="file.uid" class="file-item">
             <div class="file-info">
               <span class="file-name">{{ file.name }}</span>
               <div class="file-sizes">
-                <span class="file-size">原始: {{ formatFileSize(file.size) }}</span>
+                <span class="file-size">{{ t('tools.pdfcompress.ui.original') }} {{ formatFileSize(file.size) }}</span>
                 <span v-if="file.compressedSize" class="file-size compressed">
-                  压缩后: {{ formatFileSize(file.compressedSize) }}
+                  {{ t('tools.pdfcompress.ui.compressed') }} {{ formatFileSize(file.compressedSize) }}
                 </span>
                 <span v-if="file.compressedSize" class="file-ratio" :class="getRatioClass(file)">
-                  ({{ getRatio(file) }})
+                  ({{ t('tools.pdfcompress.ui.reduced', { n: getRatioValue(file) }) }})
                 </span>
               </div>
             </div>
             <div class="file-actions">
-              <el-button v-if="file.compressedUrl" type="primary" size="small" @click="downloadFile(file)">下载</el-button>
-              <el-button type="danger" size="small" @click="removeFile(idx)">删除</el-button>
+              <el-button v-if="file.compressedUrl" type="primary" size="small" @click="downloadFile(file)">{{ t('tools.pdfcompress.ui.download') }}</el-button>
+              <el-button type="danger" size="small" @click="removeFile(idx)">{{ t('tools.pdfcompress.ui.delete') }}</el-button>
             </div>
             <div v-if="file.status === 'processing'" class="file-status">
               <el-icon class="is-loading"><Loading /></el-icon>
-              <span>压缩中...</span>
+              <span>{{ t('tools.pdfcompress.ui.compressing') }}</span>
             </div>
             <div v-else-if="file.status === 'done'" class="file-status done">
               <el-icon><CircleCheck /></el-icon>
-              <span>完成</span>
+              <span>{{ t('tools.pdfcompress.ui.done') }}</span>
             </div>
             <div v-else-if="file.status === 'error'" class="file-status error">
               <el-icon><CircleClose /></el-icon>
-              <span>失败</span>
+              <span>{{ t('tools.pdfcompress.ui.failed') }}</span>
             </div>
           </div>
         </div>
@@ -89,23 +89,23 @@
       </div>
 
       <div v-if="completedCount > 0" class="mt-3">
-        <el-alert type="success" :title="`成功压缩 ${completedCount} 个文件`" show-icon :closable="false" />
+        <el-alert type="success" :title="t('tools.pdfcompress.ui.successCount', { n: completedCount })" show-icon :closable="false" />
         <div class="mt-3">
-          <el-button type="primary" @click="downloadAllFiles">全部下载</el-button>
+          <el-button type="primary" @click="downloadAllFiles">{{ t('tools.pdfcompress.ui.downloadAll') }}</el-button>
         </div>
       </div>
     </div>
 
-    <ToolDetail title="使用说明">
+    <ToolDetail :title="t('tools.pdfcompress.ui.usageGuide')">
       <el-text>
         <ul>
-          <li>点击"选择PDF文件"按钮，选择一个或多个需要压缩的PDF文件。</li>
-          <li>选择压缩质量：高质量保留更多细节，低质量压缩比更大。</li>
-          <li>调整图片质量滑块，控制PDF中图片的压缩程度。</li>
-          <li>点击"开始压缩"按钮开始压缩过程。</li>
-          <li>压缩完成后，可以单独下载每个文件或批量下载所有文件。</li>
-          <li>所有压缩操作均在本地完成，不会上传到服务器。</li>
-          <li>支持大部分标准PDF格式，加密或损坏的PDF可能无法正常压缩。</li>
+          <li>{{ t('tools.pdfcompress.ui.usage1') }}</li>
+          <li>{{ t('tools.pdfcompress.ui.usage2') }}</li>
+          <li>{{ t('tools.pdfcompress.ui.usage3') }}</li>
+          <li>{{ t('tools.pdfcompress.ui.usage4') }}</li>
+          <li>{{ t('tools.pdfcompress.ui.usage5') }}</li>
+          <li>{{ t('tools.pdfcompress.ui.usage6') }}</li>
+          <li>{{ t('tools.pdfcompress.ui.usage7') }}</li>
         </ul>
       </el-text>
     </ToolDetail>
@@ -113,7 +113,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed } from 'vue';
+import { ref, computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue';
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue';
 import * as pdfjsLib from 'pdfjs-dist';
@@ -125,9 +126,11 @@ import { saveAs } from 'file-saver';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
-const info = reactive({
-  title: "📦 PDF压缩工具",
-});
+const { t } = useI18n();
+
+const info = computed(() => ({
+  title: t('tools.pdfcompress.title'),
+}));
 
 interface FileItem {
   uid: string;
@@ -153,7 +156,7 @@ const completedCount = computed(() => files.value.filter(f => f.status === 'done
 const onFileChange = (file: any) => {
   if (!file || !file.raw) return;
   if (file.raw.type !== 'application/pdf') {
-    errorMsg.value = '请选择PDF文件';
+    errorMsg.value = t('tools.pdfcompress.ui.pleaseSelectPdf');
     return;
   }
   
@@ -174,10 +177,9 @@ const formatFileSize = (size: number): string => {
   return (size / (1024 * 1024)).toFixed(2) + ' MB';
 };
 
-const getRatio = (file: FileItem): string => {
-  if (!file.compressedSize) return '';
-  const ratio = ((1 - file.compressedSize / file.size) * 100).toFixed(1);
-  return ratio + '% 减少';
+const getRatioValue = (file: FileItem): string => {
+  if (!file.compressedSize) return '0';
+  return ((1 - file.compressedSize / file.size) * 100).toFixed(1);
 };
 
 const getRatioClass = (file: FileItem): string => {
@@ -278,7 +280,7 @@ const getScaleByQuality = (): number => {
 
 const compressAllFiles = async () => {
   if (files.value.length === 0) {
-    errorMsg.value = '请先选择PDF文件';
+    errorMsg.value = t('tools.pdfcompress.ui.pleaseSelectPdf');
     return;
   }
   
@@ -291,14 +293,14 @@ const compressAllFiles = async () => {
   for (let i = 0; i < pendingFiles.length; i++) {
     const file = pendingFiles[i];
     file.status = 'processing';
-    loadingMsg.value = `正在压缩: ${file.name} (${i + 1}/${pendingFiles.length})`;
+    loadingMsg.value = t('tools.pdfcompress.ui.compressingFile', { name: file.name, current: i + 1, total: pendingFiles.length });
     
     try {
       await compressPDF(file);
       file.status = 'done';
     } catch (err) {
       file.status = 'error';
-      console.error(`压缩失败: ${file.name}`, err);
+      console.error(`Compression failed: ${file.name}`, err);
     }
     
     progress.value = Math.round(((i + 1) / pendingFiles.length) * 100);
@@ -324,7 +326,7 @@ const downloadAllFiles = async () => {
   const completedFiles = files.value.filter(f => f.status === 'done' && f.compressedBytes);
   
   if (completedFiles.length === 0) {
-    errorMsg.value = '没有可下载的文件';
+    errorMsg.value = t('tools.pdfcompress.ui.noFilesToDownload');
     return;
   }
   
@@ -334,7 +336,7 @@ const downloadAllFiles = async () => {
   }
   
   loading.value = true;
-  loadingMsg.value = '正在打包文件...';
+  loadingMsg.value = t('tools.pdfcompress.ui.packagingFiles');
   
   try {
     const zip = new JSZip();
@@ -347,7 +349,7 @@ const downloadAllFiles = async () => {
     const blob = await zip.generateAsync({ type: 'blob' });
     saveAs(blob, 'compressed_pdfs.zip');
   } catch (err) {
-    errorMsg.value = '打包下载失败';
+    errorMsg.value = t('tools.pdfcompress.ui.packagingFailed');
     console.error(err);
   } finally {
     loading.value = false;

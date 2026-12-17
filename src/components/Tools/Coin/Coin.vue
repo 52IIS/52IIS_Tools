@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { ref,reactive } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
 // import { copy } from '@/utils/string'
+
+const { t } = useI18n()
+
 const info = reactive({
-  title: "抛硬币",
+  title: t('tools.coin.title'),
 })
 
 const genStatus = ref(false)
@@ -36,15 +40,15 @@ const throwCoin = () => {
 				</div>
 			</div>
 			<div class="flex justify-center">
-				<el-button type="primary" class="w-48" size="large" @click="throwCoin" v-if="!genStatus">抛硬币</el-button>
-				<el-button type="primary" class="w-48" size="large" disabled v-else>抛硬币...</el-button>
+				<el-button type="primary" class="w-48" size="large" @click="throwCoin" v-if="!genStatus">{{ t('tools.coin.ui.flip') }}</el-button>
+				<el-button type="primary" class="w-48" size="large" disabled v-else>{{ t('tools.coin.ui.flipping') }}</el-button>
 			</div>
     </div>
 
 		<!-- desc -->
-		<ToolDetail title="描述">
+		<ToolDetail :title="t('tools.coin.ui.description')">
 			<el-text>
-				面临艰难的选择？ 我们邀请您在线掷硬币！
+				{{ t('tools.coin.desc') }}
 			</el-text> 
 		</ToolDetail>
 

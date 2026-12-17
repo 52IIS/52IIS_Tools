@@ -1,0 +1,106 @@
+{
+  "site": {
+    "title": "52iis - Dev Tools, Simplified",
+    "name": "52IIS.COM",
+    "subtitle": "52iis",
+    "desc": "Free online developer tools - JSON formatter, timestamp converter, MD5 hash generator and more",
+    "brand": "52iis"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "link": "Links",
+    "feedback": "Feedback"
+  },
+  "search": {
+    "placeholder": "Search tools, e.g. JSON, QR code, images..."
+  },
+  "header": {
+    "about": "About 52IIS Tools",
+    "github": "GitHub Repository",
+    "saveDesktop": "Save to Desktop"
+  },
+  "footer": {
+    "copyright": "52iis.com All rights reserved",
+    "about": "About 52IIS Tools",
+    "desc": "52IIS - 52IIS.COM is a free online toolkit built for developers and ops engineers, offering JSON formatting, encoding/decoding conversion, data processing utilities, and tech blog articles."
+  },
+  "lang": {
+    "switch": "Switch Language",
+    "zh": "中文",
+    "zh-TW": "Traditional Chinese",
+    "en": "English"
+  },
+  "categories": {
+    "devops": "DevOps",
+    "text": "Text Processing",
+    "image": "Image Tools",
+    "random": "Random Pick",
+    "chart": "Charts",
+    "query": "Lookup",
+    "pdf": "PDF Tools",
+    "other": "Other Tools"
+  },
+  "sidebar": {
+    "category": "Categories",
+    "ps": "Free Online PS",
+    "otoclaw": "OTOClaw",
+    "link": "Links",
+    "sbti": "SBTI Test",
+    "about": "About"
+  },
+  "common": {
+    "description": "Description",
+    "featureDesc": "Features",
+    "useCases": "Use Cases",
+    "visitSite": "Visit Site"
+  },
+  "aboutPage": {
+    "title": "About 52IIS - 52IIS.COM Tools",
+    "intro1": "52IIS Online Toolbox is a free, open-source lightweight online toolkit dedicated to providing developers and regular users with convenient and practical online tools.",
+    "intro2": "It currently includes tools across multiple categories such as development tools, text processing, media conversion, chart generation, daily utilities, and information lookup, with continuous updates.",
+    "starHint": "If you find this helpful, please share it with your friends and add it to your bookmarks! And don't forget to give the project a ⭐️!",
+    "techStack": "Tech Stack",
+    "techDesc": "The project is built on a modern frontend tech stack, ensuring high performance and a great user experience:",
+    "framework": "Framework",
+    "frameworkVal": "Vue 3 + Vite",
+    "uiComponent": "UI Components",
+    "uiComponentVal": "Element Plus",
+    "language": "Language",
+    "languageVal": "TypeScript",
+    "style": "Styling",
+    "styleVal": "Tailwind CSS",
+    "build": "Build Tool",
+    "buildVal": "Vite",
+    "libNote": "The project uses many high-quality third-party open-source libraries. You can find the full dependency list in the ",
+    "packageJson": "package.json",
+    "libNote2": " file.",
+    "bugTitle": "Found a Bug?",
+    "bugDesc1": "If you discover a bug or find that certain features aren't working as expected, please submit a bug report in the GitHub repository's ",
+    "bugDesc2": " section.",
+    "bugDesc3": "When submitting a bug report, please describe the issue in as much detail as possible, including reproduction steps, expected results, and actual results. This will help us locate and fix the issue more quickly.",
+    "contributeTitle": "Contributing Guide",
+    "contributeDesc": "You're welcome to participate in the project's development and maintenance! If you have feature suggestions or want to fix known issues, you can contribute by:",
+    "contributeStep1": "Fork the project to your GitHub account",
+    "contributeStep2": "Create a new branch for development",
+    "contributeStep3": "Commit your changes and push to the remote branch",
+    "contributeStep4": "Create a Pull Request describing your changes",
+    "githubRepo": "GitHub Repository",
+    "issues": "Issues"
+  },
+  "linkPage": {
+    "title": "Links",
+    "intro": "Below are our partner links. Feel free to visit these great websites:",
+    "applyTitle": "Apply for Link Exchange",
+    "applyDesc": "If you'd like to exchange links with us, please contact us via:",
+    "applyContact": "Please send an email to: micz518{'@'}qq.com with the subject \"Link Exchange Request\" and include your website information.",
+    "links": [
+      { "name": "52IIS", "url": "https://www.52iis.com", "desc": "Focused on IIS server, ASP.NET, .NET Core, and related technology sharing" },
+      { "name": "52IIS - Free Online PS", "url": "https://ps.52iis.com", "desc": "A lightweight online Photoshop alternative — free to use directly in your browser, no installation, configuration, or maintenance required." },
+      { "name": "Aoduo Toolbox", "url": "https://www.aodo.net", "desc": "Aoduo Toolbox offers JSON formatting, JSON compression, MD5 encryption/decryption, QR codes, regex testing, image compression, PDF merge, PDF split, PDF encryption, PDF decryption, PDF compression, PDF conversion, and more." },
+      { "name": "Web-Tool", "url": "https://tools.ranblogs.com/", "desc": "Web-Tool — a lightweight online toolbox" },
+      { "name": "GitHub", "url": "https://www.github.com/52IIS/52IIS_Tools", "desc": "52IIS_Tools project repository" },
+      { "name": "OTOClaw", "url": "https://www.otoclaw.com", "desc": "OTOClaw (One-Touch OpenClaw) provides a one-click installation and deployment solution — quick start, all-in-one package, simplified configuration for easy deployment." }
+    ]
+  }
+}

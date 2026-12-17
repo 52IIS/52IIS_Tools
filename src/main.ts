@@ -1,9 +1,6 @@
 import { createApp } from 'vue'
 import App from './App.vue'
-import ElementPlus from 'element-plus';
-//@ts-ignore忽略当前文件ts类型的检测否则有红色提示(打包会失败)
-//入口文件main.ts全局安装element-plus,element-plus默认支持语言英语设置为中文
-import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
+import ElementPlus from 'element-plus'
 //vite-plugin-svg-icons
 import 'virtual:svg-icons-register'
 //router
@@ -14,17 +11,37 @@ import './styles/tailwind.css'
 import 'element-plus/dist/index.css'
 //pinia
 import pinia from './store'
+//i18n
+import i18n from './lang'
+import { useLocaleStore } from './store/modules/locale'
+import { getCurrentElementLocale } from './lang/elementLocales'
 //v-md-editor
 import { setupMdEditor } from './plugins/v-md-editor'
 //default-passive-events
 import 'default-passive-events'
 
-const app = createApp(App)
-//安装仓库
-app.use(pinia)
-app.use(router)
-app.use(ElementPlus, {
-  locale: zhCn
-})
-setupMdEditor(app)
-app.mount('#app')
+async function initApp() {
+  const app = createApp(App)
+
+  // 安装仓库
+  app.use(pinia)
+
+  // 初始化 locale store（从 localStorage 读取偏好）
+  const localeStore = useLocaleStore()
+  await localeStore.initLocale()
+
+  // 安装 i18n
+  app.use(i18n)
+
+  // 安装路由
+  app.use(router)
+
+  // Element Plus 按当前语言动态配置
+  const elLocale = getCurrentElementLocale()
+  app.use(ElementPlus, { locale: elLocale })
+
+  setupMdEditor(app)
+  app.mount('#app')
+}
+
+initApp()

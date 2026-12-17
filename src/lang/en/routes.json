@@ -1,0 +1,287 @@
+{
+  "/": {
+    "title": "",
+    "keywords": "52IIS-Tools-Web, online tools, developer tools, timestamp converter, encryption, decryption, md5, base converter, QR code, regex, JSON formatter, image tools, word count",
+    "description": "52IIS-Tools-Web — Free online developer tools: JSON formatter, timestamp converter, MD5 hash generator, QR code generator, regex tester, and more"
+  },
+  "/about": {
+    "title": "About",
+    "keywords": "About 52IIS, developer tools, online toolbox",
+    "description": "About 52IIS Tools — a free, open-source online developer toolbox"
+  },
+  "/link": {
+    "title": "Links",
+    "keywords": "Links, partner sites",
+    "description": ""
+  },
+  "/qrcode": {
+    "title": "QR Code Generator",
+    "keywords": "QR code generator, qrcode, create QR code, free QR code, logo QR code",
+    "description": "Free online QR code generator — create QR codes with custom logos, colors, and error correction levels"
+  },
+  "/unqrcode": {
+    "title": "QR Code Decoder",
+    "keywords": "QR code decoder, QR scanner, QR reader",
+    "description": "Decode QR codes online — scan local images or enter image URLs"
+  },
+  "/ip": {
+    "title": "IP Address Lookup",
+    "keywords": "IP lookup, what is my IP, IP geolocation, IP address, check IP",
+    "description": "Free IP address lookup — check IP geolocation, ISP, ASN, city, country, timezone info"
+  },
+  "/json": {
+    "title": "JSON Formatter",
+    "keywords": "JSON formatter, JSON validator, JSON editor, JSON beautify, JSON minify",
+    "description": "Free online JSON formatter and validator — syntax highlighting, formatting, escaping, compression"
+  },
+  "/timetran": {
+    "title": "Unix Timestamp Converter",
+    "keywords": "Unix timestamp converter, epoch converter, timestamp to date, date to timestamp, current timestamp",
+    "description": "Free Unix timestamp converter — convert between Unix timestamps and human-readable dates"
+  },
+  "/randompassword": {
+    "title": "Password Generator",
+    "keywords": "password generator, random password, strong password, secure password",
+    "description": "Free random password generator — create strong passwords with custom length and character sets"
+  },
+  "/md5": {
+    "title": "MD5 Hash Generator / Decrypt",
+    "keywords": "MD5 hash generator, MD5 encrypt, MD5 decrypt, MD5 online",
+    "description": "Free MD5 hash generator — create 32-bit and 16-bit MD5 hashes, uppercase and lowercase"
+  },
+  "/uuid": {
+    "title": "UUID Generator",
+    "keywords": "UUID generator, GUID generator, online UUID, batch UUID",
+    "description": "Free online UUID generator — generate UUIDs in batch with copy-all functionality"
+  },
+  "/reg": {
+    "title": "Regex Tester",
+    "keywords": "regex tester, regular expression tester, regex online, regex test tool",
+    "description": "Free online regex tester — test regular expressions with live matching and common patterns"
+  },
+  "/base64": {
+    "title": "Base64 Image Encoder / Decoder",
+    "keywords": "Base64 encoder, Base64 decoder, image to Base64, Base64 to image",
+    "description": "Free online Base64 image converter — encode images to Base64 and decode Base64 back to images"
+  },
+  "/urlencode": {
+    "title": "URL Encoder & Decoder",
+    "keywords": "URL encoder, URL decoder, URL encoding, URL decoding, encode URL, decode URL",
+    "description": "Free online URL encoder and decoder — encode and decode URL strings instantly"
+  },
+  "/404": {
+    "title": "404",
+    "keywords": "",
+    "description": ""
+  },
+  "/unicode": {
+    "title": "Unicode Converter",
+    "keywords": "Unicode converter, Unicode to Chinese, Chinese to Unicode",
+    "description": "Online Unicode conversion — convert between Unicode and Chinese characters"
+  },
+  "/wordcount": {
+    "title": "Word Counter",
+    "keywords": "word counter, character counter, online word count",
+    "description": "Online word count tool — count words, characters, paragraphs, and punctuation"
+  },
+  "/scaletran": {
+    "title": "Base Converter",
+    "keywords": "base converter, decimal to binary, binary to decimal, base 62 converter",
+    "description": "Convert numbers between bases — supports up to base 64"
+  },
+  "/signimage": {
+    "title": "Online Image Editor",
+    "keywords": "image editor, crop image, annotate image, filter image, rotate image",
+    "description": "Online image editor — crop, annotate, filter, rotate, and add text to images"
+  },
+  "/ascii": {
+    "title": "ASCII Table",
+    "keywords": "ASCII table, ASCII reference, ASCII codes",
+    "description": "Complete ASCII reference table — control codes, printable characters, and extended codes"
+  },
+  "/barrage": {
+    "title": "Handheld Barrage",
+    "keywords": "barrage, scrolling text, handheld sign",
+    "description": "Handheld scrolling text barrage for mobile devices"
+  },
+  "/palettes": {
+    "title": "Color Palettes",
+    "keywords": "color palette, color scheme",
+    "description": "Beautiful color palettes — copy colors with one click"
+  },
+  "/decision": {
+    "title": "Decision Maker",
+    "keywords": "decision maker, random choice, wheel of fortune",
+    "description": "Can't decide? Let the decision maker help you choose"
+  },
+  "/morse": {
+    "title": "Morse Code",
+    "keywords": "morse code, morse encoder, morse decoder",
+    "description": "Morse code encoder and decoder — supports Chinese characters"
+  },
+  "/random": {
+    "title": "Random Number Generator",
+    "keywords": "random number generator, random number",
+    "description": "Generate random numbers within a custom range — great for lucky draws and roll calls"
+  },
+  "/numbertochinese": {
+    "title": "Number to Chinese",
+    "keywords": "number to Chinese, Chinese uppercase, RMB converter",
+    "description": "Convert numbers to Chinese uppercase (RMB) format and vice versa"
+  },
+  "/diff": {
+    "title": "Text Diff",
+    "keywords": "text diff, code diff, text comparison",
+    "description": "Compare text differences — supports Chinese, English, and code diff"
+  },
+  "/markdown": {
+    "title": "Markdown Editor",
+    "keywords": "markdown editor, markdown preview, export markdown",
+    "description": "Online Markdown editor with live preview and export"
+  },
+  "/texttoimg": {
+    "title": "Text to Image",
+    "keywords": "text to image, text to long image, promotional long image",
+    "description": "Convert text to beautifully styled images with extensive formatting options"
+  },
+  "/coin": {
+    "title": "Coin Flip",
+    "keywords": "coin flip, coin toss",
+    "description": "Flip a coin online — leave hard decisions to chance"
+  },
+  "/dice": {
+    "title": "Dice Roller",
+    "keywords": "dice roller, dice toss, custom dice",
+    "description": "Roll dice online with customizable dice count"
+  },
+  "/textremoveduplicate": {
+    "title": "Text Deduplicator",
+    "keywords": "text deduplicate, remove duplicates, deduplicate lines",
+    "description": "Remove duplicate lines from text or strings"
+  },
+  "/imgcut": {
+    "title": "Image Splitter",
+    "keywords": "image split, image grid, four grid, nine grid",
+    "description": "Split images into grids — supports custom rows and columns"
+  },
+  "/httpstatuscode": {
+    "title": "HTTP Status Codes",
+    "keywords": "HTTP status codes",
+    "description": "Complete reference of HTTP status codes with names and descriptions"
+  },
+  "/jwt": {
+    "title": "JWT Decoder",
+    "keywords": "JWT decoder, JWT parser, JSON Web Token",
+    "description": "Decode and inspect JSON Web Tokens (JWT)"
+  },
+  "/htmlentity": {
+    "title": "HTML Entity Converter",
+    "keywords": "HTML entity converter",
+    "description": "Convert HTML entities to characters and vice versa"
+  },
+  "/colorpicker": {
+    "title": "Color Picker",
+    "keywords": "color picker",
+    "description": "Color picker with conversions between HEX, RGB, HSL, CSS, and more"
+  },
+  "/jsforamt": {
+    "title": "JS Formatter / Minifier",
+    "keywords": "JS formatter, JS minifier, JavaScript formatter",
+    "description": "Online JavaScript formatter, minifier, obfuscator, and deobfuscator"
+  },
+  "/htmlformat": {
+    "title": "HTML Formatter",
+    "keywords": "HTML formatter, XML formatter",
+    "description": "Online HTML and XML formatter"
+  },
+  "/cssformat": {
+    "title": "CSS Formatter / Minifier",
+    "keywords": "CSS formatter, CSS minifier",
+    "description": "Online CSS formatter and minifier"
+  },
+  "/subnet": {
+    "title": "Subnet Mask Calculator",
+    "keywords": "subnet mask, subnet calculator, subnet converter",
+    "description": "Subnet mask calculator and converter"
+  },
+  "/textedit": {
+    "title": "Rich Text Editor",
+    "keywords": "rich text editor, WYSIWYG editor, text editor",
+    "description": "Online rich text editor with real-time HTML preview"
+  },
+  "/m3u8player": {
+    "title": "M3U8 Player",
+    "keywords": "M3U8 player, M3U8 video player",
+    "description": "M3U8 video player — stream and play M3U8 format videos"
+  },
+  "/favicon": {
+    "title": "Favicon Generator",
+    "keywords": "favicon generator, image to favicon",
+    "description": "Convert images to favicon (.ico) format"
+  },
+  "/asciiFont": {
+    "title": "ASCII Art Generator",
+    "keywords": "ASCII art, ASCII text art, ASCII generator",
+    "description": "Generate ASCII art text online"
+  },
+  "/bar": {
+    "title": "Bar Chart",
+    "keywords": "bar chart",
+    "description": "Create bar charts online — easy spreadsheet-like visualization"
+  },
+  "/line": {
+    "title": "Line Chart",
+    "keywords": "line chart",
+    "description": "Create line charts online — easy spreadsheet-like visualization"
+  },
+  "/pie": {
+    "title": "Pie Chart",
+    "keywords": "pie chart",
+    "description": "Create pie charts online — easy spreadsheet-like visualization"
+  },
+  "/scatter": {
+    "title": "Scatter Chart",
+    "keywords": "scatter chart",
+    "description": "Create scatter charts online — easy spreadsheet-like visualization"
+  },
+  "/webinfo": {
+    "title": "Website Info Fetcher",
+    "keywords": "website info, favicon, website icon, website logo, website title",
+    "description": "Fetch website logo, icon, favicon, title, keywords, and description"
+  },
+  "/pdf2img": {
+    "title": "PDF to Image",
+    "keywords": "PDF to image, convert PDF to image",
+    "description": "Convert PDF documents to images — supports batch conversion"
+  },
+  "/img2pdf": {
+    "title": "Images to PDF",
+    "keywords": "images to PDF, photos to PDF",
+    "description": "Combine multiple images into a single PDF with custom page sizes"
+  },
+  "/idcardpdf": {
+    "title": "ID Card Photo to PDF",
+    "keywords": "ID card photo to PDF, ID card copy, print ID card",
+    "description": "Upload ID card photos, adjust scale, rotation and position, add a declaration and watermark, and export a print-ready PDF."
+  },
+  "/pdfmerge": {
+    "title": "PDF Merge",
+    "keywords": "PDF merge, combine PDF",
+    "description": "Merge multiple PDF documents into one"
+  },
+  "/pdfcompress": {
+    "title": "PDF Compress",
+    "keywords": "PDF compress, reduce PDF size",
+    "description": "Compress PDF file size — supports batch compression"
+  },
+  "/pdflongshot": {
+    "title": "PDF Screenshot",
+    "keywords": "PDF screenshot, PDF to long image",
+    "description": "Convert PDF documents to long screenshots — supports batch conversion"
+  },
+  "/pdfpage": {
+    "title": "PDF Page Manager",
+    "keywords": "PDF page manager, delete PDF page, insert PDF page",
+    "description": "Delete or insert pages in PDF documents"
+  }
+}

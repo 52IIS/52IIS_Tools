@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { reactive, onMounted,ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
 // import { copy } from '@/utils/string'
+
+const { t } = useI18n()
+
 const info = reactive({
-  title: "帮我决定",
+  title: t('tools.decision.title'),
   scope: '', //多个用`,`隔开
   randomVal: '',
   checked: '0',
@@ -67,8 +71,8 @@ onMounted(() => {
     <div class="p-4 rounded-2xl bg-white">
       <div>
         <el-radio-group v-model="info.checked" @change="changeCheckBox">
-          <el-radio label="0" size="large">吃什么</el-radio>
-          <el-radio label="1" size="large">干什么</el-radio>
+          <el-radio label="0" size="large">{{ t('tools.decision.ui.whatToEat') }}</el-radio>
+          <el-radio label="1" size="large">{{ t('tools.decision.ui.whatToDo') }}</el-radio>
         </el-radio-group>
       </div>
 
@@ -82,16 +86,16 @@ onMounted(() => {
       </div>
 
       <div class="mt-3">
-        <el-button @click="choose" v-if="!chooseStatus" type="primary">帮我决定</el-button>
-        <el-button @click="choose" type="primary" disabled v-else>决定中...</el-button>
-        <el-button @click="clear">清空</el-button>
+        <el-button @click="choose" v-if="!chooseStatus" type="primary">{{ t('tools.decision.ui.decide') }}</el-button>
+        <el-button @click="choose" type="primary" disabled v-else>{{ t('tools.decision.ui.deciding') }}</el-button>
+        <el-button @click="clear">{{ t('tools.decision.ui.clear') }}</el-button>
       </div>
     </div>
 
     <!-- desc -->
-    <ToolDetail title="描述">
+    <ToolDetail :title="t('tools.decision.ui.description')">
       <el-text>
-        选择困难症患者的福音！由我来帮你决定，可自定义决定内容，随机选择决定
+        {{ t('tools.decision.desc') }}
       </el-text> 
     </ToolDetail>
 

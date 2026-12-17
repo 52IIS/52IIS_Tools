@@ -4,10 +4,10 @@
 
     <div class="p-4 bg-white rounded-2xl">
       <div class="mb-3">
-        <el-text type="info">将多个PDF文档合并为一个PDF文档，支持本地文件。</el-text>
+        <el-text type="info">{{ t('tools.pdfmerge.ui.desc1') }}</el-text>
       </div>
       <div class="mb-3">
-        <el-text type="info">通过本工具，您可以选择多个PDF文件并按照指定顺序合并为一个完整的PDF文档。</el-text>
+        <el-text type="info">{{ t('tools.pdfmerge.ui.desc2') }}</el-text>
       </div>
       <div class="mb-3">
         <el-upload
@@ -18,14 +18,14 @@
           :multiple="true"
           :show-file-list="false"
         >
-          <el-button type="primary">选择PDF文件</el-button>
+          <el-button type="primary">{{ t('tools.pdfmerge.ui.selectPdfFile') }}</el-button>
         </el-upload>
       </div>
 
       <div v-if="files.length" class="mt-3">
         <div class="mb-3">
-          <el-button type="success" @click="mergePDFs" :disabled="loading">合并PDF文件</el-button>
-          <el-button type="warning" @click="clearFiles" :disabled="loading">清空文件</el-button>
+          <el-button type="success" @click="mergePDFs" :disabled="loading">{{ t('tools.pdfmerge.ui.mergePdfFiles') }}</el-button>
+          <el-button type="warning" @click="clearFiles" :disabled="loading">{{ t('tools.pdfmerge.ui.clearFiles') }}</el-button>
         </div>
         <div class="file-list">
           <div v-for="(file, idx) in files" :key="file.uid" class="file-item">
@@ -34,22 +34,22 @@
               <span class="file-size">{{ formatFileSize(file.size) }}</span>
             </div>
             <div class="file-actions">
-              <el-button type="info" size="small" @click="moveUp(idx)" :disabled="idx === 0">上移</el-button>
-              <el-button type="info" size="small" @click="moveDown(idx)" :disabled="idx === files.length - 1">下移</el-button>
-              <el-button type="danger" size="small" @click="removeFile(idx)">删除</el-button>
+              <el-button type="info" size="small" @click="moveUp(idx)" :disabled="idx === 0">{{ t('tools.pdfmerge.ui.moveUp') }}</el-button>
+              <el-button type="info" size="small" @click="moveDown(idx)" :disabled="idx === files.length - 1">{{ t('tools.pdfmerge.ui.moveDown') }}</el-button>
+              <el-button type="danger" size="small" @click="removeFile(idx)">{{ t('tools.pdfmerge.ui.delete') }}</el-button>
             </div>
           </div>
         </div>
       </div>
 
       <div v-if="loading" class="mt-3">
-        <el-alert type="info" :title="'正在处理，请稍候...'" show-icon :closable="false" />
+        <el-alert type="info" :title="t('tools.pdfmerge.ui.processing')" show-icon :closable="false" />
       </div>
 
       <div v-if="mergedPDF" class="mt-3">
-        <el-alert type="success" title="PDF合并成功！" show-icon :closable="false" />
+        <el-alert type="success" :title="t('tools.pdfmerge.ui.mergeSuccess')" show-icon :closable="false" />
         <div class="mt-3">
-          <el-button type="primary" @click="downloadMergedPDF">下载合并后的PDF</el-button>
+          <el-button type="primary" @click="downloadMergedPDF">{{ t('tools.pdfmerge.ui.downloadMergedPdf') }}</el-button>
         </div>
       </div>
 
@@ -59,14 +59,14 @@
     </div>
 
     <!-- desc -->
-    <ToolDetail title="使用说明">
+    <ToolDetail :title="t('tools.pdfmerge.ui.usageGuide')">
       <el-text>
         <ul>
-          <li>点击"选择PDF文件"按钮，选择多个需要合并的PDF文件。</li>
-          <li>使用"上移"和"下移"按钮调整PDF文件的合并顺序。</li>
-          <li>点击"合并PDF文件"按钮开始合并过程。</li>
-          <li>合并完成后，点击"下载合并后的PDF"按钮保存结果。</li>
-          <li>支持大部分标准PDF格式，加密或损坏的PDF可能无法正常合并。</li>
+          <li>{{ t('tools.pdfmerge.ui.usage1') }}</li>
+          <li>{{ t('tools.pdfmerge.ui.usage2') }}</li>
+          <li>{{ t('tools.pdfmerge.ui.usage3') }}</li>
+          <li>{{ t('tools.pdfmerge.ui.usage4') }}</li>
+          <li>{{ t('tools.pdfmerge.ui.usage5') }}</li>
         </ul>
       </el-text>
     </ToolDetail>
@@ -74,7 +74,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive } from 'vue';
+import { ref, computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue';
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue';
 import * as pdfjsLib from 'pdfjs-dist';
@@ -83,9 +84,11 @@ import { PDFDocument } from 'pdf-lib';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
-const info = reactive({
-  title: "📄 PDF合并工具",
-});
+const { t } = useI18n();
+
+const info = computed(() => ({
+  title: t('tools.pdfmerge.title'),
+}));
 
 interface FileItem {
   uid: string;
@@ -102,7 +105,7 @@ const mergedPDF = ref('');
 const onFileChange = (file: any) => {
   if (!file || !file.raw) return;
   if (file.raw.type !== 'application/pdf') {
-    errorMsg.value = '请选择PDF文件';
+    errorMsg.value = t('tools.pdfmerge.ui.pleaseSelectPdf');
     return;
   }
   
@@ -146,7 +149,7 @@ const clearFiles = () => {
 
 const mergePDFs = async () => {
   if (files.value.length < 2) {
-    errorMsg.value = '请至少选择两个PDF文件进行合并';
+    errorMsg.value = t('tools.pdfmerge.ui.needTwoFiles');
     return;
   }
   
@@ -155,31 +158,23 @@ const mergePDFs = async () => {
   mergedPDF.value = '';
   
   try {
-    // 使用pdf-lib实现真实的PDF合并
     const mergedPdf = await PDFDocument.create();
     
     for (const file of files.value) {
       const arrayBuffer = await file.raw.arrayBuffer();
       
-      // 为pdfjs-dist创建ArrayBuffer副本
       const pdfjsBuffer = arrayBuffer.slice(0);
-      // 使用pdfjs-dist验证PDF文件有效性
       await pdfjsLib.getDocument({ data: pdfjsBuffer }).promise;
       
-      // 为pdf-lib创建ArrayBuffer副本
       const pdfLibBuffer = arrayBuffer.slice(0);
-      // 加载PDF文档
       const pdf = await PDFDocument.load(pdfLibBuffer);
       
-      // 复制所有页面到合并后的PDF
       const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
       copiedPages.forEach((page) => mergedPdf.addPage(page));
     }
     
-    // 生成合并后的PDF
     const pdfBytes = await mergedPdf.save();
     
-    // 创建Blob URL
     const arrayBuffer = new ArrayBuffer(pdfBytes.length);
     const view = new Uint8Array(arrayBuffer);
     for (let i = 0; i < pdfBytes.length; i++) {
@@ -188,7 +183,7 @@ const mergePDFs = async () => {
     const blob = new Blob([arrayBuffer], { type: 'application/pdf' });
     mergedPDF.value = URL.createObjectURL(blob);
   } catch (err) {
-    errorMsg.value = 'PDF合并失败，请检查文件是否损坏';
+    errorMsg.value = t('tools.pdfmerge.ui.mergeError');
     console.error(err);
   } finally {
     loading.value = false;

@@ -1,32 +1,42 @@
 <script setup lang="ts">
-import { ref,onMounted } from 'vue';
+import { computed, onMounted } from 'vue';
 import { RouterLink } from "vue-router"
-// import { Star } from '@element-plus/icons-vue'
 import { useToolsStore } from '@/store/modules/tools'
-// import { ElMessage } from 'element-plus'
+import { useI18n } from 'vue-i18n'
+import { getLocalizedCategory } from '@/utils/i18n'
 import { useRoute } from "vue-router"
 import { ElAlert } from 'element-plus'
-//store
+
+const { t } = useI18n()
 const toolsStore = useToolsStore()
 const route = useRoute()
-// const getToolsCate = async () => {
-//   try {
-//     await toolsStore.getToolCate()
-//   } catch (error: any) {
-//     ElMessage.error(error.message)
-//   }
-// }
 
+// 获取本地化工具标题
+const getToolTitle = (item: any) => {
+  if (item.key) {
+    const translated = t('tools.' + item.key + '.title')
+    return translated && translated !== 'tools.' + item.key + '.title' ? translated : item.title
+  }
+  return item.title
+}
+
+// 获取本地化工具描述
+const getToolDesc = (item: any) => {
+  if (item.key) {
+    const translated = t('tools.' + item.key + '.desc')
+    return translated && translated !== 'tools.' + item.key + '.desc' ? translated : item.desc
+  }
+  return item.desc
+}
 
 onMounted(() => {
-  // getToolsCate()
-  if (route.query && route.query.value) {//底部导航跳转过来的则定位到响应位置
+  if (route.query && route.query.value) {
       document?.querySelector('#' + `${route.query.value}`)?.scrollIntoView();
-  } else {//其他位置跳转过来不需要定位的则定位到顶部
+  } else {
       document?.querySelector('#collect')?.scrollIntoView()
   }
 })
-const appDesc = ref(import.meta.env.VITE_APP_DESC)
+const appDesc = computed(() => t('footer.desc'))
 </script>
 
 <template>
@@ -37,7 +47,7 @@ const appDesc = ref(import.meta.env.VITE_APP_DESC)
     <div v-for="(cate, index) in toolsStore.cates" :key="index">
       <!-- cate title -->
       <div class="mt-8 mb-3 text-xl font-bold text-[--base-black]" :id="'cate_' + cate.id">
-        {{ cate.title }}
+        {{ getLocalizedCategory(cate.title) }}
       </div>
       <!-- card -->
       <div class="flex flex-wrap justify-between self-card-div c-xs:ml-0" :gutter="10">
@@ -46,16 +56,16 @@ const appDesc = ref(import.meta.env.VITE_APP_DESC)
               <el-image :src="item.logo" class="w-10 h-10 min-h-[2.5rem] min-w-[2.5rem] rounded-full"></el-image>
               <div class="flex flex-col ml-2 w-full">
                 <div class="flex">
-                  <div class="text-lg font-semibold line-clamp-1">{{ item.title }}</div>
+                  <div class="text-lg font-semibold line-clamp-1">{{ getToolTitle(item) }}</div>
                 </div>
                 <div class="flex justify-between">
-                  <el-text size="small">{{ item.cate }}</el-text>
+                  <el-text size="small">{{ getLocalizedCategory(item.cate) }}</el-text>
                   <!-- <el-button :icon="Star" circle size="small" @click.prevent="collect(item.id)" type="warning" :plain="!toolsStore.collectIds.includes(item.id)"/> -->
                 </div>
               </div>
             </div>
             <div class="flex justify-between items-center mt-2">
-              <el-text line-clamp="2">{{ item.desc }}</el-text>
+              <el-text line-clamp="2">{{ getToolDesc(item) }}</el-text>
             </div>
           </router-link>
           <!-- 占位 div -->

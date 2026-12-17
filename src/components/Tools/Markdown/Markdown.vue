@@ -1,17 +1,15 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
+
+const { t } = useI18n()
+
 const info = reactive({
-  title: "在线markdown编辑器",
+  title: t('tools.markdown.title'),
   content: '',
 })
-
-
-//copy
-// const copyRes = async (resStr: string) => {
-//   copy(resStr)
-// }
 </script>
 
 <template>
@@ -23,9 +21,9 @@ const info = reactive({
     </div>
 
     <!-- desc -->
-    <ToolDetail title="描述">
+    <ToolDetail :title="t('tools.markdown.ui.description')">
       <el-text>
-        在线编辑markdown
+        {{ t('tools.markdown.desc') }}
       </el-text> 
     </ToolDetail>
 

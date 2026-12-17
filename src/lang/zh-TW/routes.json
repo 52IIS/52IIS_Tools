@@ -1,0 +1,287 @@
+{
+  "/": {
+    "title": "",
+    "keywords": "52IIS-Tools-Web,在線工具,開發人員工具,時間戳轉換,加密,解密,md5,進位轉換,二維碼,正則表達式,json格式化,照片處理,字數統計",
+    "description": "52IIS-Tools-Web,在線工具,在線工具大全,開發人員工具,日常生活工具,辦公助手,時間戳轉換,加密,解密,md5,進位轉換,二維碼,正則表達式,json格式化,照片處理,字數統計"
+  },
+  "/about": {
+    "title": "關於",
+    "keywords": "關於52IIS,52IIS工具箱,關於工具站",
+    "description": ""
+  },
+  "/link": {
+    "title": "友情連接",
+    "keywords": "友情連接,網站連結",
+    "description": ""
+  },
+  "/404": {
+    "title": "404",
+    "keywords": "",
+    "description": ""
+  },
+  "/timetran": {
+    "title": "時間戳轉換",
+    "keywords": "時間,日期轉換時間戳,Unix時間戳",
+    "description": "Unix時間戳轉換可以把Unix時間轉成北京時間。"
+  },
+  "/md5": {
+    "title": "MD5在線加密/解密",
+    "keywords": "md5加密，md5在線加密，md5解密，md5在線解密",
+    "description": "在線md5加密/解密工具，一鍵生成md5加密字符串，支持32位和16位md5密文生成與解密"
+  },
+  "/json": {
+    "title": "Json在線轉換",
+    "keywords": "json編輯器，json格式化,json壓縮,json轉義,json去轉義",
+    "description": "提供實時編輯和預覽JSON 數據，語法高亮、校驗、格式化、轉義，去轉義、壓縮等功能"
+  },
+  "/reg": {
+    "title": "正則表達式測試",
+    "keywords": "正則表達式測試工具,常用正則表達式,在線正則表達式",
+    "description": "正則表達式測試工具,常用正則表達式,在線正則表達式"
+  },
+  "/unicode": {
+    "title": "Unicode轉中文",
+    "keywords": "在線Unicode編碼轉換，中文轉Unicode，Unicode轉中文",
+    "description": "在線Unicode編碼轉換，中文轉Unicode，Unicode轉中文"
+  },
+  "/wordcount": {
+    "title": "在線字數統計",
+    "keywords": "在線字數計算器,計算字數,在線字數統計器,字數計數器",
+    "description": "在線字數計數器,主要是方便計算字數"
+  },
+  "/scaletran": {
+    "title": "常用進位轉換",
+    "keywords": "進位轉換,進位轉換工具,10進位轉2進位,2進位轉10進位,10進位轉62進位,62進位轉10進位",
+    "description": "常用進位轉換工具，支持32進位以上進位轉換"
+  },
+  "/signimage": {
+    "title": "在線編輯圖片",
+    "keywords": "在線圖片裁剪，圖片標註，圖片濾鏡，圖片畫筆、圖片旋轉、圖片文字，圖片美,圖片尺寸調整化",
+    "description": "在線圖片裁剪，圖片標註，圖片濾鏡，圖片畫筆、圖片旋轉、圖片文字,圖片尺寸調整等操作"
+  },
+  "/randompassword": {
+    "title": "隨機密碼生成",
+    "keywords": "在線生成隨機密碼，批量生成隨機密碼，密碼生成",
+    "description": "在線隨機密碼生成"
+  },
+  "/urlencode": {
+    "title": "URL編碼/解碼",
+    "keywords": "url編碼，url解碼，url加密，url解密",
+    "description": "在線url編碼，在線url解碼工具"
+  },
+  "/ascii": {
+    "title": "ASCII碼錶",
+    "keywords": "ascii，ascii碼錶,ascii對照表，ascii控制字符，ascii列印字符，ascii擴展碼",
+    "description": "ascii全面對照表，包含控制字符，列印字符，擴展碼"
+  },
+  "/uuid": {
+    "title": "UUID生成器",
+    "keywords": "UUID生成器",
+    "description": "uuid生成器，批量uuid生成"
+  },
+  "/barrage": {
+    "title": "手持彈幕",
+    "keywords": "手持彈幕，彈幕工具",
+    "description": "手持彈幕是一種新型的互動溝通工具"
+  },
+  "/palettes": {
+    "title": "色板",
+    "keywords": "色板，顏色板",
+    "description": "在線複製顏色，好看的顏色組合色板"
+  },
+  "/qrcode": {
+    "title": "二維碼生成",
+    "keywords": "二維碼,qrcode,二維碼製作,二維碼生成,微信二維碼",
+    "description": "在線生成二維碼,logo二維碼"
+  },
+  "/unqrcode": {
+    "title": "二維碼識別",
+    "keywords": "二維碼識別,二維碼掃描,二維碼解碼",
+    "description": "在線識別二維碼，支持掃描本地圖片或上傳圖片"
+  },
+  "/decision": {
+    "title": "幫我決定",
+    "keywords": "選擇困難，難以決定，今天吃什麼，現在做什麼，自定義選項都給你安排的明明白白",
+    "description": "選擇困難症，自定義選擇內容"
+  },
+  "/morse": {
+    "title": "摩斯電碼",
+    "keywords": "morse電碼,摩斯電碼",
+    "description": "摩斯電碼編碼解碼"
+  },
+  "/random": {
+    "title": "生成隨機數",
+    "keywords": "隨機數生成,隨機數",
+    "description": "可定製範圍內進行隨機數字，可用於抽獎、點名等用途"
+  },
+  "/numbertochinese": {
+    "title": "數字轉金額大寫",
+    "keywords": "數字轉中文,數字轉大寫,中文轉數字,大寫轉數字,數字中文互轉",
+    "description": "在線數字一鍵轉換成人民幣大寫"
+  },
+  "/diff": {
+    "title": "文本對比",
+    "keywords": "中文比對,代碼比對，代碼對比，文本比對，英文比對",
+    "description": "文本差異比對支持中文、英文、代碼比對"
+  },
+  "/markdown": {
+    "title": "markdown編輯器",
+    "keywords": "在線創建或編輯markdown, 實時預覽，導出markdown",
+    "description": "在線markdown編輯器"
+  },
+  "/texttoimg": {
+    "title": "文本轉圖片",
+    "keywords": "文本生成圖片，文本生成長圖，推廣長圖",
+    "description": "把文本轉換成圖片，生成長圖，具有超多個性文字排版"
+  },
+  "/coin": {
+    "title": "拋硬幣",
+    "keywords": "拋硬幣,硬幣",
+    "description": "在線拋硬幣，選擇困難那麼交給硬幣來幫你選擇吧"
+  },
+  "/dice": {
+    "title": "投骰子",
+    "keywords": "投骰子,骰子,自定義骰子",
+    "description": "在線投骰子，可自定義骰子數量，簡單好用的骰子工具"
+  },
+  "/textremoveduplicate": {
+    "title": "文本去重",
+    "keywords": "文本去重,文本排重，文本去除重複",
+    "description": "可以刪除或去除文本或字符串中的重複行"
+  },
+  "/imgcut": {
+    "title": "圖片切割",
+    "keywords": "圖片分割,圖片切割,四宮格,九宮格,十六宮格",
+    "description": "將圖片分割成四宮格、九宮格、十六宮格，支持自定義行與列"
+  },
+  "/httpstatuscode": {
+    "title": "HTTP狀態碼",
+    "keywords": "http狀態碼",
+    "description": "所有http狀態對應的名稱和含義解釋"
+  },
+  "/jwt": {
+    "title": "JWT解析",
+    "keywords": "jwt解析,jwt解碼，JSON Web Token解析",
+    "description": "解析和解碼JSON Web Token（jwt）"
+  },
+  "/htmlentity": {
+    "title": "html實體轉義",
+    "keywords": "html實體轉義",
+    "description": "html實體轉義，實體轉義成html"
+  },
+  "/colorpicker": {
+    "title": "Color選擇器",
+    "keywords": "顏色選擇器,Color選擇器",
+    "description": "顏色選擇器、在各種顏色空間如十六進位、rgb、hsl、css等等之間轉換顏色"
+  },
+  "/jsforamt": {
+    "title": "js代碼格式化/壓縮",
+    "keywords": "js代碼格式化,js格式化,js壓縮,javascript格式化",
+    "description": "JS格式化/壓縮工具,提供在線JS格式化、JS壓縮、JS混淆、JS解密"
+  },
+  "/htmlformat": {
+    "title": "html代碼格式化",
+    "keywords": "html格式化,xml格式化",
+    "description": "提供在線html、xml格式化"
+  },
+  "/cssformat": {
+    "title": "css代碼格式化/壓縮",
+    "keywords": "css格式化,css壓縮",
+    "description": "提供在線css格式化,在線css壓縮工具"
+  },
+  "/subnet": {
+    "title": "子網掩碼",
+    "keywords": "子網掩碼計算、子網掩碼轉換",
+    "description": "子網掩碼工具,提供子網掩碼轉換、子網掩碼計算"
+  },
+  "/textedit": {
+    "title": "在線文本編輯/HTML獲取",
+    "keywords": "文本編輯，富文本預覽，在線編輯文本，文本編輯獲取html",
+    "description": "在線富文本編輯, html實時預覽"
+  },
+  "/m3u8player": {
+    "title": "M3U8視頻播放器",
+    "keywords": "M3U8視頻播放器,播放M3U8視頻",
+    "description": "M3U8視頻播放器，支持播放M3U8格式的視頻"
+  },
+  "/favicon": {
+    "title": "favicon在線製作",
+    "keywords": "favicon在線製作,將圖片轉換為favicon",
+    "description": "將圖片轉換為favicon，支持批量轉換"
+  },
+  "/asciiFont": {
+    "title": "ASCII藝術字生成器",
+    "keywords": "ASCII藝術字生成器,在線生成ascii碼藝術字",
+    "description": "在線生成ascii碼藝術字"
+  },
+  "/base64": {
+    "title": "base64照片互相轉換",
+    "keywords": "base64照片互相轉換,將圖片轉換為base64編碼，或將base64編碼轉換為圖片",
+    "description": "將圖片轉換為base64編碼，或將base64編碼轉換為圖片"
+  },
+  "/bar": {
+    "title": "柱狀圖",
+    "keywords": "柱狀圖",
+    "description": "在線製作柱狀圖，像做表格一樣製作可視化圖表，支持導出靜態或動態圖表"
+  },
+  "/line": {
+    "title": "折線圖",
+    "keywords": "折線圖",
+    "description": "在線製作折線圖，像做表格一樣製作可視化圖表，支持導出靜態或動態圖表"
+  },
+  "/pie": {
+    "title": "餅圖",
+    "keywords": "餅圖",
+    "description": "在線製作餅圖，像做表格一樣製作可視化圖表，支持導出靜態或動態圖表"
+  },
+  "/scatter": {
+    "title": "散點圖",
+    "keywords": "散點圖",
+    "description": "在線製作散點圖，像做表格一樣製作可視化圖表，支持導出靜態或動態圖表"
+  },
+  "/ip": {
+    "title": "IP查詢",
+    "keywords": "ip,ip查詢,ip地址查詢,ip138,查ip,我的ip,公網ip,ip歸屬地查詢",
+    "description": "公網ip地址歸屬地查詢"
+  },
+  "/webinfo": {
+    "title": "網站favicon獲取",
+    "keywords": "獲取網站logo,獲取網站icon,獲取網站favicon,獲取網站標題,獲取網站關鍵詞,獲取網站描述",
+    "description": "獲取網站logo、icon、favicon、標題、關鍵詞、描述等信息"
+  },
+  "/pdf2img": {
+    "title": "PDF轉圖片",
+    "keywords": "PDF轉圖片,將PDF文檔轉換為圖片",
+    "description": "將PDF文檔轉換為圖片，支持批量轉換"
+  },
+  "/img2pdf": {
+    "title": "照片合併為PDF",
+    "keywords": "照片合併為PDF,將多張照片合併為一個PDF文檔",
+    "description": "將多張照片合併為一個PDF文檔"
+  },
+  "/idcardpdf": {
+    "title": "身份證照片製作PDF",
+    "keywords": "身份證照片製作PDF,身份證複印件,身份證正反面合成PDF,身份證打印",
+    "description": "上傳身份證人像面和國徽面照片，自由縮放、旋轉和拖動調整位置，添加聲明與水印，一鍵導出可打印的PDF。"
+  },
+  "/pdfmerge": {
+    "title": "PDF合併",
+    "keywords": "PDF合併,將多個PDF文檔合併為一個PDF文檔",
+    "description": "將多個PDF文檔合併為一個PDF文檔"
+  },
+  "/pdfcompress": {
+    "title": "PDF壓縮",
+    "keywords": "PDF壓縮,壓縮PDF文檔大小",
+    "description": "壓縮PDF文檔大小，支持批量壓縮"
+  },
+  "/pdflongshot": {
+    "title": "PDF長截圖",
+    "keywords": "PDF長截圖,將PDF文檔轉換為長截圖",
+    "description": "將PDF文檔轉換為長截圖，支持批量轉換"
+  },
+  "/pdfpage": {
+    "title": "PDF頁面管理",
+    "keywords": "PDF頁面管理,（刪除）或（插入）PDF文檔的某一頁",
+    "description": "（刪除）或（插入）PDF文檔的某一頁"
+  }
+}

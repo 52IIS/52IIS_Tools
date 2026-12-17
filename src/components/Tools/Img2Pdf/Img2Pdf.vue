@@ -4,26 +4,26 @@
 
     <div class="p-4 bg-white rounded-2xl">
       <div class="mb-3">
-        <el-text type="info">将多张照片合并为单个PDF文件，支持自定义页面大小、方向、照片旋转和位置调整。</el-text>
+        <el-text type="info">{{ t('tools.img2pdf.ui.desc1') }}</el-text>
       </div>
 
       <div class="mb-4 settings-section">
         <div class="settings-row">
           <div class="setting-item">
-            <span class="setting-label">页面大小：</span>
+            <span class="setting-label">{{ t('tools.img2pdf.ui.pageSize') }}</span>
             <el-select v-model="pageSize" style="width: 120px" @change="updatePreview">
               <el-option v-for="size in pageSizes" :key="size.name" :label="size.name" :value="size.name" />
             </el-select>
           </div>
           <div class="setting-item">
-            <span class="setting-label">页面方向：</span>
+            <span class="setting-label">{{ t('tools.img2pdf.ui.pageOrientation') }}</span>
             <el-radio-group v-model="pageOrientation" @change="updatePreview">
-              <el-radio-button label="portrait">纵向</el-radio-button>
-              <el-radio-button label="landscape">横向</el-radio-button>
+              <el-radio-button label="portrait">{{ t('tools.img2pdf.ui.portrait') }}</el-radio-button>
+              <el-radio-button label="landscape">{{ t('tools.img2pdf.ui.landscape') }}</el-radio-button>
             </el-radio-group>
           </div>
           <div class="setting-item">
-            <el-checkbox v-model="enableCustomBackground" @change="updatePreview">启用自定义背景</el-checkbox>
+            <el-checkbox v-model="enableCustomBackground" @change="updatePreview">{{ t('tools.img2pdf.ui.enableCustomBackground') }}</el-checkbox>
           </div>
         </div>
       </div>
@@ -37,21 +37,21 @@
           :multiple="true"
           :show-file-list="false"
         >
-          <el-button type="primary">选择照片文件</el-button>
+          <el-button type="primary">{{ t('tools.img2pdf.ui.selectImageFile') }}</el-button>
         </el-upload>
         <el-button v-if="images.length" type="success" class="ml-3" @click="generatePDF" :disabled="loading || images.length === 0">
-          {{ loading ? '生成中...' : '生成PDF' }}
+          {{ loading ? t('tools.img2pdf.ui.generating') : t('tools.img2pdf.ui.generatePdf') }}
         </el-button>
-        <el-button v-if="images.length" type="warning" class="ml-3" @click="clearAll">清空全部</el-button>
+        <el-button v-if="images.length" type="warning" class="ml-3" @click="clearAll">{{ t('tools.img2pdf.ui.clearAll') }}</el-button>
       </div>
 
       <div v-if="images.length" class="images-section">
         <div class="mb-3 images-toolbar">
-          <el-text type="info">共 {{ images.length }} 张照片</el-text>
+          <el-text type="info">{{ t('tools.img2pdf.ui.photoCount', { n: images.length }) }}</el-text>
           <div class="toolbar-actions">
-            <el-button size="small" @click="selectAll">全选</el-button>
-            <el-button size="small" @click="deselectAll">取消选择</el-button>
-            <el-button size="small" type="danger" @click="removeSelected" :disabled="selectedImages.length === 0">删除选中</el-button>
+            <el-button size="small" @click="selectAll">{{ t('tools.img2pdf.ui.selectAll') }}</el-button>
+            <el-button size="small" @click="deselectAll">{{ t('tools.img2pdf.ui.deselectAll') }}</el-button>
+            <el-button size="small" type="danger" @click="removeSelected" :disabled="selectedImages.length === 0">{{ t('tools.img2pdf.ui.removeSelected') }}</el-button>
           </div>
         </div>
 
@@ -75,25 +75,25 @@
             </div>
             <div class="image-actions">
               <el-button-group size="small">
-                <el-button @click.stop="rotateImage(idx, -90)" title="逆时针旋转90°">
+                <el-button @click.stop="rotateImage(idx, -90)" :title="t('tools.img2pdf.ui.rotateLeft90')">
                   <el-icon><RefreshLeft /></el-icon>
                 </el-button>
-                <el-button @click.stop="rotateImage(idx, 90)" title="顺时针旋转90°">
+                <el-button @click.stop="rotateImage(idx, 90)" :title="t('tools.img2pdf.ui.rotateRight90')">
                   <el-icon><RefreshRight /></el-icon>
                 </el-button>
               </el-button-group>
-              <el-button size="small" @click.stop="openSizeEditor(idx)" title="调整大小和位置">
+              <el-button size="small" @click.stop="openSizeEditor(idx)" :title="t('tools.img2pdf.ui.adjustSizePosition')">
                 <el-icon><Edit /></el-icon>
               </el-button>
-              <el-button v-if="enableCustomBackground" size="small" @click.stop="openBackgroundPicker(idx)" title="设置背景">
+              <el-button v-if="enableCustomBackground" size="small" @click.stop="openBackgroundPicker(idx)" :title="t('tools.img2pdf.ui.setBackground')">
                 <el-icon><PictureFilled /></el-icon>
               </el-button>
             </div>
             <div class="image-order">
-              <el-button size="small" @click.stop="moveImage(idx, -1)" :disabled="idx === 0" title="上移">
+              <el-button size="small" @click.stop="moveImage(idx, -1)" :disabled="idx === 0" :title="t('tools.img2pdf.ui.moveUp')">
                 <el-icon><ArrowUp /></el-icon>
               </el-button>
-              <el-button size="small" @click.stop="moveImage(idx, 1)" :disabled="idx === images.length - 1" title="下移">
+              <el-button size="small" @click.stop="moveImage(idx, 1)" :disabled="idx === images.length - 1" :title="t('tools.img2pdf.ui.moveDown')">
                 <el-icon><ArrowDown /></el-icon>
               </el-button>
             </div>
@@ -107,9 +107,9 @@
       </div>
 
       <div v-if="generatedPDF" class="mt-3">
-        <el-alert type="success" title="PDF生成成功！" show-icon :closable="false" />
+        <el-alert type="success" :title="t('tools.img2pdf.ui.pdfGenerated')" show-icon :closable="false" />
         <div class="mt-3">
-          <el-button type="primary" @click="downloadPDF">下载PDF文件</el-button>
+          <el-button type="primary" @click="downloadPDF">{{ t('tools.img2pdf.ui.downloadPdfFile') }}</el-button>
         </div>
       </div>
 
@@ -118,7 +118,7 @@
       </div>
     </div>
 
-    <ToolDetail title="PDF预览">
+    <ToolDetail :title="t('tools.img2pdf.ui.pdfPreview')">
       <div v-if="images.length" class="preview-container">
         <div class="preview-pages">
           <div 
@@ -141,26 +141,26 @@
           </div>
         </div>
       </div>
-      <el-empty v-else description="请先上传照片" />
+      <el-empty v-else :description="t('tools.img2pdf.ui.noPhotosYet')" />
     </ToolDetail>
 
-    <ToolDetail title="使用说明">
+    <ToolDetail :title="t('tools.img2pdf.ui.usageGuide')">
       <el-text>
         <ul>
-          <li>点击"选择照片文件"按钮，选择多张需要转换的照片。</li>
-          <li>在页面设置区域选择PDF页面大小（A4、A3等）和方向（纵向/横向）。</li>
-          <li>点击照片可选中，选中后可批量删除或单独编辑。</li>
-          <li>使用旋转按钮可调整照片方向（支持90°、180°、270°旋转）。</li>
-          <li>点击编辑按钮可调整照片在PDF页面中的大小和位置。</li>
-          <li>启用自定义背景后，可为每张照片设置独立的背景图片。</li>
-          <li>使用上移/下移按钮调整照片在PDF中的顺序。</li>
-          <li>点击"生成PDF"按钮生成并下载PDF文件。</li>
-          <li>支持JPG、PNG、GIF、BMP等常见图片格式。</li>
+          <li>{{ t('tools.img2pdf.ui.usage1') }}</li>
+          <li>{{ t('tools.img2pdf.ui.usage2') }}</li>
+          <li>{{ t('tools.img2pdf.ui.usage3') }}</li>
+          <li>{{ t('tools.img2pdf.ui.usage4') }}</li>
+          <li>{{ t('tools.img2pdf.ui.usage5') }}</li>
+          <li>{{ t('tools.img2pdf.ui.usage6') }}</li>
+          <li>{{ t('tools.img2pdf.ui.usage7') }}</li>
+          <li>{{ t('tools.img2pdf.ui.usage8') }}</li>
+          <li>{{ t('tools.img2pdf.ui.usage9') }}</li>
         </ul>
       </el-text>
     </ToolDetail>
 
-    <el-dialog v-model="sizeEditorVisible" title="调整照片大小和位置" width="500px">
+    <el-dialog v-model="sizeEditorVisible" :title="t('tools.img2pdf.ui.sizeEditorTitle')" width="500px">
       <div v-if="currentEditImage !== null" class="size-editor">
         <div class="editor-preview" :style="getPreviewPageStyle()">
           <div class="editor-preview-content">
@@ -176,34 +176,34 @@
         </div>
         <div class="editor-controls">
           <div class="control-row">
-            <span class="control-label">缩放比例：</span>
+            <span class="control-label">{{ t('tools.img2pdf.ui.scaleRatio') }}</span>
             <el-slider v-model="editScale" :min="10" :max="200" :format-tooltip="(val: number) => `${val}%`" @input="updateEditPreview" />
           </div>
           <div class="control-row">
-            <span class="control-label">水平位置：</span>
+            <span class="control-label">{{ t('tools.img2pdf.ui.horizontalPosition') }}</span>
             <el-slider v-model="editOffsetX" :min="-50" :max="50" :format-tooltip="(val: number) => `${val}%`" @input="updateEditPreview" />
           </div>
           <div class="control-row">
-            <span class="control-label">垂直位置：</span>
+            <span class="control-label">{{ t('tools.img2pdf.ui.verticalPosition') }}</span>
             <el-slider v-model="editOffsetY" :min="-50" :max="50" :format-tooltip="(val: number) => `${val}%`" @input="updateEditPreview" />
           </div>
           <div class="control-row">
-            <el-button size="small" @click="resetImageSettings">重置为默认</el-button>
-            <el-button size="small" type="primary" @click="applyImageSettings">应用到当前照片</el-button>
+            <el-button size="small" @click="resetImageSettings">{{ t('tools.img2pdf.ui.resetDefault') }}</el-button>
+            <el-button size="small" type="primary" @click="applyImageSettings">{{ t('tools.img2pdf.ui.applyToCurrent') }}</el-button>
           </div>
         </div>
       </div>
     </el-dialog>
 
-    <el-dialog v-model="backgroundPickerVisible" title="设置背景图片" width="500px">
+    <el-dialog v-model="backgroundPickerVisible" :title="t('tools.img2pdf.ui.backgroundPickerTitle')" width="500px">
       <div v-if="currentEditImage !== null" class="background-picker">
         <div class="mb-3 current-background">
-          <el-text>当前背景：</el-text>
+          <el-text>{{ t('tools.img2pdf.ui.currentBackground') }}</el-text>
           <div v-if="images[currentEditImage]?.background" class="background-preview">
             <img :src="images[currentEditImage]?.background ?? undefined" />
-            <el-button type="danger" size="small" @click="removeBackground">移除背景</el-button>
+            <el-button type="danger" size="small" @click="removeBackground">{{ t('tools.img2pdf.ui.removeBackground') }}</el-button>
           </div>
-          <el-text v-else type="info">未设置背景</el-text>
+          <el-text v-else type="info">{{ t('tools.img2pdf.ui.noBackground') }}</el-text>
         </div>
         <el-upload
           action=""
@@ -212,7 +212,7 @@
           :on-change="onBackgroundChange"
           :show-file-list="false"
         >
-          <el-button type="primary">选择背景图片</el-button>
+          <el-button type="primary">{{ t('tools.img2pdf.ui.selectBackgroundImage') }}</el-button>
         </el-upload>
       </div>
     </el-dialog>
@@ -220,15 +220,18 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed, watch } from 'vue'
+import { ref, computed, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
 import { PDFDocument } from 'pdf-lib'
 import { Check, RefreshLeft, RefreshRight, Edit, ArrowUp, ArrowDown, PictureFilled } from '@element-plus/icons-vue'
 
-const info = reactive({
-  title: "📷 照片转PDF",
-})
+const { t } = useI18n()
+
+const info = computed(() => ({
+  title: t('tools.img2pdf.title'),
+}))
 
 interface ImageItem {
   uid: string
@@ -285,7 +288,7 @@ const currentPageSize = computed(() => {
 const onFileChange = (file: any) => {
   if (!file || !file.raw) return
   if (!file.raw.type.startsWith('image/')) {
-    errorMsg.value = '请选择图片文件'
+    errorMsg.value = t('tools.img2pdf.ui.pleaseSelectImage')
     return
   }
 
@@ -486,12 +489,12 @@ const loadImage = (url: string): Promise<HTMLImageElement> => {
 
 const generatePDF = async () => {
   if (images.value.length === 0) {
-    errorMsg.value = '请先上传照片'
+    errorMsg.value = t('tools.img2pdf.ui.pleaseUploadPhotosFirst')
     return
   }
 
   loading.value = true
-  loadingMsg.value = '正在生成PDF...'
+  loadingMsg.value = t('tools.img2pdf.ui.loadingPdf')
   progress.value = 0
   errorMsg.value = ''
   generatedPDF.value = ''
@@ -506,7 +509,7 @@ const generatePDF = async () => {
     for (let i = 0; i < images.value.length; i++) {
       const img = images.value[i]
       progress.value = Math.round((i / images.value.length) * 80)
-      loadingMsg.value = `正在处理第 ${i + 1}/${images.value.length} 张照片...`
+      loadingMsg.value = t('tools.img2pdf.ui.loadingPage', { current: i + 1, total: images.value.length })
 
       const page = pdfDoc.addPage([pageWidth, pageHeight])
 
@@ -532,7 +535,7 @@ const generatePDF = async () => {
             height: pageHeight,
           })
         } catch (e) {
-          console.warn('背景图片嵌入失败:', e)
+          console.warn('Background image embedding failed:', e)
         }
       }
 
@@ -582,16 +585,16 @@ const generatePDF = async () => {
     }
 
     progress.value = 90
-    loadingMsg.value = '正在生成PDF文件...'
+    loadingMsg.value = t('tools.img2pdf.ui.loadingFile')
 
     const pdfBytes = await pdfDoc.save()
     const blob = new Blob([new Uint8Array(pdfBytes).buffer], { type: 'application/pdf' })
     generatedPDF.value = URL.createObjectURL(blob)
 
     progress.value = 100
-    loadingMsg.value = 'PDF生成完成！'
+    loadingMsg.value = t('tools.img2pdf.ui.loadingComplete')
   } catch (err) {
-    errorMsg.value = 'PDF生成失败，请检查照片文件是否损坏'
+    errorMsg.value = t('tools.img2pdf.ui.generateError')
     console.error(err)
   } finally {
     loading.value = false

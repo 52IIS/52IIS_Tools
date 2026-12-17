@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
 import { copy } from '@/utils/string'
 import { toMorse, toText } from '@/utils/morse'
+
+const { t } = useI18n()
+
 const info = reactive({
-  title: "摩斯电码",
-  content: '支持中文的摩斯电码编码(Encode)解码(Decode)',
+  title: t('tools.morse.title'),
+  content: '',
   tranRes: '',
 })
 
@@ -40,10 +44,10 @@ const copyRes = async (resStr: string) => {
       </div>
 
       <div class="mt-4">
-        <el-button type="primary" @click="toEncode">摩斯编码</el-button>
-        <el-button type="primary" @click="toDecode">摩斯解码</el-button>
-        <el-button type="primary" @click="copyRes(info.tranRes)">复制结果</el-button>
-        <el-button type="danger" @click="clear">清空内容</el-button>
+        <el-button type="primary" @click="toEncode">{{ t('tools.morse.ui.morseEncode') }}</el-button>
+        <el-button type="primary" @click="toDecode">{{ t('tools.morse.ui.morseDecode') }}</el-button>
+        <el-button type="primary" @click="copyRes(info.tranRes)">{{ t('tools.morse.ui.copyResult') }}</el-button>
+        <el-button type="danger" @click="clear">{{ t('tools.morse.ui.clearContent') }}</el-button>
       </div>
 
       <div class="mt-3 min-h-md bg-gray-100 p-3 mb-3">
@@ -52,9 +56,9 @@ const copyRes = async (resStr: string) => {
     </div>
 
     <!-- desc -->
-    <ToolDetail title="描述">
+    <ToolDetail :title="t('tools.morse.ui.description')">
       <el-text>
-        摩尔斯电码（或摩斯电码，Morse code）是一种编码系统，通过不同顺序的信号表示英文字母、数字和标点符号。由美国人艾尔菲德·维尔在协助Samuel Morse发明摩尔斯电报机（1835年）时创造。今天，国际摩尔斯电码仍在使用。
+        {{ t('tools.morse.desc') }}
       </el-text> 
     </ToolDetail>
 

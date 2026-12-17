@@ -4,16 +4,16 @@
 
     <div class="p-4 bg-white rounded-2xl">
       <div class="mb-3">
-        <el-text type="info">支持M3U8直播/点播流在线播放与下载，适用于各类公开流媒体资源。</el-text>
+        <el-text type="info">{{ t('tools.m3u8player.ui.supportHint') }}</el-text>
       </div>
       <div class="input-row">
-        <el-input v-model="videoUrl" placeholder="请输入M3U8视频地址"></el-input>
+        <el-input v-model="videoUrl" :placeholder="t('tools.m3u8player.ui.urlPlaceholder')"></el-input>
       </div>
 
       <div class="mt-4">
-        <el-button type="primary" @click="loadVideo">加载视频</el-button>
-        <el-button type="primary" @click="fillDemo1">示例地址一</el-button>
-        <el-button type="primary" @click="fillDemo2">示例地址二</el-button>
+        <el-button type="primary" @click="loadVideo">{{ t('tools.m3u8player.ui.loadVideo') }}</el-button>
+        <el-button type="primary" @click="fillDemo1">{{ t('tools.m3u8player.ui.example1') }}</el-button>
+        <el-button type="primary" @click="fillDemo2">{{ t('tools.m3u8player.ui.example2') }}</el-button>
       </div>
 
       <div v-if="errorMsg" class="mt-3">
@@ -26,11 +26,11 @@
     </div>
 
     <!-- desc -->
-    <ToolDetail title="使用说明">
+    <ToolDetail :title="t('tools.m3u8player.ui.instructions')">
       <el-text>
         <ul>
-          <li>支持绝大多数公开M3U8流，部分加密或防盗链资源可能无法播放。</li>
-          <li>如遇无法播放，请检查地址是否有效，或尝试更换浏览器。</li>
+          <li>{{ t('tools.m3u8player.ui.instruction1') }}</li>
+          <li>{{ t('tools.m3u8player.ui.instruction2') }}</li>
         </ul>
       </el-text>
     </ToolDetail>
@@ -39,13 +39,16 @@
  
  <script setup lang="ts">
 import { ref, reactive } from 'vue';
+import { useI18n } from 'vue-i18n';
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue';
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue';
 import VideoPlayer from './components/VideoPlayer.vue';
 import type { VideoSource } from '@/types/video';
 
+const { t } = useI18n();
+
 const info = reactive({
-  title: "🎬 M3U8视频播放与下载",
+  title: t('tools.m3u8player.title'),
 });
 
 const videoUrl = ref('');

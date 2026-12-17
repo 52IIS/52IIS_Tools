@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { reactive } from 'vue'
+import { reactive, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
 import { transferred, copy } from '@/utils/string';
@@ -29,8 +30,11 @@ import '@codemirror/commands';
 //   return diagnostics
 // })
 
+const { t } = useI18n()
+
+const title = computed(() => t('tools.json.title'))
+
 const info = reactive({
-  title: "Json在线转换",
   code: JSON.stringify({
     "name": "吾爱IIS",
     "url": "https://www.52iis.com",
@@ -66,7 +70,7 @@ const formatJson = () => {
   } catch(error) {
     info.isParseErr = true;
     // info.parseErr = (error as Error).message
-    info.parseErr = '无效的JSON'
+    info.parseErr = t('tools.json.ui.invalidJson')
   }
 }
 
@@ -97,7 +101,7 @@ const copyRes = async () => {
 // 导出JSON文件
 const exportJson = () => {
   if (!info.code) {
-    ElMessage.warning('没有可导出的JSON内容')
+    ElMessage.warning(t('tools.json.ui.noExportContent'))
     return
   }
   
@@ -115,16 +119,16 @@ const exportJson = () => {
     document.body.removeChild(link)
     URL.revokeObjectURL(url)
     
-    ElMessage.success('JSON文件导出成功')
+    ElMessage.success(t('tools.json.ui.exportSuccess'))
   } catch (error) {
-    ElMessage.error('无效的JSON格式，无法导出')
+    ElMessage.error(t('tools.json.ui.invalidJsonExport'))
   }
 }
 </script>
 
 <template>
   <div class="flex flex-col flex-1 mt-3">
-    <DetailHeader :title="info.title"></DetailHeader>
+    <DetailHeader :title="title"></DetailHeader>
 
     <div class="p-4 bg-white rounded-2xl">
       
@@ -143,7 +147,7 @@ const exportJson = () => {
          -->
         <codemirror
           v-model="info.code"
-          placeholder="这里是代码..."
+          :placeholder="t('tools.json.ui.codePlaceholder')"
           :style="{ height: '400px' }"
           :autofocus="true"
           :indent-with-tab="true" 
@@ -153,13 +157,13 @@ const exportJson = () => {
       </div>
       
       <div class="mt-4">
-        <el-button type="primary" @click="formatJson">校验/格式化</el-button>
-        <el-button type="primary" @click="compress">压缩</el-button>
-        <el-button type="primary" @click="tran">转义</el-button>
-        <el-button type="primary" @click="unTransferred">去转义</el-button>
-        <el-button type="success" @click="exportJson">导出JSON</el-button>
-        <el-button type="primary" @click="copyRes">复制</el-button>
-        <el-button type="primary" @click="clear">清空</el-button>
+        <el-button type="primary" @click="formatJson">{{ t('tools.json.ui.validateFormat') }}</el-button>
+        <el-button type="primary" @click="compress">{{ t('tools.json.ui.compress') }}</el-button>
+        <el-button type="primary" @click="tran">{{ t('tools.json.ui.transfer') }}</el-button>
+        <el-button type="primary" @click="unTransferred">{{ t('tools.json.ui.unTransfer') }}</el-button>
+        <el-button type="success" @click="exportJson">{{ t('tools.json.ui.exportJson') }}</el-button>
+        <el-button type="primary" @click="copyRes">{{ t('tools.json.ui.copy') }}</el-button>
+        <el-button type="primary" @click="clear">{{ t('tools.json.ui.clear') }}</el-button>
       </div>
 
       <div class="p-3 mt-3 mb-3 bg-red-100 min-h-md" v-show="info.isParseErr">
@@ -168,10 +172,9 @@ const exportJson = () => {
     </div>
 
     <!-- desc -->
-    <ToolDetail title="描述">
+    <ToolDetail :title="t('tools.json.ui.description')">
       <el-text>
-        JSON（JavaScript Object Notation）是一种轻量级的数据交换格式。它基于JavaScript的一个子集，但与语言无关，因此在多种编程环境中广泛使用。JSON格式易于人阅读和编写，同时也易于机器解析和生成。它通常用于网络应用程序中服务器与客户端之间的数据传输。<br>
-        JSON 工具提供实时编辑和预览JSON 数据，语法高亮、校验、格式化、转义，去转义、压缩等功能，可以提高阅读修改的效率和准确性
+        {{ t('tools.json.desc') }}
       </el-text> 
     </ToolDetail>
   </div>

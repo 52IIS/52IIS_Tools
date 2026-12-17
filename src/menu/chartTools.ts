@@ -12,6 +12,7 @@ export const chartTools = [
           url: '/bar/',
           cateId: 8,
           cate: '数据图表',
+          key: 'bar',
         },{
           title: '折线图',
           logo: '/images/logo/line.png',
@@ -19,6 +20,7 @@ export const chartTools = [
           url: '/line/',
           cateId: 8,
           cate: '数据图表',
+          key: 'line',
         },
         {
           title: '饼图',
@@ -27,6 +29,7 @@ export const chartTools = [
           url: '/pie/',
           cateId: 8,
           cate: '数据图表',
+          key: 'pie',
         },
         {
           title: '散点图',
@@ -35,6 +38,7 @@ export const chartTools = [
           url: '/scatter/',
           cateId: 8,
           cate: '数据图表',
+          key: 'scatter',
         }
       ]
     },

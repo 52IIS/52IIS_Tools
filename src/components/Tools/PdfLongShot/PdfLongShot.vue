@@ -4,10 +4,10 @@
 
     <div class="p-4 bg-white rounded-2xl">
       <div class="mb-3">
-        <el-text type="info">将PDF文档的所有页面垂直拼接成一张长截图，方便分享和查看。</el-text>
+        <el-text type="info">{{ t('tools.pdflongshot.ui.desc1') }}</el-text>
       </div>
       <div class="mb-3">
-        <el-text type="info">支持本地PDF文件，所有处理均在浏览器本地完成，不上传服务器。</el-text>
+        <el-text type="info">{{ t('tools.pdflongshot.ui.desc2') }}</el-text>
       </div>
       <div class="mb-3 flex items-center gap-4 flex-wrap">
         <el-upload
@@ -17,10 +17,10 @@
           :on-change="onFileChange"
           :show-file-list="false"
         >
-          <el-button type="primary">选择PDF文件</el-button>
+          <el-button type="primary">{{ t('tools.pdflongshot.ui.selectPdfFile') }}</el-button>
         </el-upload>
         <div class="flex items-center gap-2">
-          <span class="text-sm text-gray-500">缩放比例:</span>
+          <span class="text-sm text-gray-500">{{ t('tools.pdflongshot.ui.scale') }}</span>
           <el-select v-model="scale" style="width: 100px" :disabled="loading">
             <el-option label="1x" :value="1" />
             <el-option label="1.5x" :value="1.5" />
@@ -37,12 +37,12 @@
 
       <div v-if="longImage" class="mt-3">
         <div class="mb-3 flex items-center gap-2 flex-wrap">
-          <el-button type="success" @click="downloadImage">下载长截图</el-button>
-          <el-button type="primary" @click="previewImage">预览大图</el-button>
+          <el-button type="success" @click="downloadImage">{{ t('tools.pdflongshot.ui.downloadLongShot') }}</el-button>
+          <el-button type="primary" @click="previewImage">{{ t('tools.pdflongshot.ui.previewLarge') }}</el-button>
           <el-tag type="info">{{ imageInfo }}</el-tag>
         </div>
         <div class="preview-container">
-          <img :src="longImage" alt="PDF长截图" class="preview-img" @click="previewImage" />
+          <img :src="longImage" :alt="t('tools.pdflongshot.ui.altText')" class="preview-img" @click="previewImage" />
         </div>
       </div>
 
@@ -51,14 +51,14 @@
       </div>
     </div>
 
-    <ToolDetail title="使用说明">
+    <ToolDetail :title="t('tools.pdflongshot.ui.usageGuide')">
       <el-text>
         <ul>
-          <li>选择本地PDF文件后，系统会自动将所有页面拼接成一张长截图。</li>
-          <li>可以选择不同的缩放比例，比例越高图片越清晰但文件越大。</li>
-          <li>支持大部分标准PDF格式，加密或损坏的PDF可能无法正常转换。</li>
-          <li>转换完成后，可以下载长截图或预览大图。</li>
-          <li>所有处理均在浏览器本地完成，不会上传到服务器，保护您的隐私。</li>
+          <li>{{ t('tools.pdflongshot.ui.usage1') }}</li>
+          <li>{{ t('tools.pdflongshot.ui.usage2') }}</li>
+          <li>{{ t('tools.pdflongshot.ui.usage3') }}</li>
+          <li>{{ t('tools.pdflongshot.ui.usage4') }}</li>
+          <li>{{ t('tools.pdflongshot.ui.usage5') }}</li>
         </ul>
       </el-text>
     </ToolDetail>
@@ -73,7 +73,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed } from 'vue';
+import { ref, computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue';
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue';
 import * as pdfjsLib from 'pdfjs-dist';
@@ -81,9 +82,11 @@ import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min?url';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
-const info = reactive({
-  title: "📄 PDF长截图",
-});
+const { t } = useI18n();
+
+const info = computed(() => ({
+  title: t('tools.pdflongshot.title'),
+}));
 
 const longImage = ref<string>('');
 const loading = ref(false);
@@ -96,16 +99,16 @@ const currentPage = ref(0);
 
 const progressText = computed(() => {
   if (totalPages.value > 0) {
-    return `正在处理第 ${currentPage.value}/${totalPages.value} 页...`;
+    return t('tools.pdflongshot.ui.processingPage', { current: currentPage.value, total: totalPages.value });
   }
-  return '正在处理，请稍候...';
+  return t('tools.pdflongshot.ui.processing');
 });
 
 const imageInfo = computed(() => {
   if (!longImage.value) return '';
   const img = new Image();
   img.src = longImage.value;
-  return `${img.naturalWidth} × ${img.naturalHeight} 像素`;
+  return t('tools.pdflongshot.ui.pixels', { width: String(img.naturalWidth), height: String(img.naturalHeight) });
 });
 
 const onFileChange = async (file: any) => {
@@ -118,7 +121,7 @@ const onFileChange = async (file: any) => {
   if (!file || !file.raw) return;
   const rawFile = file.raw;
   if (rawFile.type !== 'application/pdf') {
-    errorMsg.value = '请选择PDF文件';
+    errorMsg.value = t('tools.pdflongshot.ui.pleaseSelectPdf');
     return;
   }
 
@@ -165,7 +168,7 @@ const onFileChange = async (file: any) => {
     progress.value = 100;
     longImage.value = finalCanvas.toDataURL('image/png');
   } catch (err) {
-    errorMsg.value = 'PDF解析失败，请确认文件无损坏。';
+    errorMsg.value = t('tools.pdflongshot.ui.parseError');
     console.error(err);
   }
   loading.value = false;

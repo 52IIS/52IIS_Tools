@@ -1,49 +1,55 @@
 <script setup lang="ts">
-import { reactive } from 'vue'
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
-// import { copy } from '@/utils/string'
-const info = reactive({
-  title: "ASCII码表",
-})
+
+const { t } = useI18n()
+
+const title = computed(() => t('tools.ascii.title'))
+
+const getAscDesc = (dec: string) => {
+  return t(`tools.ascii.data.${dec}`) || ''
+}
+
 // ascii: https://ascii.co.uk/table
-const tableDataControlCodes = reactive([
-  {dec:"0",oct:"000",hex:"0",code:"NUL",desc:"空字符"},
-  {dec:"1",oct:"001",hex:"1",code:"SOH",desc:"标题开始"},
-  {dec:"2",oct:"002",hex:"2",code:"STX",desc:"正文开始"},
-  {dec:"3",oct:"003",hex:"3",code:"ETX",desc:"正文结束"},
-  {dec:"4",oct:"004",hex:"4",code:"EOT",desc:"传输结束"},
-  {dec:"5",oct:"005",hex:"5",code:"ENQ",desc:"询问"},
-  {dec:"6",oct:"006",hex:"6",code:"ACK",desc:"收到通知"},
-  {dec:"7",oct:"007",hex:"7",code:"BEL",desc:"铃"},
-  {dec:"8",oct:"010",hex:"8",code:"BS",desc:"退格"},
-  {dec:"9",oct:"011",hex:"9",code:"HT",desc:"水平制表符"},
-  {dec:"10",oct:"012",hex:"A",code:"LF",desc:"换行键"},
-  {dec:"11",oct:"013",hex:"B",code:"VT",desc:"垂直制表符"},
-  {dec:"12",oct:"014",hex:"C",code:"FF",desc:"换页键"},
-  {dec:"13",oct:"015",hex:"D",code:"CR",desc:"回车键"},
-  {dec:"14",oct:"016",hex:"E",code:"SO",desc:"移出"},
-  {dec:"15",oct:"017",hex:"F",code:"SI",desc:"移入"},
-  {dec:"16",oct:"020",hex:"10",code:"DLE",desc:"数据链路转义"},
-  {dec:"17",oct:"021",hex:"11",code:"DC1",desc:"设备控制 1"},
-  {dec:"18",oct:"022",hex:"12",code:"DC2",desc:"设备控制 2"},
-  {dec:"19",oct:"023",hex:"13",code:"DC3",desc:"设备控制 3"},
-  {dec:"20",oct:"024",hex:"14",code:"DC4",desc:"设备控制 4"},
-  {dec:"21",oct:"025",hex:"15",code:"NAK",desc:"拒绝接收"},
-  {dec:"22",oct:"026",hex:"16",code:"SYN",desc:"同步空闲"},
-  {dec:"23",oct:"027",hex:"17",code:"ETB",desc:"传输块结束"},
-  {dec:"24",oct:"030",hex:"18",code:"CAN",desc:"取消"},
-  {dec:"25",oct:"031",hex:"19",code:"EM",desc:"介质中断"},
-  {dec:"26",oct:"032",hex:"1A",code:"SUB",desc:"替换"},
-  {dec:"27",oct:"033",hex:"1B",code:"ESC",desc:"换码符"},
-  {dec:"28",oct:"034",hex:"1C",code:"FS",desc:"文件分隔符"},
-  {dec:"29",oct:"035",hex:"1D",code:"GS",desc:"组分隔符"},
-  {dec:"30",oct:"036",hex:"1E",code:"RS",desc:"记录分离符"},
-  {dec:"31",oct:"037",hex:"1F",code:"US",desc:"单元分隔符"}
+const tableDataControlCodes = computed(() => [
+  {dec:"0",oct:"000",hex:"0",code:"NUL",desc:getAscDesc("0")},
+  {dec:"1",oct:"001",hex:"1",code:"SOH",desc:getAscDesc("1")},
+  {dec:"2",oct:"002",hex:"2",code:"STX",desc:getAscDesc("2")},
+  {dec:"3",oct:"003",hex:"3",code:"ETX",desc:getAscDesc("3")},
+  {dec:"4",oct:"004",hex:"4",code:"EOT",desc:getAscDesc("4")},
+  {dec:"5",oct:"005",hex:"5",code:"ENQ",desc:getAscDesc("5")},
+  {dec:"6",oct:"006",hex:"6",code:"ACK",desc:getAscDesc("6")},
+  {dec:"7",oct:"007",hex:"7",code:"BEL",desc:getAscDesc("7")},
+  {dec:"8",oct:"010",hex:"8",code:"BS",desc:getAscDesc("8")},
+  {dec:"9",oct:"011",hex:"9",code:"HT",desc:getAscDesc("9")},
+  {dec:"10",oct:"012",hex:"A",code:"LF",desc:getAscDesc("10")},
+  {dec:"11",oct:"013",hex:"B",code:"VT",desc:getAscDesc("11")},
+  {dec:"12",oct:"014",hex:"C",code:"FF",desc:getAscDesc("12")},
+  {dec:"13",oct:"015",hex:"D",code:"CR",desc:getAscDesc("13")},
+  {dec:"14",oct:"016",hex:"E",code:"SO",desc:getAscDesc("14")},
+  {dec:"15",oct:"017",hex:"F",code:"SI",desc:getAscDesc("15")},
+  {dec:"16",oct:"020",hex:"10",code:"DLE",desc:getAscDesc("16")},
+  {dec:"17",oct:"021",hex:"11",code:"DC1",desc:getAscDesc("17")},
+  {dec:"18",oct:"022",hex:"12",code:"DC2",desc:getAscDesc("18")},
+  {dec:"19",oct:"023",hex:"13",code:"DC3",desc:getAscDesc("19")},
+  {dec:"20",oct:"024",hex:"14",code:"DC4",desc:getAscDesc("20")},
+  {dec:"21",oct:"025",hex:"15",code:"NAK",desc:getAscDesc("21")},
+  {dec:"22",oct:"026",hex:"16",code:"SYN",desc:getAscDesc("22")},
+  {dec:"23",oct:"027",hex:"17",code:"ETB",desc:getAscDesc("23")},
+  {dec:"24",oct:"030",hex:"18",code:"CAN",desc:getAscDesc("24")},
+  {dec:"25",oct:"031",hex:"19",code:"EM",desc:getAscDesc("25")},
+  {dec:"26",oct:"032",hex:"1A",code:"SUB",desc:getAscDesc("26")},
+  {dec:"27",oct:"033",hex:"1B",code:"ESC",desc:getAscDesc("27")},
+  {dec:"28",oct:"034",hex:"1C",code:"FS",desc:getAscDesc("28")},
+  {dec:"29",oct:"035",hex:"1D",code:"GS",desc:getAscDesc("29")},
+  {dec:"30",oct:"036",hex:"1E",code:"RS",desc:getAscDesc("30")},
+  {dec:"31",oct:"037",hex:"1F",code:"US",desc:getAscDesc("31")}
 ])
 
-const tableDataStandard = reactive([
-  {dec:"32",oct:"040",hex:"20",code:"Space",desc:"空格"},
+const tableDataStandard = computed(() => [
+  {dec:"32",oct:"040",hex:"20",code:"Space",desc:getAscDesc("32")},
   {dec:"33",oct:"041",hex:"21",code:"!",desc:""},
   {dec:"34",oct:"042",hex:"22",code:"\"",desc:""},
   {dec:"35",oct:"043",hex:"23",code:"#",desc:""},
@@ -137,10 +143,10 @@ const tableDataStandard = reactive([
   {dec:"124",oct:"174",hex:"7C",code:"|",desc:""},
   {dec:"125",oct:"175",hex:"7D",code:"},",desc:""},
   {dec:"126",oct:"176",hex:"7E",code:"~",desc:""},
-  {dec:"127",oct:"177",hex:"7F",code:"DEL",desc:"删除"},
+  {dec:"127",oct:"177",hex:"7F",code:"DEL",desc:getAscDesc("127")}
 ])
 
-const tableDataNonStandard = reactive([
+const tableDataNonStandard = computed(() => [
   {dec:"128",oct:"200",hex:"80",code:"\u20ac",desc:""},
   {dec:"129",oct:"201",hex:"81",code:"\u0081",desc:""},
   {dec:"130",oct:"202",hex:"82",code:"\u201a",desc:""},
@@ -173,7 +179,7 @@ const tableDataNonStandard = reactive([
   {dec:"157",oct:"235",hex:"9D",code:"\u009d",desc:""},
   {dec:"158",oct:"236",hex:"9E",code:"\u017e",desc:""},
   {dec:"159",oct:"237",hex:"9F",code:"\u0178",desc:""},
-  {dec:"160",oct:"240",hex:"A0",code:" ",desc:"\u63d2\u5165\u7a7a\u683c"},
+  {dec:"160",oct:"240",hex:"A0",code:" ",desc:getAscDesc("160")},
   {dec:"161",oct:"241",hex:"A1",code:"\u00a1",desc:""},
   {dec:"162",oct:"242",hex:"A2",code:"\u00a2",desc:""},
   {dec:"163",oct:"243",hex:"A3",code:"\u00a3",desc:""},
@@ -270,53 +276,48 @@ const tableDataNonStandard = reactive([
   {dec:"254",oct:"376",hex:"FE",code:"\u00fe",desc:""},
   {dec:"255",oct:"377",hex:"FF",code:"\u00ff",desc:""},
 ])
-
-//copy
-// const copyRes = async (resStr: string) => {
-//   copy(resStr)
-// }
 </script>
 
 <template>
   <div class="flex flex-col mt-3 flex-1">
-    <DetailHeader :title="info.title"></DetailHeader>
+    <DetailHeader :title="title"></DetailHeader>
 
     <div class="p-4 rounded-2xl bg-white">
       <el-table :data="tableDataControlCodes" class="w-full">
-        <el-table-column label="ASCII 控制字符 (字符编码: 0-31)" align="center">
-          <el-table-column prop="dec" label="十进制DEC" width="120" />
-          <el-table-column prop="oct" label="八进制OCT" width="120" />
-          <el-table-column prop="hex" label="十六进制HEX" width="120" />
-          <el-table-column prop="code" label="符号" width="120" />
-          <el-table-column prop="desc" label="描述" />
+        <el-table-column :label="t('tools.ascii.ui.controlChars')" align="center">
+          <el-table-column prop="dec" :label="t('tools.ascii.ui.dec')" width="120" />
+          <el-table-column prop="oct" :label="t('tools.ascii.ui.oct')" width="120" />
+          <el-table-column prop="hex" :label="t('tools.ascii.ui.hex')" width="120" />
+          <el-table-column prop="code" :label="t('tools.ascii.ui.symbol')" width="120" />
+          <el-table-column prop="desc" :label="t('tools.ascii.ui.desc')" />
         </el-table-column>
       </el-table>
 
       <el-table :data="tableDataStandard" class="w-full mt-3">
-        <el-table-column label="ASCII 打印字符 (字符编码: 32-127)" align="center">
-          <el-table-column prop="dec" label="十进制DEC" width="120" />
-          <el-table-column prop="oct" label="八进制OCT" width="120" />
-          <el-table-column prop="hex" label="十六进制HEX" width="120" />
-          <el-table-column prop="code" label="符号" width="120" />
-          <el-table-column prop="desc" label="描述" />
+        <el-table-column :label="t('tools.ascii.ui.standardChars')" align="center">
+          <el-table-column prop="dec" :label="t('tools.ascii.ui.dec')" width="120" />
+          <el-table-column prop="oct" :label="t('tools.ascii.ui.oct')" width="120" />
+          <el-table-column prop="hex" :label="t('tools.ascii.ui.hex')" width="120" />
+          <el-table-column prop="code" :label="t('tools.ascii.ui.symbol')" width="120" />
+          <el-table-column prop="desc" :label="t('tools.ascii.ui.desc')" />
         </el-table-column>
       </el-table>
 
       <el-table :data="tableDataNonStandard" class="w-full mt-3">
-        <el-table-column label="ASCII扩展码 (字符编码: 128-255)" align="center">
-          <el-table-column prop="dec" label="十进制DEC" width="120" />
-          <el-table-column prop="oct" label="八进制OCT" width="120" />
-          <el-table-column prop="hex" label="十六进制HEX" width="120" />
-          <el-table-column prop="code" label="符号" width="120" />
-          <el-table-column prop="desc" label="描述" />
+        <el-table-column :label="t('tools.ascii.ui.extendedChars')" align="center">
+          <el-table-column prop="dec" :label="t('tools.ascii.ui.dec')" width="120" />
+          <el-table-column prop="oct" :label="t('tools.ascii.ui.oct')" width="120" />
+          <el-table-column prop="hex" :label="t('tools.ascii.ui.hex')" width="120" />
+          <el-table-column prop="code" :label="t('tools.ascii.ui.symbol')" width="120" />
+          <el-table-column prop="desc" :label="t('tools.ascii.ui.desc')" />
         </el-table-column>
       </el-table>
     </div>
 
     <!-- desc -->
-    <ToolDetail title="描述">
+    <ToolDetail :title="t('tools.ascii.ui.description')">
       <el-text>
-        ASCII（American Standard Code for Information Interchange，美国信息交换标准代码）是一种字符编码标准，它使用一个字节（8位二进制数）来表示128个不同的字符。这些字符包括33个控制字符（具有特殊功能但不可直接显示的字符）和95个可打印字符。ASCII码表中的字符从0到127编号，其中0代表空字符（NULL），1代表开始头（SOH），2代表正文开始（STX），依此类推。ASCII码表的最小值是0，代表空字符。
+        {{ t('tools.ascii.desc') }}
       </el-text> 
     </ToolDetail>
 

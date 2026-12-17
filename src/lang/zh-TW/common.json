@@ -1,0 +1,130 @@
+{
+  "site": {
+    "title": "吾愛IIS - 52IIS.COM",
+    "name": "52IIS.COM",
+    "subtitle": "吾愛IIS",
+    "desc": "專為開發者和運維人員打造的在線工具集",
+    "brand": "52iis"
+  },
+  "nav": {
+    "home": "首頁",
+    "about": "關於",
+    "link": "友情連接",
+    "feedback": "反饋"
+  },
+  "search": {
+    "placeholder": "輸入關鍵詞搜索，如文本、json、圖片等"
+  },
+  "header": {
+    "about": "關於52IIS Tools",
+    "github": "GitHub倉庫",
+    "saveDesktop": "保存到桌面"
+  },
+  "footer": {
+    "copyright": "52iis.com 版權所有",
+    "about": "關於52IIS Tools",
+    "desc": "吾愛IIS - 52IIS.COM專為開發者和運維人員打造的在線工具集，提供JSON格式化、編解碼轉換、數據處理等實用工具，以及技術博客分享。"
+  },
+  "lang": {
+    "switch": "切換語言",
+    "zh": "中文",
+    "zh-TW": "中文繁體",
+    "en": "English"
+  },
+  "categories": {
+    "devops": "開發運維",
+    "text": "文本處理",
+    "image": "圖片處理",
+    "random": "選擇隨機",
+    "chart": "數據圖表",
+    "query": "查詢相關",
+    "pdf": "PDF工具箱",
+    "other": "其他工具"
+  },
+  "sidebar": {
+    "category": "分類",
+    "ps": "在線免費PS",
+    "otoclaw": "OTOClaw一鍵龍蝦",
+    "link": "友情連接",
+    "sbti": "SBTI人格測試",
+    "about": "關於本站"
+  },
+  "common": {
+    "description": "描述",
+    "featureDesc": "功能說明",
+    "useCases": "使用場景",
+    "visitSite": "訪問網站"
+  },
+  "aboutPage": {
+    "title": "關於 吾愛IIS - 52IIS.COM Tools",
+    "intro1": "吾愛IIS在線工具箱是一款免費開源的輕量在線工具箱，致力於為開發者和普通用戶提供便捷、實用的在線工具集。",
+    "intro2": "目前已包含開發工具、文本處理、媒體轉換、圖表生成、生活實用、信息查詢等多個分類的工具，持續更新中。",
+    "starHint": "如果對您有幫助，請將其分享給您的朋友，並且添加到收藏夾中！順便再給項目點個⭐️吧！",
+    "techStack": "技術棧",
+    "techDesc": "項目主要基於現代前端技術棧開發，確保高性能和良好的用戶體驗：",
+    "framework": "框架",
+    "frameworkVal": "Vue 3 + Vite",
+    "uiComponent": "UI組件",
+    "uiComponentVal": "Element Plus",
+    "language": "語言",
+    "languageVal": "TypeScript",
+    "style": "樣式",
+    "styleVal": "Tailwind CSS",
+    "build": "構建",
+    "buildVal": "Vite",
+    "libNote": "項目使用了多個優質的第三方開源庫，您可以在倉庫的 ",
+    "packageJson": "package.json",
+    "libNote2": " 文件中找到完整的依賴列表。",
+    "bugTitle": "發現了 Bug？",
+    "bugDesc1": "如果您發現了 Bug，或者某些功能未能按預期工作，請在 GitHub 倉庫的 ",
+    "bugDesc2": " 中提交錯誤報告。",
+    "bugDesc3": "在提交 Bug 報告時，請儘可能詳細地描述問題，包括復現步驟、預期結果和實際結果，這將幫助我們更快地定位和修復問題。",
+    "contributeTitle": "貢獻指南",
+    "contributeDesc": "歡迎您參與項目的開發和維護！如果您有新功能建議或想要修復已知問題，可以通過以下方式貢獻：",
+    "contributeStep1": "Fork 項目到您的 GitHub 帳號",
+    "contributeStep2": "創建一個新的分支進行開發",
+    "contributeStep3": "提交您的修改並推送到遠程分支",
+    "contributeStep4": "創建一個 Pull Request 描述您的修改",
+    "githubRepo": "GitHub 倉庫",
+    "issues": "Issues"
+  },
+  "linkPage": {
+    "title": "友情連接",
+    "intro": "以下是我們的友情連接，歡迎訪問這些優質網站：",
+    "applyTitle": "申請友鏈",
+    "applyDesc": "如果您希望與我們交換友情連接，請通過以下方式聯繫我們：",
+    "applyContact": "請發送郵件至：micz518{'@'}qq.com，主題註明「友鏈申請」，並提供您的網站信息。",
+    "links": [
+      {
+        "name": "吾愛IIS",
+        "url": "https://www.52iis.com",
+        "desc": "專注於IIS伺服器、ASP.NET、.NET Core等技術分享"
+      },
+      {
+        "name": "吾愛IIS - 在線免費PS",
+        "url": "https://ps.52iis.com",
+        "desc": "一個在線輕量級ps，提供在線免費使用，無需安裝、配置、維護，直接在瀏覽器中使用即可。"
+      },
+      {
+        "name": "奧多工具箱",
+        "url": "https://www.aodo.net",
+        "desc": "奧多工具箱，提供json格式化、json壓縮、md5加密、解密、二維碼、正則表達式、照片壓縮、pdf合併、pdf拆分、pdf加密、pdf解密、pdf壓縮、pdf解壓縮、pdf轉換、pdf、等工具功能"
+      },
+      {
+        "name": "Web-Tool",
+        "url": "https://tools.ranblogs.com/",
+        "desc": "Web-Tool在線工具箱，一個輕量的在線工具箱"
+      },
+      {
+        "name": "GitHub",
+        "url": "https://www.github.com/52IIS/52IIS_Tools",
+        "desc": "52IIS_Tools項目倉庫"
+      },
+      {
+        "name": "OTOClaw一鍵龍蝦",
+        "url": "https://www.otoclaw.com",
+        "desc": "OTOClaw是One-Touch OpenClaw的縮寫，提供一鍵安裝部署龍蝦的便捷解決方案，快速上手，一鍵整合包，簡化配置，讓複雜的部署變得簡單。"
+      }
+    ]
+  }
+}

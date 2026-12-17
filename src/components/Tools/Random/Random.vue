@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
 // import { copy } from '@/utils/string'
+
+const { t } = useI18n()
+
 const info = reactive({
-  title: "生成随机数",
+  title: t('tools.random.title'),
   startNum: 1,
   endNum: 100,
   resNum: 0,
@@ -45,14 +49,14 @@ const random = () => {
       </div>
 
       <div>
-        <el-button @click="random" type="primary" size="large" v-if="!info.genStatus">生成</el-button>
-        <el-button @click="random" type="primary" size="large" disabled v-else>生成...</el-button>
+        <el-button @click="random" type="primary" size="large" v-if="!info.genStatus">{{ t('tools.random.ui.generate') }}</el-button>
+        <el-button @click="random" type="primary" size="large" disabled v-else>{{ t('tools.random.ui.generating') }}</el-button>
       </div>
     </div>
     <!-- desc -->
-    <ToolDetail title="描述">
+    <ToolDetail :title="t('tools.random.ui.description')">
       <el-text>
-        可定制范围内进行随机数字，可用于抽奖、点名等用途
+        {{ t('tools.random.desc') }}
       </el-text> 
     </ToolDetail>
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { reactive } from 'vue'
+import { reactive, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
 import { copy } from '@/utils/string';
@@ -13,12 +14,15 @@ import prettierPluginEstree from "prettier/plugins/estree";
 import { ElMessage } from 'element-plus'
 import { minify } from "terser"
 
+const { t } = useI18n()
+
 const info = reactive({
-  title: "js代码格式化/压缩",
   code: '',
   isParseErr: false,
   parseErr: '',
 })
+
+const title = computed(() => t('tools.jsforamt.title'))
 
 interface Error {
     name: string;
@@ -34,7 +38,7 @@ const formatCode = async () => {
   } catch (error) {
     ElMessage({
       showClose: true,
-      message: '请填入正确的js代码',
+      message: t('tools.jsforamt.ui.invalidCode'),
       type: 'error',
     })
   }
@@ -52,7 +56,7 @@ const confuseCompress = async () => {
   } catch(error) {
     ElMessage({
       showClose: true,
-      message: '请填入正确的js代码: ' + (error as Error).message,
+      message: t('tools.jsforamt.ui.invalidCode') + ': ' + (error as Error).message,
       type: 'error',
     })
   }
@@ -70,14 +74,14 @@ const copyRes = async () => {
 
 <template>
   <div class="flex flex-col flex-1 mt-3">
-    <DetailHeader :title="info.title"></DetailHeader>
+    <DetailHeader :title="title"></DetailHeader>
 
     <div class="p-4 bg-white rounded-2xl">
       
       <div>
         <codemirror
           v-model="info.code"
-          placeholder="这里是代码..."
+          :placeholder="t('tools.jsforamt.ui.codePlaceholder')"
           :style="{ height: '400px' }"
           :autofocus="true"
           :indent-with-tab="true" 
@@ -86,10 +90,10 @@ const copyRes = async () => {
       </div>
       
       <div class="mt-4">
-        <el-button type="primary" @click="formatCode">格式化</el-button>
-        <el-button type="primary" @click="confuseCompress">混淆压缩</el-button>
-        <el-button type="primary" @click="copyRes">复制</el-button>
-        <el-button type="primary" @click="clear">清空</el-button>
+        <el-button type="primary" @click="formatCode">{{ t('tools.jsforamt.ui.format') }}</el-button>
+        <el-button type="primary" @click="confuseCompress">{{ t('tools.jsforamt.ui.compressObfuscate') }}</el-button>
+        <el-button type="primary" @click="copyRes">{{ t('tools.jsforamt.ui.copy') }}</el-button>
+        <el-button type="primary" @click="clear">{{ t('tools.jsforamt.ui.clear') }}</el-button>
       </div>
 
       <div class="p-3 mt-3 mb-3 bg-red-100 min-h-md" v-show="info.isParseErr">
@@ -98,9 +102,9 @@ const copyRes = async () => {
     </div>
 
     <!-- desc -->
-    <ToolDetail title="描述">
+    <ToolDetail :title="t('tools.jsforamt.ui.description')">
       <el-text>
-        JS格式化/压缩工具,提供在线JS格式化、JS压缩、JS混淆
+        {{ t('tools.jsforamt.desc') }}
       </el-text> 
     </ToolDetail>
   </div>

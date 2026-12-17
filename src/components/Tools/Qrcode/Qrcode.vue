@@ -1,13 +1,17 @@
 <script setup lang="ts">
 import { reactive,ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
 import QRCodeVue3 from 'qrcode-vue3'
 import { Delete, Download, Plus } from '@element-plus/icons-vue'
 import { ElMessage, type UploadFile } from 'element-plus'
+
+const { t } = useI18n()
+
 const info = reactive({
-  title: "二维码生成",
-  content: 'www.52iis.com',
+  title: t('tools.qrcode.title'),
+  content: t('tools.qrcode.content'),
   width: 200,
   height: 200,
   size: '200',
@@ -27,7 +31,7 @@ const qrCodeRef = ref()
 //上传达到上限触发
 const handleExceed = () => {
   ElMessage({
-    message: '上传数量已达上限，请清除后重新上传',
+    message: t('tools.qrcode.ui.uploadLimitExceeded'),
     type: 'warning',
   })
 }
@@ -63,7 +67,7 @@ const downloadQRCode = () => {
     // 获取二维码图像数据
     const imgElement = qrCodeRef.value.$el.querySelector('img')
     if (!imgElement) {
-      ElMessage.error('无法获取二维码图像')
+      ElMessage.error(t('tools.qrcode.ui.cannotGetQrImage'))
       return
     }
     
@@ -75,10 +79,10 @@ const downloadQRCode = () => {
     link.click()
     document.body.removeChild(link)
     
-    ElMessage.success('二维码下载成功')
+    ElMessage.success(t('tools.qrcode.ui.downloadSuccess'))
   } catch (error) {
     console.error('下载二维码失败:', error)
-    ElMessage.error('二维码下载失败')
+    ElMessage.error(t('tools.qrcode.ui.downloadFailed'))
   }
 }
 </script>
@@ -90,57 +94,57 @@ const downloadQRCode = () => {
     <div class="flex justify-between p-4 w-full bg-white rounded-2xl">
       <div class="w-4/6">
         <div class="flex mb-3">
-          <div class="mr-2 w-16"><el-text>内容</el-text></div>
-          <el-input v-model="info.content" type="textarea" :rows="3" class="w-full" placeholder="可在此输入文字或网址"></el-input>
+          <div class="mr-2 w-16"><el-text>{{ t('tools.qrcode.ui.content') }}</el-text></div>
+          <el-input v-model="info.content" type="textarea" :rows="3" class="w-full" :placeholder="t('tools.qrcode.ui.contentPlaceholder')"></el-input>
         </div>
         <div class="flex mb-3">
-          <div class="mr-2 w-16"><el-text>尺寸</el-text></div>
+          <div class="mr-2 w-16"><el-text>{{ t('tools.qrcode.ui.size') }}</el-text></div>
           <el-input v-model="info.size" class="">
             <template #append>
                 <el-select v-model="info.size" class="size-select">
-                  <el-option label="常规 200px" value="200" />
-                  <el-option label="常规 300px" value="300" />
-                  <el-option label="适中 350px" value="350" />
-                  <el-option label="较大 500px" value="500" />
+                  <el-option :label="t('tools.qrcode.ui.normal200')" value="200" />
+                  <el-option :label="t('tools.qrcode.ui.normal300')" value="300" />
+                  <el-option :label="t('tools.qrcode.ui.medium350')" value="350" />
+                  <el-option :label="t('tools.qrcode.ui.large500')" value="500" />
                   <!-- 分割线 start -->
                   <div class="flex justify-center w-full bg-gray-200">
                     <div class="h-[1px] bg-gray-200 w-4/5"></div>
                   </div>
                   <!-- 分割线 end -->
-                  <el-option label="超大 1000px" value="1000" />
-                  <el-option label="超大 1200px" value="1200" />
+                  <el-option :label="t('tools.qrcode.ui.extraLarge1000')" value="1000" />
+                  <el-option :label="t('tools.qrcode.ui.extraLarge1200')" value="1200" />
                 </el-select>
             </template>
           </el-input>
         </div>
         <div class="flex mb-3">
           <div class="w-16">
-            <el-text>纠错级别</el-text>
+            <el-text>{{ t('tools.qrcode.ui.errorCorrectionLevel') }}</el-text>
           </div>
           <el-select v-model="info.errorCorrectionLevel" class="corr-select">
-            <el-option label="L 可遮挡 7%" value="L" />
-            <el-option label="M 可遮挡 15%" value="M" />
-            <el-option label="Q 可遮挡 25%" value="Q" />
-            <el-option label="H 可遮挡 30%" value="H" />
+            <el-option :label="t('tools.qrcode.ui.errorLevelL')" value="L" />
+            <el-option :label="t('tools.qrcode.ui.errorLevelM')" value="M" />
+            <el-option :label="t('tools.qrcode.ui.errorLevelQ')" value="Q" />
+            <el-option :label="t('tools.qrcode.ui.errorLevelH')" value="H" />
           </el-select>
         </div>
         <div class="flex mb-3">
-          <div class="w-16"><el-text>边距</el-text></div>
+          <div class="w-16"><el-text>{{ t('tools.qrcode.ui.margin') }}</el-text></div>
           <el-input-number v-model="info.margin" :step="1" :min="0"/>
         </div>
         <div class="flex mb-3">
-          <div class="w-16"><el-text>颜色</el-text></div>
+          <div class="w-16"><el-text>{{ t('tools.qrcode.ui.color') }}</el-text></div>
           <!-- <div class="flex flex-col items-center p-1 mr-2 w-16 bg-gray-100 rounded-md">
             <el-text>前景色</el-text>
             <el-color-picker v-model="info.preColor" />
           </div> -->
           <div class="flex flex-col items-center p-1 w-16 bg-gray-100 rounded-md">
-            <el-text>背景色</el-text>
+            <el-text>{{ t('tools.qrcode.ui.backgroundColor') }}</el-text>
             <el-color-picker v-model="info.bgColor" />
           </div>
         </div>
         <div class="flex mb-3">
-          <div class="w-16"><el-text>logo</el-text></div>
+          <div class="w-16"><el-text>{{ t('tools.qrcode.ui.logo') }}</el-text></div>
           <el-upload 
             ref="uploadLogo"
             action="#" 
@@ -168,10 +172,10 @@ const downloadQRCode = () => {
         </div>
         <div class="flex gap-3 mb-3">
           <div class="w-16"></div>
-          <el-button type="primary" @click="gen">生成二维码</el-button>
+          <el-button type="primary" @click="gen">{{ t('tools.qrcode.ui.generateQrCode') }}</el-button>
           <el-button type="default" @click="downloadQRCode">
             <el-icon><Download /></el-icon>
-            下载二维码
+            {{ t('tools.qrcode.ui.downloadQrCode') }}
           </el-button>
         </div>
       </div>
@@ -201,9 +205,9 @@ const downloadQRCode = () => {
     </div>
 
     <!-- desc -->
-    <ToolDetail title="描述">
+    <ToolDetail :title="t('tools.qrcode.ui.description')">
       <el-text>
-        根据内容生成二维码，自定义尺寸，纠错级别，颜色等带logo二维码
+        {{ t('tools.qrcode.desc') }}
       </el-text> 
     </ToolDetail>
 

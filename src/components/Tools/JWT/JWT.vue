@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { reactive,ref,onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
 import {jwtDecode} from 'jwt-decode'
+
+const { t } = useI18n()
+
 const info = reactive({
-  title: "JWT解析",
+  title: t('tools.jwt.title'),
   token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ0b29scy5yYW5ibG9ncy5jb20iLCJzdWIiOiJhcnlhIiwiYXVkIjoidGFvcmFuIiwiaWF0IjoxNzE3MDM2MzMzLCJleHAiOjE3MTcwMzY5MzN9.9v_eDdsPnvcY7qZatNnKvN9VEf7t7o72OgwhLS6gy6w',
 })
 
@@ -42,17 +46,17 @@ onMounted(() => {
 
     <div class="p-4 rounded-2xl bg-white ">
       <div class="mb-6">
-        <el-input v-model="info.token" :rows="5" type="textarea" placeholder="请输入Token" @change="parser"></el-input>
+        <el-input v-model="info.token" :rows="5" type="textarea" :placeholder="t('tools.jwt.ui.tokenPlaceholder')" @change="parser"></el-input>
         <el-text type="danger" v-if="invalidToken">Invalid token</el-text>
         <div class="mt-3">
-          <el-button type="primary" @click="parser">解析</el-button>
-          <el-button type="primary" @click="clear">清除</el-button>
+          <el-button type="primary" @click="parser">{{ t('tools.jwt.ui.decode') }}</el-button>
+          <el-button type="primary" @click="clear">{{ t('tools.jwt.ui.clear') }}</el-button>
         </div>
       </div>
 
       <!-- header -->
       <div v-if="decodeHeader">
-        <div class="mb-3">Header(头部)</div>
+        <div class="mb-3">{{ t('tools.jwt.ui.header') }}</div>
         <el-input
           v-model="decodeHeader"
           type="textarea"
@@ -64,7 +68,7 @@ onMounted(() => {
 
       <!-- payload -->
       <div v-if="decodePayload">
-        <div class="mb-3 mt-3">Payload(载荷)</div>
+        <div class="mb-3 mt-3">{{ t('tools.jwt.ui.payload') }}</div>
         <el-input
           v-model="decodePayload"
           type="textarea"
@@ -76,22 +80,9 @@ onMounted(() => {
     </div>
 
     <!-- desc -->
-    <ToolDetail title="描述">
+    <ToolDetail :title="t('tools.jwt.ui.description')">
       <el-text>
-        解析和解码JSON Web Token（jwt）并显示其内容。<br>
-        <br>
-        1. JWT 是 JSON Web Tokens 的缩写，是目前最流行的跨域认证解决方案，是一个开放式标准(RFC 7519)，用于在各方之间以JSON对象安全传输信息。<br/>
-        2. Header(头部)<br/>
-        &nbsp;&nbsp;- typ(type): 用来标识整个token字符串是一个JWT字符串<br/>
-        &nbsp;&nbsp;- alg(algorithm): 用来说明这个JWT签发的时候所使用的签名和摘要算法<br/>
-        3. Payload(载荷)<br/>
-        &nbsp;&nbsp;- iss (Issuer)：签发者<br/>
-        &nbsp;&nbsp;- sub (Subject)：主题<br/>
-        &nbsp;&nbsp;- aud (Audience)：接收者<br/>
-        &nbsp;&nbsp;- exp (Expiration time)：过期时间<br/>
-        &nbsp;&nbsp;- nbf (Not Before)：生效时间<br/>
-        &nbsp;&nbsp;- iat (Issued At)：签发时间<br/>
-        &nbsp;&nbsp;- jti (JWT ID)：编号<br/>
+        {{ t('tools.jwt.desc') }}
       </el-text> 
     </ToolDetail>
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {ref, reactive, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 import Spreadsheet from 'x-data-spreadsheet'
 import 'x-data-spreadsheet/dist/locale/zh-cn';
 import { UploadProps,UploadRawFile,genFileId } from 'element-plus'
@@ -9,8 +10,9 @@ import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
 import { toEchartsData, toSpreadsheetData, tranObjAndColumn } from '@/utils/echarts'
 import * as echarts from 'echarts'
 import * as XLSX from 'xlsx'
+const { t } = useI18n()
 const info = reactive({
-  title: "散点图",
+  title: t('tools.scatter.title'),
 })
 
 const chartDom = ref<HTMLElement|null>()
@@ -344,7 +346,7 @@ onMounted(() => {
       <div class="w-4/6">
         <div class="flex flex-row-reverse mb-4">
           <el-input-number v-model="sacleSize" :min="1" :max="100" :step="5" @change="canvasHandle('scale')" step-strictly/>
-          <el-text>缩放：</el-text>
+          <el-text>{{ t('tools.scatter.ui.zoom') }}</el-text>
         </div>
         <!-- <div class="flex justify-center items-center"> -->
         <div class="flex justify-center items-center max-h-[500px] max-w-[1000px] overflow-auto">
@@ -353,9 +355,9 @@ onMounted(() => {
       </div>     
       <div class="w-2/6 bg-white ml-3 rounded-lg p-3">
         <div class="mb-3">
-          <el-button class="w-full mb-3" type="primary" size="large" @click="downEchartsImg">下载图表</el-button>
+          <el-button class="w-full mb-3" type="primary" size="large" @click="downEchartsImg">{{ t('tools.scatter.ui.downloadChart') }}</el-button>
           <div class="flex items-center ml-1">
-            <el-text>文件类型</el-text>
+            <el-text>{{ t('tools.scatter.ui.fileType') }}</el-text>
             <el-radio-group v-model="downType" class="ml-4">
               <el-radio size="large" label="1">PNG</el-radio>
               <el-radio size="large" label="2">JPEG</el-radio>
@@ -378,18 +380,18 @@ onMounted(() => {
                   :on-exceed="handleExceed"
                   :limit="1"
                 >
-                上传数据
+                {{ t('tools.scatter.ui.uploadData') }}
                 </el-upload>
               </el-button>
               
             </el-tooltip>
-            <el-button class="w-1/2" @click="editData">编辑数据</el-button>
+            <el-button class="w-1/2" @click="editData">{{ t('tools.scatter.ui.editData') }}</el-button>
           </div>
         </div>
         <el-collapse v-model="setOptionName" @change="handleChange" accordion>
-          <el-collapse-item title="画布设置" name="1">
+          <el-collapse-item :title="t('tools.scatter.ui.canvasSettings')" name="1">
             <div class="flex">
-              <el-text class="w-16 text-right">宽度</el-text>
+              <el-text class="w-16 text-right">{{ t('tools.scatter.ui.width') }}</el-text>
               <el-input-number
                 v-model="widthCanvas"
                 :min="1"
@@ -401,7 +403,7 @@ onMounted(() => {
               />
             </div>
             <div class="flex mt-3">
-              <el-text class="w-16 text-right">高度</el-text>
+              <el-text class="w-16 text-right">{{ t('tools.scatter.ui.height') }}</el-text>
               <el-input-number
                 v-model="heightCanvas"
                 :min="1"
@@ -413,47 +415,47 @@ onMounted(() => {
               />
             </div>
           </el-collapse-item>
-          <el-collapse-item title="标题设置" name="2">
+          <el-collapse-item :title="t('tools.scatter.ui.titleSettings')" name="2">
             <div class="flex">
-              <el-text class="w-16 text-right">位置</el-text>
+              <el-text class="w-16 text-right">{{ t('tools.scatter.ui.position') }}</el-text>
               <el-radio-group v-model="titlePos" class="ml-3" @change="canvasHandle('title')">
-                <el-radio-button label="left" value="left">左</el-radio-button>
-                <el-radio-button label="center" value="center">中</el-radio-button>
-                <el-radio-button label="right" value="right">右</el-radio-button>
+                <el-radio-button label="left" value="left">{{ t('tools.scatter.ui.left') }}</el-radio-button>
+                <el-radio-button label="center" value="center">{{ t('tools.scatter.ui.center') }}</el-radio-button>
+                <el-radio-button label="right" value="right">{{ t('tools.scatter.ui.right') }}</el-radio-button>
               </el-radio-group>
             </div>
-            <el-divider content-position="left" class="pl-10">标题</el-divider>
+            <el-divider content-position="left" class="pl-10">{{ t('tools.scatter.ui.mainTitle') }}</el-divider>
             <div class="flex">
-              <el-text class="w-16 text-right">显示</el-text>
+              <el-text class="w-16 text-right">{{ t('tools.scatter.ui.show') }}</el-text>
               <el-switch v-model="titleSwitch" class="ml-3" @change="canvasHandle('title')"/>
             </div>
             <div class="flex">
-              <el-text class="w-16 text-right">标题</el-text>
+              <el-text class="w-16 text-right">{{ t('tools.scatter.ui.mainTitle') }}</el-text>
               <el-input class="h-8 w-60 max-w-[60%] ml-3" v-model="title" @blur="canvasHandle('title')"></el-input>
             </div>
-            <el-divider content-position="left">副标题</el-divider>
+            <el-divider content-position="left">{{ t('tools.scatter.ui.subtitle') }}</el-divider>
             <div class="flex">
-              <el-text class="w-16 text-right">显示</el-text>
+              <el-text class="w-16 text-right">{{ t('tools.scatter.ui.show') }}</el-text>
               <el-switch v-model="subTitleSwitch" class="ml-3" @change="canvasHandle('title')"/>
             </div>
             <div class="flex">
-              <el-text class="w-16 text-right">副标题</el-text>
+              <el-text class="w-16 text-right">{{ t('tools.scatter.ui.subtitle') }}</el-text>
               <el-input class="h-8 w-60 max-w-[60%] ml-3" v-model="subTitle"  @blur="canvasHandle('title')"></el-input>
             </div>
           </el-collapse-item>
-          <el-collapse-item title="图形属性" name="3">
+          <el-collapse-item :title="t('tools.scatter.ui.graphicProperties')" name="3">
             <div class="flex">
-              <el-text class="w-16 text-right">颜色</el-text>
+              <el-text class="w-16 text-right">{{ t('tools.scatter.ui.color') }}</el-text>
               <el-color-picker v-model="attrColor" class="ml-3" @change="canvasHandle('color')"/>
             </div>
           </el-collapse-item>
-          <el-collapse-item title="水印设置" name="4">
+          <el-collapse-item :title="t('tools.scatter.ui.watermarkSettings')" name="4">
             <div class="flex">
-              <el-text class="w-16 text-right">显示</el-text>
+              <el-text class="w-16 text-right">{{ t('tools.scatter.ui.show') }}</el-text>
               <el-switch v-model="watermarkSwitch" class="ml-3" @change="canvasHandle('watermark')"/>
             </div>
             <div class="flex">
-              <el-text class="w-16 text-right">水印内容</el-text>
+              <el-text class="w-16 text-right">{{ t('tools.scatter.ui.watermarkContent') }}</el-text>
               <el-input class="h-8 w-60 max-w-[60%] ml-3" v-model="waterMarkText" @change="canvasHandle('watermark')"></el-input>
             </div>
           </el-collapse-item>
@@ -465,7 +467,7 @@ onMounted(() => {
     </el-drawer>
 
     <!-- desc -->
-    <ToolDetail title="描述">
+    <ToolDetail :title="t('tools.scatter.ui.description')">
       <el-text>
         散点图更偏向于研究型图表，通过直观醒目的图形方式反映出变量随自变量而变化的大致趋势，可以帮助我们推断出不同维度数据之间的相关性，也经常用在地图的标注上。<br>
         在线图表制作工具，在线制作散点图<br>

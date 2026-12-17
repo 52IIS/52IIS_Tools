@@ -4,10 +4,10 @@
 
     <div class="p-4 bg-white rounded-2xl">
       <div class="mb-3">
-        <el-text type="info">将PDF文档的每一页转换为一张图片，支持本地文件。</el-text>
+        <el-text type="info">{{ t('tools.pdf2img.ui.desc1') }}</el-text>
       </div>
       <div class="mb-3">
-        <el-text type="info">即通过将PDF文档转换为图片，用户可以在不打开PDF文件的情况下直接查看文档内容。</el-text>
+        <el-text type="info">{{ t('tools.pdf2img.ui.desc2') }}</el-text>
       </div>
       <div class="mb-3">
         <el-upload
@@ -17,24 +17,24 @@
           :on-change="onFileChange"
           :show-file-list="false"
         >
-          <el-button type="primary">选择PDF文件</el-button>
+          <el-button type="primary">{{ t('tools.pdf2img.ui.selectPdfFile') }}</el-button>
         </el-upload>
       </div>
 
       <div v-if="loading" class="mt-3">
-        <el-alert type="info" :title="'正在处理，请稍候...'" show-icon :closable="false" />
+        <el-alert type="info" :title="t('tools.pdf2img.ui.processing')" show-icon :closable="false" />
       </div>
 
       <div v-if="images.length" class="mt-3">
         <div class="mb-3">
-          <el-button type="success" @click="downloadZip">全部打包下载</el-button>
+          <el-button type="success" @click="downloadZip">{{ t('tools.pdf2img.ui.downloadZip') }}</el-button>
         </div>
         <div class="img-list">
           <div v-for="(img, idx) in images" :key="idx" class="img-item">
-            <img :src="img" :alt="'第'+(idx+1)+'页'" @click="preview(img)" />
+            <img :src="img" :alt="t('tools.pdf2img.ui.pageN', { n: idx + 1 })" @click="preview(img)" />
             <div class="img-info">
-              <span>第 {{ idx + 1 }} 页</span>
-              <el-button type="primary" size="small" @click="downloadSingleImage(img, idx)">下载</el-button>
+              <span>{{ t('tools.pdf2img.ui.pageN', { n: idx + 1 }) }}</span>
+              <el-button type="primary" size="small" @click="downloadSingleImage(img, idx)">{{ t('tools.pdf2img.ui.download') }}</el-button>
             </div>
           </div>
         </div>
@@ -46,12 +46,12 @@
     </div>
 
     <!-- desc -->
-    <ToolDetail title="使用说明">
+    <ToolDetail :title="t('tools.pdf2img.ui.usageGuide')">
       <el-text>
         <ul>
-          <li>选择本地PDF文件后，系统会自动将每一页转换为图片。</li>
-          <li>支持大部分标准PDF格式，加密或损坏的PDF可能无法正常转换。</li>
-          <li>转换完成后，可以单独下载每页图片或打包下载所有图片。</li>
+          <li>{{ t('tools.pdf2img.ui.usage1') }}</li>
+          <li>{{ t('tools.pdf2img.ui.usage2') }}</li>
+          <li>{{ t('tools.pdf2img.ui.usage3') }}</li>
         </ul>
       </el-text>
     </ToolDetail>
@@ -67,7 +67,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive } from 'vue';
+import { ref, computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue';
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue';
 // import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf';
@@ -79,9 +80,11 @@ import { saveAs } from 'file-saver';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
-const info = reactive({
-  title: "📄 PDF分割照片",
-});
+const { t } = useI18n();
+
+const info = computed(() => ({
+  title: t('tools.pdf2img.title'),
+}));
 
 const images = ref<string[]>([]);
 const loading = ref(false);
@@ -94,7 +97,7 @@ const onFileChange = async (file: any) => {
   if (!file || !file.raw) return;
   const rawFile = file.raw;
   if (rawFile.type !== 'application/pdf') {
-    errorMsg.value = '请选择PDF文件';
+    errorMsg.value = t('tools.pdf2img.ui.pleaseSelectPdf');
     return;
   }
   loading.value = true;
@@ -112,7 +115,7 @@ const onFileChange = async (file: any) => {
       images.value.push(canvas.toDataURL('image/png'));
     }
   } catch (err) {
-    errorMsg.value = 'PDF解析失败，请确认文件无损坏。';
+    errorMsg.value = t('tools.pdf2img.ui.parseError');
     console.error(err);
   }
   loading.value = false;

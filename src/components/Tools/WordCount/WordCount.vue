@@ -1,9 +1,13 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
+
+const { t } = useI18n()
+
 const info = reactive({
-  title: "在线字数统计",
+  title: t('tools.wordcount.title'),
   content: '',
   tranRes: '',
   chinaCharNum: 0,
@@ -43,20 +47,20 @@ const changeContent = () => {
         <el-input type="textarea" :rows="16" v-model="info.content" @input="changeContent"></el-input>
       </div>
       <div class="mt-3 min-h-md bg-gray-100 p-3 mb-3 flex">
-        <div><el-text>总字数：{{ info.sum }}</el-text></div>
-        <div class="ml-3"><el-text>汉字：{{ info.chinaCharNum }}</el-text></div>
-        <div class="ml-3"><el-text>字母：{{ info.letterNum }}</el-text></div>
-        <div class="ml-3"><el-text>数字：{{ info.numberNum }}</el-text></div>
-        <div class="ml-3"><el-text>标点符号半角：{{ info.punctuationHalfNum }}</el-text></div>
-        <div class="ml-3"><el-text>标点符号全角：{{ info.punctuationFullNum }}</el-text></div>
-        <div class="ml-3"><el-text>空白字符：{{ info.emptyNum }}</el-text></div>
+        <div><el-text>{{ t('tools.wordcount.ui.totalWords') }}{{ info.sum }}</el-text></div>
+        <div class="ml-3"><el-text>{{ t('tools.wordcount.ui.chineseChars') }}{{ info.chinaCharNum }}</el-text></div>
+        <div class="ml-3"><el-text>{{ t('tools.wordcount.ui.letters') }}{{ info.letterNum }}</el-text></div>
+        <div class="ml-3"><el-text>{{ t('tools.wordcount.ui.digits') }}{{ info.numberNum }}</el-text></div>
+        <div class="ml-3"><el-text>{{ t('tools.wordcount.ui.halfPunctuation') }}{{ info.punctuationHalfNum }}</el-text></div>
+        <div class="ml-3"><el-text>{{ t('tools.wordcount.ui.fullPunctuation') }}{{ info.punctuationFullNum }}</el-text></div>
+        <div class="ml-3"><el-text>{{ t('tools.wordcount.ui.whitespace') }}{{ info.emptyNum }}</el-text></div>
       </div>
     </div>
 
     <!-- desc -->
-    <ToolDetail title="描述">
+    <ToolDetail :title="t('tools.wordcount.ui.description')">
       <el-text>
-        在线统计字数、汉字、标点、数字、字母、字符
+        {{ t('tools.wordcount.desc') }}
       </el-text>
     </ToolDetail>
 

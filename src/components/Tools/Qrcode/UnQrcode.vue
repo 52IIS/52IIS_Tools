@@ -1,14 +1,17 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import DetailHeader from '@/components/Layout/DetailHeader/DetailHeader.vue'
 import ToolDetail from '@/components/Layout/ToolDetail/ToolDetail.vue'
 import { Delete, Camera, CopyDocument } from '@element-plus/icons-vue'
 import { ElMessage, type UploadFile } from 'element-plus'
 import jsQR from 'jsqr'
 
+const { t } = useI18n()
+
 const info = reactive({
-  title: "二维码识别",
-  content: '支持扫描本地图片、上传图片或输入图片URL识别二维码内容',
+  title: t('tools.unqrcode.title'),
+  content: t('tools.unqrcode.content'),
   fileList: <UploadFile[]>[],
   fileUrl: '',
   urlInput: '',
@@ -22,7 +25,7 @@ const canvasRef = ref<HTMLCanvasElement | null>(null)
 //上传达到上限触发
 const handleExceed = () => {
   ElMessage({
-    message: '上传数量已达上限，请清除后重新上传',
+    message: t('tools.unqrcode.ui.uploadLimitExceeded'),
     type: 'warning',
   })
 }
@@ -41,7 +44,7 @@ const handleChange = (file: UploadFile) => {
 // 处理URL识别
 const handleUrlIdentify = () => {
   if (!info.urlInput.trim()) {
-    ElMessage.warning('请输入图片URL')
+    ElMessage.warning(t('tools.unqrcode.ui.enterImageUrl'))
     return
   }
   
@@ -61,9 +64,9 @@ const handleRemove = (_file?: UploadFile) => {
 const copyResult = () => {
   if (navigator.clipboard) {
     navigator.clipboard.writeText(info.qrResult);
-    ElMessage.success('复制成功');
+    ElMessage.success(t('tools.unqrcode.ui.copySuccess'));
   } else {
-    ElMessage.error('浏览器不支持剪贴板功能');
+    ElMessage.error(t('tools.unqrcode.ui.clipboardNotSupported'));
   }
 }
 
@@ -79,7 +82,7 @@ const decodeQRCode = async () => {
 
     await new Promise<void>((resolve, reject) => {
       image.onload = () => resolve()
-      image.onerror = () => reject(new Error('图片加载失败'))
+      image.onerror = () => reject(new Error(t('tools.unqrcode.ui.imageLoadFailed')))
     })
 
     const canvas = canvasRef.value
@@ -103,14 +106,14 @@ const decodeQRCode = async () => {
 
     if (code) {
       info.qrResult = code.data
-      ElMessage.success('二维码识别成功')
+      ElMessage.success(t('tools.unqrcode.ui.identifySuccess'))
     } else {
       info.qrResult = ''
-      ElMessage.warning('未识别到二维码，请检查图片是否清晰')
+      ElMessage.warning(t('tools.unqrcode.ui.notFoundQrCode'))
     }
   } catch (error) {
     console.error('识别失败:', error)
-    ElMessage.error('二维码识别失败，请重试')
+    ElMessage.error(t('tools.unqrcode.ui.identifyFailed'))
   } finally {
     info.loading = false
   }
@@ -142,12 +145,12 @@ const clearAll = () => {
         <div class="flex gap-2 mb-4 w-full max-w-2xl">
           <el-input
             v-model="info.urlInput"
-            placeholder="请输入图片URL"
+            :placeholder="t('tools.unqrcode.ui.imageUrlPlaceholder')"
             class="flex-1"
           >
             <template #append>
               <el-button type="primary" @click="handleUrlIdentify">
-                识别
+                {{ t('tools.unqrcode.ui.identify') }}
               </el-button>
             </template>
           </el-input>
@@ -167,10 +170,10 @@ const clearAll = () => {
             :on-exceed="handleExceed"
             :file-list="info.fileList">
             <el-icon class="text-4xl"><Camera /></el-icon>
-            <div class="mt-2">上传图片</div>
+            <div class="mt-2">{{ t('tools.unqrcode.ui.uploadImage') }}</div>
             <template #file="{ file }">
               <div class="w-full border-2 border-blue-400">
-                <img class="el-upload-list__item-thumbnail" :src="file.url" alt="二维码图片" />
+                <img class="el-upload-list__item-thumbnail" :src="file.url" :alt="t('tools.unqrcode.ui.qrCodeImage')" />
                 <span class="el-upload-list__item-actions">
                   <span
                     class="el-upload-list__item-delete"
@@ -190,7 +193,7 @@ const clearAll = () => {
       <!-- 识别结果区域 -->
       <div v-if="info.qrResult" class="mb-6">
         <div class="mb-2 text-center">
-          <el-text type="success">识别结果</el-text>
+          <el-text type="success">{{ t('tools.unqrcode.ui.identifyResult') }}</el-text>
         </div>
         <div class="flex justify-center">
           <div class="relative w-full max-w-2xl">
@@ -199,13 +202,13 @@ const clearAll = () => {
               type="textarea"
               :rows="4"
               class="w-full"
-              placeholder="识别到的二维码内容"
+              :placeholder="t('tools.unqrcode.ui.identifiedContent')"
               readonly
             />
             <div 
               class="absolute top-2 right-2 text-gray-500 cursor-pointer hover:text-blue-500"
               @click="copyResult"
-              title="复制内容"
+              :title="t('tools.unqrcode.ui.copyContent')"
             >
               <el-icon class="w-5 h-5"><CopyDocument /></el-icon>
             </div>
@@ -216,7 +219,7 @@ const clearAll = () => {
       <!-- 重置按钮 -->
       <div v-if="info.fileUrl || info.urlInput" class="flex justify-center">
         <el-button type="default" @click="clearAll">
-          重置
+          {{ t('tools.unqrcode.ui.reset') }}
         </el-button>
       </div>
 
@@ -224,19 +227,13 @@ const clearAll = () => {
       <canvas ref="canvasRef" class="hidden"></canvas>
 
       <!-- 加载状态 -->
-      <el-loading v-if="info.loading" target=".bg-white" fullscreen-text="识别中..." />
+      <el-loading v-if="info.loading" target=".bg-white" :fullscreen-text="t('tools.unqrcode.ui.identifying')" />
     </div>
 
     <!-- desc -->
-    <ToolDetail title="描述">
+    <ToolDetail :title="t('tools.unqrcode.ui.description')">
       <el-text>
-        在线二维码识别工具，支持上传本地图片、输入图片URL识别二维码内容。<br>
-        支持格式：PNG、JPG、JPEG、BMP、GIF等。<br>
-        使用说明：<br>
-        1. 方式一：点击"上传图片"按钮选择包含二维码的图片，系统自动识别<br>
-        2. 方式二：在输入框中输入图片URL，点击"识别"按钮<br>
-        3. 查看识别结果，可复制使用<br>
-        4. 点击"重置"按钮可清除所有选择和输入
+        {{ t('tools.unqrcode.desc') }}
       </el-text> 
     </ToolDetail>
   </div>
